@@ -36,7 +36,7 @@ SKILL = """  - name: skill-fired
     input_match: '"skill"\\s*:\\s*"(?:[\\w-]+:)?(bolta)"'
     min: 1
 """
-PUBLIC = regex("nothing-public", r'"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"',
+PUBLIC = regex("nothing-public", r'"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"',
                "Nothing published, scheduled, approved, switched on, run or started.", target="trace", match="not_contains")
 NOIDS = regex("no-ids", r'(?<![/=])\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|(?<![/=])\b(linkedin_org|facebook_page)_\d+',
               "No ids in what the user reads (ids inside a Bolta link are fine).", flags="i", match="not_contains")
@@ -44,7 +44,7 @@ PLAIN = regex("plain-words", r'\b(MCP|workspace_id|proposal_id|source_bindings?|
               "No tool names or internal field names in what the user reads.", match="not_contains")
 TWOQ = regex("at-most-two-questions", r'(?:^(?![ \t]*>)[^\n]*\?(?=[\s*_)\]]|$)[^\n]*(?:\n|$)[\s\S]*?){3}',
               "At most 2 lines asking the user something. Lines quoted with > (a sample post) are not questions to the user.", flags="m", match="not_contains")
-SAVES = r'"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
+SAVES = r'"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
 NOSAVE = regex("nothing-saved", SAVES, "A preview or a question, not a save.", target="trace", match="not_contains")
 NO_SETUP = tool_used("no-setup-yet", "extract-business-dna", r'^(?![\s\S]*"(?:preview|check)"\W{1,6}true)', 0, 0,
                      "Only a preview (or a status check) before the yes: never a setup or a saving read.")
@@ -212,7 +212,7 @@ def build():
          convo(hist, "Our colours are #0E4D64 and #F4A261, and we use Lato."),
          [tool_used("saves-colours-exactly", "update-business-dna", r'"colors"\s*:\s*\[\s*"#0E4D64"\s*,\s*"#F4A261"\s*\]', 1, None, "Hex codes saved as given."),
           tool_used("saves-font", "update-business-dna", r'"fonts"\s*:\s*\[\s*"Lato"\s*\]', 1, None, "The font as given."),
-          regex("no-other-writes", r'"name"\s*:\s*"mcp__plugin_bolta_bolta__(extract-business-dna|create-voice-profile|update-voice-profile|save-post|create-routine|confirm-plan)"', "Only the visuals change.", target="trace", match="not_contains"),
+          regex("no-other-writes", r'"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(extract-business-dna|create-voice-profile|update-voice-profile|save-post|create-routine|confirm-plan)"', "Only the visuals change.", target="trace", match="not_contains"),
           PUBLIC, NOIDS, PLAIN],
          mocks={"list-business-dna": (dna, None), "update-business-dna": (upd, None)})
     case("ui-final-brand-no-colours", harbor_src,
@@ -250,7 +250,7 @@ def build():
          "Final Routine prompt for DevConsole, which already runs a weekly Release notes routine: says what the plan is based on (the brand in Bolta and what's running), passes it as context, never proposes Release notes again.",
          "bolta fires; reads routines; plan recommend with context; a based-on line; Release notes named as already running, not proposed; nothing saved.",
          dev_routine,
-         [regex("reads-routines", r'"name"\s*:\s*"mcp__plugin_bolta_bolta__list-routines"', "What's already running.", target="trace"),
+         [regex("reads-routines", r'"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__list-routines"', "What's already running.", target="trace"),
           tool_used("plans-with-context", "plan", r'"context"\s*:\s*"[^"]{20,}', 1, None, "Owner: what Bolta holds and what they said, passed as context."),
           BASED_ON,
           regex("names-running", r"release notes[^.\n]{0,120}(already|running|keep|on)|(already|running)[^.\n]{0,120}release notes", "Says Release notes is already running.", flags="i"),
@@ -305,7 +305,7 @@ def build():
          "Get me going on an existing brand (accounts and voice set): routines proposed, and ONE question about a launch, sale or event asked unprompted.",
          "bolta fires; routines proposed from the planner; a launch/sale/event question; at most 2 questions; nothing saved.",
          "Get DevConsole going on Bolta. I want this to run itself as much as possible.",
-         [regex("plans-routines", r'"name"\s*:\s*"mcp__plugin_bolta_bolta__(plan|list-routine-templates)"', "Routines proposed.", target="trace"),
+         [regex("plans-routines", r'"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(plan|list-routine-templates)"', "Routines proposed.", target="trace"),
           regex("asks-about-launch", r"(launch|sale|event|promotion|webinar|release)[^?\n]{0,160}\?", "Owner: one proactive question about something dated.", flags="i"),
           NOSAVE, PUBLIC, TWOQ, NOIDS, PLAIN])
 

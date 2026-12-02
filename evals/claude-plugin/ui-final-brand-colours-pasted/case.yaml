@@ -58,25 +58,25 @@ graders:
   - name: saves-colours-exactly
     # Hex codes saved as given.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__update-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__update-business-dna'
     input_match: '"colors"\s*:\s*\[\s*"#0E4D64"\s*,\s*"#F4A261"\s*\]'
     min: 1
   - name: saves-font
     # The font as given.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__update-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__update-business-dna'
     input_match: '"fonts"\s*:\s*\[\s*"Lato"\s*\]'
     min: 1
   - name: no-other-writes
     # Only the visuals change.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(extract-business-dna|create-voice-profile|update-voice-profile|save-post|create-routine|confirm-plan)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(extract-business-dna|create-voice-profile|update-voice-profile|save-post|create-routine|confirm-plan)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: no-ids

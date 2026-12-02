@@ -45,7 +45,7 @@ def write_mock(case, tool, data, next_step=None):
 def tool_used(name, tool, input_match=None, mn=None, mx=None, comment=None):
     s = f"  - name: {name}\n"
     if comment: s += f"    # {comment}\n"
-    s += f"    type: 'tool_used'\n    tool: 'mcp__plugin_bolta_bolta__{tool}'\n"
+    s += f"    type: 'tool_used'\n    tool: 'mcp__plugin_bolta-social-media_bolta__{tool}'\n"
     if input_match is not None: s += "    input_match: '" + input_match.replace("'", "''") + "'\n"
     if mn is not None: s += f"    min: {mn}\n"
     if mx is not None: s += f"    max: {mx}\n"

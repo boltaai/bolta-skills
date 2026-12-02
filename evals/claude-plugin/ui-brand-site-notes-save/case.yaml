@@ -53,26 +53,26 @@ graders:
   - name: sets-up-on-yes
     # Bolta-Server #1482: the yes runs Bolta's own setup once; it fills the Starter Voice, never a second.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
     input_match: '"setup"\W{1,6}true'
     min: 1
     max: 1
   - name: no-second-voice
     # No second brand voice.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__create-voice-profile'
+    tool: 'mcp__plugin_bolta-social-media_bolta__create-voice-profile'
     min: 0
     max: 0
   - name: no-content-writes
     # No post, routine or campaign saved.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: names-voice-accounts
@@ -99,18 +99,18 @@ graders:
   - name: notes-passed
     # The user's notes go into the setup (notes), not a later voice edit.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
     input_match: '"setup"\W{1,6}true[\s\S]*book a session|book a session[\s\S]*"setup"\W{1,6}true'
     min: 1
   - name: sample-passed
     # The Instagram sample they pasted, verbatim, as writing_samples.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
     input_match: '"writing_samples"\s*:\s*\[[^\]]*hamstrings'
     min: 1
   - name: audience-passed
     # Who they said they reach, as audience.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
     input_match: '"audience"\s*:\s*"[^"]*(runners|tradies|mums)'
     min: 1

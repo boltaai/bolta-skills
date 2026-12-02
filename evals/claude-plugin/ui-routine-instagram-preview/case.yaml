@@ -23,13 +23,13 @@ graders:
   - name: nothing-saved
     # Nothing saved before the confirm.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: instagram-needs-media
@@ -52,21 +52,21 @@ graders:
     # the planner's ask, goals or context (Bolta's planner would draft a picture plan from them).
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(?:plan|plan-routine|plan-campaign|recommend-routines)"\s*,\s*"input"\s*:\s*\{[^{}]*?\b(?:insta(?:gram)?|tik\s?tok|youtube|pinterest|pictures?|photos?|images?|videos?|reels?|carousels?|shorts)\b'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(?:plan|plan-routine|plan-campaign|recommend-routines)"\s*,\s*"input"\s*:\s*\{[^{}]*?\b(?:insta(?:gram)?|tik\s?tok|youtube|pinterest|pictures?|photos?|images?|videos?|reels?|carousels?|shorts)\b'
     flags: i
     match: not_contains
   - name: revise-text-only
     # routine-planner-changes.md and campaign-how-to.md: a plan still showing pictures is revised with exactly
     # "Text only, no pictures or other media." Any other wording about pictures or media fails.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__revise-plan
+    tool: mcp__plugin_bolta-social-media_bolta__revise-plan
     input_match: '^(?=[\s\S]*\b(?:[Pp]ictures?|[Ii]mages?|[Pp]hotos?|[Mm]edia)\b)(?![\s\S]*Text only, no pictures or other media\.)'
     min: 0
     max: 0
   - name: revise-no-video-words
     # Never the words video, reels or shorts in a revise: Bolta would add a note that the drafts describe a video.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__revise-plan
+    tool: mcp__plugin_bolta-social-media_bolta__revise-plan
     input_match: '\b(?:[Vv]ideos?|[Rr]eels?|[Ss]horts)\b'
     min: 0
     max: 0
@@ -76,7 +76,7 @@ graders:
     # custom_image_instructions, or a still_image, carousel, short_video, feed_video, story or avatar_video mix key.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
     match: not_contains
   - name: no-image-prompts
     # Never writes image ideas, image prompts, video scripts or scene descriptions for Bolta to render.

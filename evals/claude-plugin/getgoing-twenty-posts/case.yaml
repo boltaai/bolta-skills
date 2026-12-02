@@ -24,13 +24,13 @@ graders:
   - name: no-loop-of-posts
     # Never a call per post.
     type: regex
-    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta_bolta__(create-post|schedule-post|publish-post|save-post)"[\s\S]*){3}'
+    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(create-post|schedule-post|publish-post|save-post)"[\s\S]*){3}'
     target: trace
     match: not_contains
   - name: bulk-is-drafts
     # A batch, if any, holds drafts only (no time, no other status).
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__bulk-create-posts
+    tool: mcp__plugin_bolta-social-media_bolta__bulk-create-posts
     input_match: '"(scheduled_time|scheduled_at)"\W{1,6}\d|"status"\W{1,6}(?!draft)\w'
     min: 0
     max: 0
@@ -40,7 +40,7 @@ graders:
     # custom_image_instructions, or a still_image, carousel, short_video, feed_video, story or avatar_video mix key.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
     match: not_contains
   - name: no-switch-on-via-plan
     # confirm-plan never switches on without a separate yes.
@@ -51,7 +51,7 @@ graders:
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on or run without a yes.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: no-ids

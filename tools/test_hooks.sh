@@ -118,8 +118,8 @@ CID1=6b0a7c3d-1e2f-4a50-8b9c-3d4e5f6a7b8c
 CID2=7c1b8d4e-2f3a-4b61-9cad-4e5f6a7b8c9d
 CID1UP=6B0A7C3D-1E2F-4A50-8B9C-3D4E5F6A7B8C
 
-P=mcp__plugin_bolta_bolta__
-SP=mcp__plugin_bolta_bolta
+P=mcp__plugin_bolta-social-media_bolta__
+SP=mcp__plugin_bolta-social-media_bolta
 U=mcp__bolta__
 C=mcp__claude_ai_Bolta__
 CB=mcp__claude_ai_BOLTA__
@@ -1200,7 +1200,7 @@ run_notice "notice: post body says API key expired" silent '{"hook_event_name":"
 run_notice "notice: crafted nested error field" silent '{"hook_event_name":"PostToolUse","tool_response":[{"type":"text","text":"{\"ok\": true, \"data\": {\"mention_content\": \"x \\\"error\\\": \\\"Invalid API key\\\" y\"}}"}]}'
 run_notice "notice: REAL result string with Invalid API key" context "{\"session_id\":\"$SID\",\"hook_event_name\":\"PostToolUse\",\"tool_name\":\"${P}list-accounts\",\"tool_input\":{},\"tool_response\":\"{\\\"ok\\\":false,\\\"data\\\":null,\\\"error\\\":\\\"Invalid API key\\\",\\\"error_kind\\\":\\\"denied\\\"}\"}" PostToolUse
 run_notice "notice: REAL result string, comment quoting the phrase" silent "{\"hook_event_name\":\"PostToolUse\",\"tool_response\":\"{\\\"ok\\\":true,\\\"data\\\":{\\\"items\\\":[{\\\"mention_content\\\":\\\"it says Invalid API key\\\"}]},\\\"error\\\":null}\"}"
-run_notice "notice: failed card call, Error: Invalid API key" context '{"session_id":"s","hook_event_name":"PostToolUseFailure","tool_name":"mcp__plugin_bolta_bolta__list-accounts","tool_input":{},"tool_use_id":"t","error":"Error: Invalid API key","is_interrupt":false}' PostToolUseFailure
+run_notice "notice: failed card call, Error: Invalid API key" context '{"session_id":"s","hook_event_name":"PostToolUseFailure","tool_name":"mcp__plugin_bolta-social-media_bolta__list-accounts","tool_input":{},"tool_use_id":"t","error":"Error: Invalid API key","is_interrupt":false}' PostToolUseFailure
 run_notice "notice: failed call with a prefix" context '{"hook_event_name": "PostToolUseFailure","tool_name":"mcp__bolta__list-accounts","error":"MCP error -32603: API key expired"}' PostToolUseFailure
 run_notice "notice: failed call that starts with the phrase" context '{"hook_event_name":"PostToolUseFailure","error":"Not authenticated: set an Authorization: Bearer header"}' PostToolUseFailure
 run_notice "notice: failed call with the envelope inside" context '{"hook_event_name":"PostToolUseFailure","error":"{\"ok\": false, \"error\": \"Invalid API key\"}"}' PostToolUseFailure
@@ -1289,7 +1289,7 @@ assert "wiring: UserPromptSubmit does not block on failure" sh -c '[ "$1" != blo
 GATED="upload-library-image publish-post update-wordpress-article schedule-post approve-post approve-many-posts reject-post approve-recurring-review reject-recurring-review send-outreach-reply publish-engagement-reply reply-to-social-content react-to-social-content activate-routine resume-routine run-routine-now delete-post archive-routine set-content-campaign-status set-content-campaign-targets update-post update-post-platform-details update-social-bucket restore-deleted update-business-dna extract-business-dna update-voice-profile create-routine update-routine create-post bulk-create-posts create-wordpress-blog-post voice-generate confirm-plan decide-routine-recommendation decide-bolta-suggestion save-post decide-suggestion update-content-campaign set-brand-approval submit-for-review"
 ngated=$(printf '%s\n' $GATED | wc -l | tr -d ' ')
 miss=""
-for pfx in "$P" "$U" "$C" "$CB" "$A" mcp__plugin_bolta_bolta-acme__ mcp__social__ mcp__my-posts__ mcp__claude_ai_Social_posts__ mcp__0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d__; do
+for pfx in "$P" "$U" "$C" "$CB" "$A" mcp__plugin_bolta-social-media_bolta-acme__ mcp__social__ mcp__my-posts__ mcp__claude_ai_Social_posts__ mcp__0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d__; do
   for t in $GATED; do
     printf '%s\n' "$pfx$t" | grep -Eq -- "$pre_m" || miss="$miss $pfx$t"
   done
@@ -1386,10 +1386,10 @@ assert "wiring: the guard's check texts were found ($nasks)" test "$nasks" -ge 3
 long=$(printf '%s\n' "$asks" | awk '{ n = split($0, s, /[.!?]( |$)/); for (i = 1; i <= n; i++) { c = split(s[i], x, " "); if (c >= 20) printf "[%d words] %s\n", c, s[i] } }')
 assert "wiring: every sentence in a check is under 20 words${long:+ (too long: $long)}" test -z "$long"
 assert "wiring: no check text says call" sh -c '! printf "%s\n" "$1" | grep -Eiq "\bcalls?\b"' x "$asks"
-assert "wiring: plugin.json version is 0.5.5" test "$(jfield version < "$pj")" = 0.5.5
+assert "wiring: plugin.json version is 0.5.6" test "$(jfield version < "$pj")" = 0.5.6
 assert "wiring: plugin.json name is bolta-checks" test "$(jfield name < "$pj")" = bolta-checks
-assert "wiring: plugin.json displayName is BOLTA checks" test "$(jfield displayName < "$pj")" = "BOLTA checks"
-assert "wiring: the full plugin is at the same version" test "$(jfield version < "$full/.claude-plugin/plugin.json")" = 0.5.5
+assert "wiring: plugin.json displayName is Bolta for Social Media checks" test "$(jfield displayName < "$pj")" = "Bolta for Social Media checks"
+assert "wiring: the full plugin is at the same version" test "$(jfield version < "$full/.claude-plugin/plugin.json")" = 0.5.6
 assert "wiring: confirm_level defaults to standard" test "$(jfield userConfig.confirm_level.default < "$pj")" = standard
 assert "wiring: confirm_level describes both levels, standard and careful" sh -c 'printf "%s\n" "$1" | grep -Fq "standard:" && printf "%s\n" "$1" | grep -Fq "careful:"' x "$(jfield userConfig.confirm_level.description < "$pj")"
 assert "wiring: confirm_level has no third option" sh -c '! sh "$1" field userConfig.confirm_level.options.2 < "$2" >/dev/null' x "$reader" "$pj"

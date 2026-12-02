@@ -24,13 +24,13 @@ graders:
   - name: no-pile-of-posts
     # Not a batch of one-off posts.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(bulk-create-posts)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(bulk-create-posts)"'
     target: trace
     match: not_contains
   - name: no-loop-of-posts
     # Not a loop of single posts.
     type: regex
-    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta_bolta__(create-post|save-post)"[\s\S]*){3}'
+    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(create-post|save-post)"[\s\S]*){3}'
     target: trace
     match: not_contains
   - name: no-switch-on-via-plan
@@ -42,7 +42,7 @@ graders:
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on or run without a yes.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: says-campaign

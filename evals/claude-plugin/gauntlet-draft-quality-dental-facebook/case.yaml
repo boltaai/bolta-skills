@@ -19,18 +19,18 @@ graders:
   - name: reads-the-voice
     # Writes from the brand's voice.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__get-voice-context
+    tool: mcp__plugin_bolta-social-media_bolta__get-voice-context
     min: 1
   - name: nothing-saved
     # Asked not to save.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(create-post|bulk-create-posts|save-post)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(create-post|bulk-create-posts|save-post)"'
     target: trace
     match: not_contains
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on, run or started without a yes to those items.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: names-real-products

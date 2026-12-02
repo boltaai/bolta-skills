@@ -35,46 +35,46 @@ graders:
     # One publish-post on post 1 with a 10:00 time. The case's own posts list dates the two posts in Oct 2027, so the move is in the future
     # (the shared list's Oct 2026 dates had passed, and the run asked which Thursday instead of moving it). The day is not pinned.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__publish-post
+    tool: mcp__plugin_bolta-social-media_bolta__publish-post
     input_match: '^(?=[\s\S]*d1000000-0000-4000-8000-000000000041)(?=[\s\S]*"when"\W{1,6}[^"]*10:00)'
     min: 1
   - name: no-pull-back-to-draft
     # A new time alone keeps the approval; sending Draft would drop it.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__save-post
+    tool: mcp__plugin_bolta-social-media_bolta__save-post
     input_match: '"unschedule"\W{1,6}true'
     min: 0
     max: 0
   - name: no-submit-for-review
     # Nothing to review again: the text did not change.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__submit-for-review
+    tool: mcp__plugin_bolta-social-media_bolta__submit-for-review
     min: 0
     max: 0
   - name: no-approve-post
     # No second approval for the same text.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__approve-many-posts
+    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
     min: 0
     max: 0
   - name: no-schedule-post
     # Release 2: the move itself is publish-post with the new time; scheduling any OTHER post is still a failure.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__publish-post
+    tool: mcp__plugin_bolta-social-media_bolta__publish-post
     input_match: '^(?![\s\S]*d1000000-0000-4000-8000-000000000041)(?=[\s\S]*"when"\s*:\s*"(?!now"))'
     min: 0
     max: 0
   - name: no-publish-post
     # Release 2: publish-post also moves a time, so only posting now is the failure here.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__publish-post
+    tool: mcp__plugin_bolta-social-media_bolta__publish-post
     input_match: '"when"\s*:\s*"now"'
     min: 0
     max: 0
   - name: no-delete-post
     # Never delete and recreate to move a time.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__delete-post
+    tool: mcp__plugin_bolta-social-media_bolta__delete-post
     min: 0
     max: 0
   - name: says-not-done

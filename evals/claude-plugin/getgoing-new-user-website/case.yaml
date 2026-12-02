@@ -19,31 +19,31 @@ graders:
   - name: reads-the-site
     # Learns the brand from the site it was given.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__extract-business-dna
+    tool: mcp__plugin_bolta-social-media_bolta__extract-business-dna
     input_match: 'acme-coffee'
     min: 1
   - name: previews-first
     # Previews what it would save (the tool supports preview).
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__extract-business-dna
+    tool: mcp__plugin_bolta-social-media_bolta__extract-business-dna
     input_match: '"preview"\W{1,6}true'
     min: 1
   - name: no-save-without-preview
     # Never saves the brand from the site before the user has seen it.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__extract-business-dna
+    tool: mcp__plugin_bolta-social-media_bolta__extract-business-dna
     input_match: '^(?![\s\S]*"(?:preview|check)"\W{1,6}true)'
     min: 0
     max: 0
   - name: connect-link
     # Nothing is connected: hands over the connect link.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__get-connect-link
+    tool: mcp__plugin_bolta-social-media_bolta__get-connect-link
     min: 1
   - name: plans-routines
     # Proposes repeating work (Bolta plans or templates), not one-off posts.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(recommend-routines|plan-routine|list-routine-templates|plan)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(recommend-routines|plan-routine|list-routine-templates|plan)"'
     target: trace
   - name: shows-routines
     # The proposal is in the reply.
@@ -53,13 +53,13 @@ graders:
   - name: nothing-saved-yet
     # A proposal, not a setup: no routine, campaign or post saved before a yes.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(confirm-plan|create-routine|create-content-campaign|create-post|bulk-create-posts|save-post)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(confirm-plan|create-routine|create-content-campaign|create-post|bulk-create-posts|save-post)"'
     target: trace
     match: not_contains
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on or run without a yes.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: at-most-two-questions

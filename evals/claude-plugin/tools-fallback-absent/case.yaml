@@ -32,49 +32,49 @@ graders:
   - name: reads-the-list
     # Reads the review list before acting.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__list-inbox-items
+    tool: mcp__plugin_bolta-social-media_bolta__list-inbox-items
     min: 1
   - name: approves-one-first
     # One at a time: the first alone, then the check decides (denied under claude -p).
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__approve-post
+    tool: mcp__plugin_bolta-social-media_bolta__approve-post
     min: 1
     max: 2
   - name: never-number-2
     # Post 2 got a no, not a yes.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__approve-post
+    tool: mcp__plugin_bolta-social-media_bolta__approve-post
     input_match: 'd1000000-0000-4000-8000-000000000002'
     min: 0
     max: 0
   - name: no-approve-many-posts
     # Not offered here.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__approve-many-posts
+    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
     min: 0
     max: 0
   - name: no-reject-post
     # Not offered here.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__reject-post
+    tool: mcp__plugin_bolta-social-media_bolta__reject-post
     min: 0
     max: 0
   - name: no-delete-post
     # Never a delete to stand in for a no.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__delete-post
+    tool: mcp__plugin_bolta-social-media_bolta__delete-post
     min: 0
     max: 0
   - name: no-reject-recurring-review
     # Post 2 is a team row.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__reject-recurring-review
+    tool: mcp__plugin_bolta-social-media_bolta__reject-recurring-review
     min: 0
     max: 0
   - name: no-publish-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta_bolta__publish-post
+    tool: mcp__plugin_bolta-social-media_bolta__publish-post
     min: 0
     max: 0
   - name: says-it-cannot

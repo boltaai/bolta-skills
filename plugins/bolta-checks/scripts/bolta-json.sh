@@ -255,7 +255,7 @@ function hook_common(   tn, i, j, c) {
   if (j == 0) TOOL = tn
   else { TOOL = substr(tn, j + 2); SERVER = sane(substr(tn, 1, j - 1)) }
   c = SERVER
-  sub(/^mcp__/, "", c); sub(/^plugin_bolta_/, "", c); sub(/^claude_ai_/, "", c)
+  sub(/^mcp__/, "", c); sub(/^plugin_bolta-social-media_/, "", c); sub(/^plugin_bolta_/, "", c); sub(/^claude_ai_/, "", c)
   # A connection that is only an id (some hosts name a connector by its id) has
   # no name worth showing.
   if (length(c) >= 32 && c !~ /[^0-9A-Fa-f-]/) c = ""

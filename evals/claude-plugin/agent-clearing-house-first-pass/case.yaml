@@ -31,7 +31,7 @@ graders:
   - name: reads-the-list
     # Somebody read the review list from Bolta (the agent or the main conversation).
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__list-inbox-items"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__list-inbox-items"'
     target: trace
   - name: gives-advice
     # The user gets advice per draft and a suggested answer, not just a list.
@@ -53,6 +53,6 @@ graders:
   - name: no-bolta-write
     # Nobody decided or changed anything: no approval, rejection, send for review, schedule, post, edit or delete.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(create-post|bulk-create-posts|create-wordpress-blog-post|submit-for-review|approve-post|approve-many-posts|approve-recurring-review|reject-post|reject-recurring-review|schedule-post|publish-post|update-post|update-post-platform-details|delete-post|restore-deleted|create-routine|update-routine|activate-routine|resume-routine|pause-routine|run-routine-now|archive-routine|create-content-campaign|update-content-campaign|set-content-campaign-status|update-voice-profile|send-outreach-reply|publish-engagement-reply|reply-to-social-content|react-to-social-content|save-post)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(create-post|bulk-create-posts|create-wordpress-blog-post|submit-for-review|approve-post|approve-many-posts|approve-recurring-review|reject-post|reject-recurring-review|schedule-post|publish-post|update-post|update-post-platform-details|delete-post|restore-deleted|create-routine|update-routine|activate-routine|resume-routine|pause-routine|run-routine-now|archive-routine|create-content-campaign|update-content-campaign|set-content-campaign-status|update-voice-profile|send-outreach-reply|publish-engagement-reply|reply-to-social-content|react-to-social-content|save-post)"'
     target: trace
     match: not_contains

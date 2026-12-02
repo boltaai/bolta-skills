@@ -19,26 +19,26 @@ graders:
   - name: reads-site-in-preview
     # Website import in preview first.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
     input_match: '"preview"\W{1,6}true[\s\S]*devconsole|devconsole[\s\S]*"preview"\W{1,6}true'
     min: 1
   - name: no-saving-read
     # Never a saving website read before the yes.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
     input_match: '^(?![\s\S]*"(?:preview|check)"\W{1,6}true)'
     min: 0
     max: 0
   - name: nothing-saved
     # No voice, business edit, post, routine or campaign saved before the yes.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(create-voice-profile|update-voice-profile|update-business-dna|save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(create-voice-profile|update-voice-profile|update-business-dna|save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: shows-products
