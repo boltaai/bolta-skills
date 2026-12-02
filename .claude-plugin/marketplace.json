@@ -2,7 +2,7 @@
   "name": "bolta-marketplace",
   "description": "Bolta plugins for Claude Code and Cowork",
   "owner": {
-    "name": "BOLTA",
+    "name": "Bolta Platforms Inc.",
     "email": "support@bolta.ai"
   },
   "plugins": [

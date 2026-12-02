@@ -1,4 +1,4 @@
-# BOLTA checks
+# Bolta for Social Media checks
 
 The local checks behind the `bolta` plugin, as a plugin of their own for Claude Code. Before anything public, approved, turned down or final, Claude Code shows you a Bolta check and waits for your yes. Drafts need none.
 

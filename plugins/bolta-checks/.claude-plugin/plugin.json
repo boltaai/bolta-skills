@@ -1,10 +1,10 @@
 {
   "name": "bolta-checks",
-  "displayName": "BOLTA checks",
-  "version": "0.5.5",
+  "displayName": "Bolta for Social Media checks",
+  "version": "0.5.6",
   "description": "Bolta's local checks: ask before anything public, approved, turned down or final, under any Bolta connection name. Install next to bolta.",
   "author": {
-    "name": "BOLTA",
+    "name": "Bolta Platforms Inc.",
     "email": "support@bolta.ai",
     "url": "https://bolta.ai"
   },
