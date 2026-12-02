@@ -152,7 +152,7 @@ AGENT_IGNORED_KEYS = {"permissionMode", "hooks", "mcpServers", "initialPrompt", 
 #: no Bolta tools; its prompt says to stop and the skill does the work itself.
 #: The plugin ships its own server, so its agents name tools under the plugin scope only. A bare
 #: mcp__bolta__ name is flagged by the plugin directory ("missing plugin scope").
-AGENT_PREFIXES = ("mcp__plugin_bolta-social-media_bolta__",)
+AGENT_PREFIXES = ("mcp__plugin_bolta_bolta__",)
 #: An agent may call these and nothing else: reads only.
 AGENT_READ_PREFIXES = ("list-", "get-")
 AGENT_READ_EXTRA = {"search-engagement-opportunities"}
@@ -284,11 +284,11 @@ RESERVED_NAME = re.compile(r"^(claude|anthropic|anthropics|cc-plugin)([-_]|$)|of
 BRAND_WORDS = re.compile(r"\b(claude|anthropic)\b", re.I)
 
 #: Every matcher, in both plugins, must fit any server name followed by one of Bolta's tool names.
-#: The full plugin's own server is mcp__plugin_bolta-social-media_bolta__<tool>; a claude.ai connector's tools are
+#: The full plugin's own server is mcp__plugin_bolta_bolta__<tool>; a claude.ai connector's tools are
 #: mcp__claude_ai_<name>__<tool>; a server added by hand is mcp__<name>__<tool>; and the person chose
 #: <name>. Some hosts name a connector by its id. A matcher that only fit names containing "bolta" would
 #: leave a Bolta added as "social" with no check while SessionStart says checks are on.
-SAMPLES_HIT = ("mcp__plugin_bolta-social-media_bolta__{t}", "mcp__bolta__{t}", "mcp__bolta-acme__{t}", "mcp__BOLTA__{t}",
+SAMPLES_HIT = ("mcp__plugin_bolta_bolta__{t}", "mcp__bolta__{t}", "mcp__bolta-acme__{t}", "mcp__BOLTA__{t}",
                "mcp__claude_ai_Bolta__{t}", "mcp__claude_ai_BOLTA__{t}", "mcp__claude_ai_Bolta_Acme__{t}",
                "mcp__claude_ai_Social_posts__{t}", "mcp__social__{t}", "mcp__my-posts__{t}",
                "mcp__0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d__{t}")
@@ -298,8 +298,8 @@ MARK_ONLY_TOOLS = {"create-content-campaign"}
 
 #: Which plugin is being checked. Messages carry it for the bundle and the checks so the three never blur.
 _ctx = [""]
-#: The plugin's name, which is also its slash-command namespace (/bolta-social-media:bolta).
-_ns = ["bolta-social-media"]
+#: The plugin's name, which is also its slash-command namespace (/bolta:bolta).
+_ns = ["bolta"]
 
 errors: list[str] = []
 warns: list[str] = []
@@ -599,7 +599,7 @@ def check_layout(plugin: pathlib.Path, bundle: bool = False):
     so there are none. The bundle has no agents: chat ignores them, and an agent's tool list names
     the server, which the bundle's connection can call anything."""
     if (plugin / "commands").exists():
-        err("commands/", "no commands; every skill already shows as /bolta-social-media:<name>")
+        err("commands/", "no commands; every skill already shows as /bolta:<name>")
     if bundle and (plugin / "agents").exists():
         err("agents/", "the skills-only bundle ships no subagents (their tool list names the server, and its connection has any name)")
     skills = {}
@@ -1072,15 +1072,15 @@ def check_lint(plugin, skills):
         scan = split_frontmatter(body)[1] if rel.parts[0] == "agents" else body  # an agent's tools: line must name servers
         for m in re.finditer(r"mcp__[\w-]*", scan):
             # The README may name a whole server as a permission rule
-            # (mcp__plugin_bolta-social-media_bolta), never one tool (mcp__<server>__<tool>).
+            # (mcp__plugin_bolta_bolta), never one tool (mcp__<server>__<tool>).
             if rel.as_posix() == "README.md" and "__" not in m.group(0)[len("mcp__"):]:
                 continue
             err(rel, "write bare tool ids; mcp__ names belong only in hooks and evals "
                      "(the README may name a whole server as a permission rule)")
             break
         for m in re.finditer(r"(?<![\w:/.~-])/(setup|draft|plan-week|status|review|inbox|report|today|start|post|routine|campaign|results|voice|replies|connect|fix|my-workflow)\b(?!-)", body):
-            err(rel, f"bare slash command {m.group(0)!r}; skills are namespaced (/{_ns[0]}:{m.group(1)}), and bare /review and /status are Claude Code built-ins")
-        for m in re.finditer(r"/bolta(?:-skills|-social-media)?:([a-z][a-z0-9-]*)", body):
+            err(rel, f"bare slash command {m.group(0)!r}; skills are namespaced (/bolta:{m.group(1)}), and bare /review and /status are Claude Code built-ins")
+        for m in re.finditer(r"/bolta(?:-skills)?:([a-z][a-z0-9-]*)", body):
             if m.group(0).split(":")[0] != f"/{_ns[0]}":
                 err(rel, f"{m.group(0)} uses another plugin's name; this plugin's skills are /{_ns[0]}:<skill>")
             elif m.group(1) not in skill_names:
@@ -1127,7 +1127,7 @@ def check_generation_setup(plugin):
 #: Prompts appear as they come up; a specific tool may be named only in the hooks and evals.
 BLANKET_PERMISSION = re.compile(
     r"(?i)(/permissions|--dangerously|bypassPermissions|skip[- ]?permissions|fewer prompts|"
-    r"allow\s+`?mcp__plugin_bolta-social-media_bolta`?(?!__)|allow (all|every) (bolta )?tools)")
+    r"allow\s+`?mcp__plugin_bolta_bolta`?(?!__)|allow (all|every) (bolta )?tools)")
 
 
 def check_blanket_permission(plugin):
@@ -1367,7 +1367,7 @@ def run_checks(plugin, marketplace, tools_by_name, checks, gated, bundle=False, 
     """Every check for one listed plugin. Returns the tool ids its files reference."""
     _ctx[0] = "[bolta-skills] " if bundle else ""
     manifest = check_manifest(plugin)
-    _ns[0] = manifest.get("name") or ("bolta-skills" if bundle else "bolta-social-media")
+    _ns[0] = manifest.get("name") or ("bolta-skills" if bundle else "bolta")
     if bundle and manifest.get("name") != "bolta-skills":
         err(".claude-plugin/plugin.json", f"the bundle is named bolta-skills (got {manifest.get('name')!r})")
     if manifest.get("userConfig"):

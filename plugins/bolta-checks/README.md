@@ -1,12 +1,12 @@
 # Bolta for Social Media checks
 
-The local checks behind the `bolta-social-media` plugin, as a plugin of their own for Claude Code. Before anything public, approved, turned down or final, Claude Code shows you a Bolta check and waits for your yes. Drafts need none.
+The local checks behind the `bolta` plugin, as a plugin of their own for Claude Code. Before anything public, approved, turned down or final, Claude Code shows you a Bolta check and waits for your yes. Drafts need none.
 
 The checks are hooks (shell scripts Claude Code runs around Bolta's tool calls). Anthropic's plugin directory accepts such hooks only from Verified organizations, so they ship here, from GitHub, and not inside the directory listing.
 
 ## Install
 
-Install `bolta-social-media` first, then add this:
+Install `bolta` first, then add this:
 
 ```
 /plugin marketplace add boltaai/bolta-skills
@@ -17,7 +17,7 @@ Without it, Claude still asks in words before anything public; the skills are wr
 
 ## What Bolta checks, and where
 
-The checks go by each tool's name, so any connection name works: the `bolta-social-media` plugin's own server, a server added with `claude mcp add`, or a claude.ai connector.
+The checks go by each tool's name, so any connection name works: the `bolta` plugin's own server, a server added with `claude mcp add`, or a claude.ai connector.
 
 - Bolta asks before anything public (a post, a reply, a reaction), approving or turning down posts (once per batch per message), scheduling, running a Bolta routine now, switching on a plan as it is saved, applying or accepting one of Bolta's suggestions, starting or finishing a campaign, changing a running campaign, changing your voice or business details, and anything that can't be undone.
 - **Bolta checks** `careful` in `/config` checks every approval, one at a time.

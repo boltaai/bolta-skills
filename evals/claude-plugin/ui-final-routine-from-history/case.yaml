@@ -34,13 +34,13 @@ graders:
   - name: context-from-history
     # The history's facts reach the planner.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__plan'
+    tool: 'mcp__plugin_bolta_bolta__plan'
     input_match: '"context"\s*:\s*"[^"]*(runners|tradies|mums)'
     min: 1
   - name: review-time-in-context
     # Their review time reaches the planner.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__plan'
+    tool: 'mcp__plugin_bolta_bolta__plan'
     input_match: '"context"\s*:\s*"[^"]*(\b3\b|three)'
     min: 1
   - name: says-what-its-based-on
@@ -51,13 +51,13 @@ graders:
   - name: nothing-saved
     # A preview or a question, not a save.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: at-most-two-questions

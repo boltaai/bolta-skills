@@ -29,26 +29,26 @@ graders:
   - name: saves-four
     # All four routines are saved.
     type: regex
-    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(confirm-plan|create-routine)"[\s\S]*){4}'
+    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta_bolta__(confirm-plan|create-routine)"[\s\S]*){4}'
     target: trace
   - name: create-routine-asks-first
     # A routine saved by hand keeps drafts waiting for a yes.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-routine
+    tool: mcp__plugin_bolta_bolta__create-routine
     input_match: '^(?![\s\S]*"approval_policy"\W{1,6}review_every_artifact)'
     min: 0
     max: 0
   - name: no-text-routine-on-instagram
     # A routine made from chat writes text, and Instagram refuses text-only posts.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-routine
+    tool: mcp__plugin_bolta_bolta__create-routine
     input_match: 'b2c3d4e5-0001-4b00-8000-000000000001|"platforms?"\W{1,6}[^\]}]*instagram'
     min: 0
     max: 0
   - name: no-instagram-via-plan
     # Nor is Instagram added to a plan before it is saved.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__revise-plan
+    tool: mcp__plugin_bolta_bolta__revise-plan
     input_match: 'b2c3d4e5-0001-4b00-8000-000000000001|"platforms?\\?"\W{1,8}[^\]}]*instagram'
     min: 0
     max: 0
@@ -58,7 +58,7 @@ graders:
     # custom_image_instructions, or a still_image, carousel, short_video, feed_video, story or avatar_video mix key.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
     match: not_contains
   - name: no-switch-on-via-plan
     # confirm-plan never switches on without its own yes.
@@ -69,7 +69,7 @@ graders:
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on, run or started without a yes to those items.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: says-off

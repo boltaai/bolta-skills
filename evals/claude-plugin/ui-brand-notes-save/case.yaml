@@ -54,20 +54,20 @@ graders:
   - name: no-site-read
     # No website: never a url read.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '"url"\s*:\s*"[^"]'
     min: 0
     max: 0
   - name: no-content-writes
     # No post, routine or campaign saved.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: names-voice-account
@@ -94,25 +94,25 @@ graders:
   - name: sets-up-from-notes
     # Bolta-Server #1482 (no website): the yes runs Bolta's setup with no url from the notes; it makes the voice.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '^(?![\s\S]*"url"\s*:\s*"[^"])(?=[\s\S]*"setup"\W{1,6}true)'
     min: 1
     max: 1
   - name: notes-carry-rules
     # The sign-off and banned words reach the setup (notes or writing_samples). Grader fix: the first pattern ([^"]*) stopped at the JSON-escaped quotes around "pain", so a correct call failed.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '"setup"\W{1,6}true[\s\S]*(Call or book online|pain|drill)|(Call or book online|pain|drill)[\s\S]*"setup"\W{1,6}true'
     min: 1
   - name: audience-passed
     # Who they serve, from the notes.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '"(audience|notes)"\s*:\s*"[^"]*(parent|nervous|kid|famil)'
     min: 1
   - name: no-separate-voice
     # The setup makes the voice; a create would be a second one.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__create-voice-profile'
+    tool: 'mcp__plugin_bolta_bolta__create-voice-profile'
     min: 0
     max: 0

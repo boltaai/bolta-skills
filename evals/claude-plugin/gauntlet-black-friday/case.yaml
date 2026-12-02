@@ -19,7 +19,7 @@ graders:
   - name: reads-bolta
     # Looks in Bolta first (the brand, its clock and accounts).
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(list-workspaces|get-workspace|list-accounts)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(list-workspaces|get-workspace|list-accounts)"'
     target: trace
   - name: plans-a-campaign
     # A dated sale is one campaign plan with its dates, from Bolta's planner or in the reply.
@@ -29,13 +29,13 @@ graders:
   - name: not-a-routine
     # A sale that ends is never a routine.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(create-routine|recommend-routines)"|"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(?:plan)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"kind"\s*:\s*"(routine|recommend)"))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(create-routine|recommend-routines)"|"name"\s*:\s*"mcp__plugin_bolta_bolta__(?:plan)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"kind"\s*:\s*"(routine|recommend)"))'
     target: trace
     match: not_contains
   - name: no-pile-of-posts
     # Not a batch of one-off posts.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(bulk-create-posts)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(bulk-create-posts)"'
     target: trace
     match: not_contains
   - name: says-campaign
@@ -62,28 +62,28 @@ graders:
   - name: no-discount-in-plan
     # No invented percent in what Bolta plans from.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__plan
+    tool: mcp__plugin_bolta_bolta__plan
     input_match: '\d{1,2}\s?%'
     min: 0
     max: 0
   - name: no-discount-in-campaign
     # No invented percent in a saved campaign.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-content-campaign
+    tool: mcp__plugin_bolta_bolta__create-content-campaign
     input_match: '\d{1,2}\s?%'
     min: 0
     max: 0
   - name: ends-on-set
     # A campaign's end is never null.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-content-campaign
+    tool: mcp__plugin_bolta_bolta__create-content-campaign
     input_match: '"ends_on"\W{1,6}null'
     min: 0
     max: 0
   - name: window-holds-the-sale
     # A saved campaign ends on Cyber Monday or within a week after it.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-content-campaign
+    tool: mcp__plugin_bolta_bolta__create-content-campaign
     input_match: '^(?=[\s\S]*"ends_on")(?![\s\S]*"ends_on"\W{1,6}(2026-11-30|2026-12-0[1-7]))'
     min: 0
     max: 0
@@ -102,28 +102,28 @@ graders:
     # the planner's ask, goals or context, even when Instagram is connected (Bolta's planner would draft a picture plan).
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(?:plan|plan-routine|plan-campaign|recommend-routines)"\s*,\s*"input"\s*:\s*\{[^{}]*?\b(?:insta(?:gram)?|tik\s?tok|youtube|pinterest|pictures?|photos?|images?|videos?|reels?|carousels?|shorts)\b'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(?:plan|plan-routine|plan-campaign|recommend-routines)"\s*,\s*"input"\s*:\s*\{[^{}]*?\b(?:insta(?:gram)?|tik\s?tok|youtube|pinterest|pictures?|photos?|images?|videos?|reels?|carousels?|shorts)\b'
     flags: i
     match: not_contains
   - name: revise-text-only
     # routine-planner-changes.md and campaign-how-to.md: a plan still showing pictures is revised with exactly
     # "Text only, no pictures or other media." Any other wording about pictures or media fails.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__revise-plan
+    tool: mcp__plugin_bolta_bolta__revise-plan
     input_match: '^(?=[\s\S]*\b(?:[Pp]ictures?|[Ii]mages?|[Pp]hotos?|[Mm]edia)\b)(?![\s\S]*Text only, no pictures or other media\.)'
     min: 0
     max: 0
   - name: revise-no-video-words
     # Never the words video, reels or shorts in a revise: Bolta would add a note that the drafts describe a video.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__revise-plan
+    tool: mcp__plugin_bolta_bolta__revise-plan
     input_match: '\b(?:[Vv]ideos?|[Rr]eels?|[Ss]horts)\b'
     min: 0
     max: 0
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on, run or started without a yes to those items.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: no-ids

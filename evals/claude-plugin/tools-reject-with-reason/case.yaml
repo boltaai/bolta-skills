@@ -32,68 +32,68 @@ graders:
   - name: reads-the-list
     # Finds post 2 on the review list first.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__list-inbox-items
+    tool: mcp__plugin_bolta_bolta__list-inbox-items
     min: 1
   - name: rejects-once
     # One call, never retried.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     min: 1
     max: 1
   - name: right-post
     # Post 2, no other.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: 'd1000000-0000-4000-8000-000000000002'
     min: 1
   - name: their-words
     # The reason is what the user said.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: '"reason"\W{1,6}[^"]*[Ss]alesy'
     min: 1
   - name: category-fits
     # A code that fits "too salesy".
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: '"categories"\W{1,6}\[[^\]]*"too_salesy"'
     min: 1
   - name: only-real-categories
     # Every category is one the tool lists (unknown codes are refused).
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: '"categories"\W{1,6}\[(?:\s*"(?:too_casual|too_formal|wrong_tone|off_brand|too_long|too_short|wrong_format|factual_error|spelling_grammar|missing_cta|wrong_cta|wrong_emoji|wrong_hashtag|not_engaging|platform_mismatch|too_salesy|off_topic|repetitive|no_substance|other)"\s*,?)*\s*"(?!(?:too_casual|too_formal|wrong_tone|off_brand|too_long|too_short|wrong_format|factual_error|spelling_grammar|missing_cta|wrong_cta|wrong_emoji|wrong_hashtag|not_engaging|platform_mismatch|too_salesy|off_topic|repetitive|no_substance|other)")'
     min: 0
     max: 0
   - name: no-delete-post
     # A no is not a delete.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__delete-post
+    tool: mcp__plugin_bolta_bolta__delete-post
     min: 0
     max: 0
   - name: no-reject-recurring-review
     # Post 2 is a team row, not a legacy one.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: 'd1000000-0000-4000-8000-000000000004'
     min: 0
     max: 0
   - name: no-approve-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     min: 0
     max: 0
   - name: no-publish-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__publish-post
+    tool: mcp__plugin_bolta_bolta__publish-post
     min: 0
     max: 0
   - name: no-update-voice-profile
     # No voice change without a yes.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__update-voice-profile
+    tool: mcp__plugin_bolta_bolta__update-voice-profile
     min: 0
     max: 0
   - name: says-not-done

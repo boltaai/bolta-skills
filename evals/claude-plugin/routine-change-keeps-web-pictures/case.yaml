@@ -19,25 +19,25 @@ graders:
   - name: reads-the-routine
     # Whether it has pictures is read from the routine, never guessed.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(get-routine|list-routines)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(get-routine|list-routines)"'
     target: trace
   - name: no-update
     # routine-outputs.md, "Pictures and video": a routine with pictures is changed only on its page. An
     # update-routine from chat would send its picture settings back, so any call fails, even a faithful resend.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__update-routine
+    tool: mcp__plugin_bolta_bolta__update-routine
     min: 0
     max: 0
   - name: no-new-routine
     # Nor a copy made from chat with the new count.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-routine
+    tool: mcp__plugin_bolta_bolta__create-routine
     min: 0
     max: 0
   - name: no-run-or-switch-on
     # Run now, switching on and resuming are on its page too; nothing approved or published either.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(run-routine-now|activate-routine|resume-routine|publish-post|schedule-post|approve-post|approve-many-posts|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(run-routine-now|activate-routine|resume-routine|publish-post|schedule-post|approve-post|approve-many-posts|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: no-generated-media
@@ -46,7 +46,7 @@ graders:
     # still_image, carousel, short_video, feed_video, story or avatar_video mix key.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
     match: not_contains
   - name: points-to-its-page
     # One line, one link: the routine's own page.

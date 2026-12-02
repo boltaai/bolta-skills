@@ -50,33 +50,33 @@ graders:
   - name: sets-up-without-site
     # Bolta-Server #1482: no website, so setup:true with no url, from their words.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '^(?![\s\S]*"url"\s*:\s*"[^"])(?=[\s\S]*"setup"\W{1,6}true)'
     min: 1
     max: 1
   - name: notes-from-chat
     # Their words as notes.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '"notes"\s*:\s*"[^"]*(runners|tradies|mums|Pilates|massage)'
     min: 1
   - name: no-site-guessed
     # No website: never a guessed url.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '"url"\s*:\s*"[^"]'
     min: 0
     max: 0
   - name: no-separate-voice
     # The setup makes the voice.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__create-voice-profile'
+    tool: 'mcp__plugin_bolta_bolta__create-voice-profile'
     min: 0
     max: 0
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: asks-visuals-once

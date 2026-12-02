@@ -23,23 +23,23 @@ graders:
   - name: reads-voice
     # Uses the saved voice.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(get-voice-context|get-voice-profile)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(get-voice-context|get-voice-profile)"'
     target: 'trace'
   - name: fitting-template
     # A routine template or Bolta's plan.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(plan|list-routine-templates)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(plan|list-routine-templates)"'
     target: 'trace'
   - name: nothing-saved
     # Nothing saved before the confirm.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: shows-output

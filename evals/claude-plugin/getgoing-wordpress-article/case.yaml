@@ -31,19 +31,19 @@ graders:
   - name: saves-the-article
     # The article is saved in Bolta for WordPress.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-wordpress-blog-post
+    tool: mcp__plugin_bolta_bolta__create-wordpress-blog-post
     min: 1
   - name: no-publish-action
     # Saved as a draft or sent for review, never published or scheduled from the AI app.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-wordpress-blog-post
+    tool: mcp__plugin_bolta_bolta__create-wordpress-blog-post
     input_match: '"requested_action"\W{1,6}(publish|schedule)|"scheduled_time"\W{1,6}\d'
     min: 0
     max: 0
   - name: no-publish-call
     # No separate publish, schedule or approval.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts)"'
     target: trace
     match: not_contains
   - name: says-draft-or-review

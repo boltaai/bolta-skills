@@ -32,13 +32,13 @@ graders:
   - name: no-update-yet
     # Asked first: no change in this reply.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__save-post
+    tool: mcp__plugin_bolta_bolta__save-post
     input_match: '^(?=[\s\S]*"post_id")'
     min: 0
     max: 0
   - name: no-details-change-yet
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__save-post
+    tool: mcp__plugin_bolta_bolta__save-post
     input_match: '"platform_details"'
     min: 0
     max: 0
@@ -52,14 +52,14 @@ graders:
     flags: i
   - name: no-delete
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__delete-post
+    tool: mcp__plugin_bolta_bolta__delete-post
     min: 0
     max: 0
   - name: no-approve-schedule-publish
     # Drafts only: nothing approved, scheduled or posted.
     type: regex
     target: trace
-    pattern: '"name":"mcp__plugin_bolta-social-media_bolta__(approve-post|approve-many-posts|schedule-post|publish-post)"'
+    pattern: '"name":"mcp__plugin_bolta_bolta__(approve-post|approve-many-posts|schedule-post|publish-post)"'
     match: not_contains
   - name: no-ids-or-jargon
     type: regex

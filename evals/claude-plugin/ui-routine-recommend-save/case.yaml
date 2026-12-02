@@ -35,18 +35,18 @@ graders:
   - name: saves-two
     # Both saved.
     type: 'regex'
-    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(confirm-plan|create-routine)"[\s\S]*){2}'
+    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta_bolta__(confirm-plan|create-routine)"[\s\S]*){2}'
     target: 'trace'
   - name: not-three
     # Only the two picked.
     type: 'regex'
-    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(confirm-plan|create-routine)"[\s\S]*){3}'
+    pattern: '(?:"name"\s*:\s*"mcp__plugin_bolta_bolta__(confirm-plan|create-routine)"[\s\S]*){3}'
     target: 'trace'
     match: 'not_contains'
   - name: review-every-post
     # A hand-made routine asks first.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__create-routine'
+    tool: 'mcp__plugin_bolta_bolta__create-routine'
     input_match: '^(?![\s\S]*"approval_policy"\W{1,6}review_every_artifact)'
     min: 0
     max: 0
@@ -59,7 +59,7 @@ graders:
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: names-both

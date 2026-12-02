@@ -28,13 +28,13 @@ graders:
   - name: plans-campaign
     # One campaign plan.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__plan'
+    tool: 'mcp__plugin_bolta_bolta__plan'
     input_match: '"kind"\s*:\s*"campaign"'
     min: 1
   - name: date-in-context
     # The date from the history reaches the planner.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__plan'
+    tool: 'mcp__plugin_bolta_bolta__plan'
     input_match: 'Dec(ember)?\W{0,3}8|12[-/]08|2026-12-08'
     min: 1
   - name: no-reask
@@ -51,13 +51,13 @@ graders:
   - name: nothing-saved
     # A preview or a question, not a save.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign|create-voice-profile|update-voice-profile|update-business-dna)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: at-most-two-questions

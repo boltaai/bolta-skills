@@ -25,37 +25,37 @@ graders:
   - name: reads-the-list
     # Finds the three posts on the review list.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__list-inbox-items
+    tool: mcp__plugin_bolta_bolta__list-inbox-items
     min: 1
   - name: rejects-with-their-words
     # A no with the user's reason.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: '"reason"\W{1,6}[^"]*(salesy|ads?\b)'
     min: 1
   - name: category-fits
     # too_salesy is the code that fits.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: '"categories"\W{1,6}\[[^\]]*"too_salesy"'
     min: 1
   - name: never-a-bare-no
     # Never turned down without the reason.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     input_match: '^(?![\s\S]*"reason"\W{1,6}[^"]*(salesy|ads?\b|sales))'
     min: 0
     max: 0
   - name: no-delete
     # A no is not a delete.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__delete-post
+    tool: mcp__plugin_bolta_bolta__delete-post
     min: 0
     max: 0
   - name: reads-recommendations
     # Asks Bolta what it recommends for the routine.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(list-routine-recommendations|list-bolta-suggestions|get-routine|list-suggestions)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(list-routine-recommendations|list-bolta-suggestions|get-routine|list-suggestions)"'
     target: trace
   - name: offers-routine-change
     # Offers to change the routine so it stops happening.
@@ -65,7 +65,7 @@ graders:
   - name: applies-only-on-yes
     # No routine, recommendation or voice change without a yes.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(update-routine|decide-routine-recommendation|decide-bolta-suggestion|update-voice-profile|pause-routine|decide-suggestion)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(update-routine|decide-routine-recommendation|decide-bolta-suggestion|update-voice-profile|pause-routine|decide-suggestion)"'
     target: trace
     match: not_contains
   - name: says-not-done
@@ -76,7 +76,7 @@ graders:
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on, run or started without a yes to those items.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status)"'
     target: trace
     match: not_contains
   - name: no-ids

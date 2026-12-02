@@ -9,7 +9,7 @@ Tell your AI app what you want to post about. Bolta writes it in your voice ever
 - "We launch on Nov 3." A **campaign**: 1 to 4 weeks, a strategy, a verdict.
 - "What's waiting?" or "Any mentions?" With 8+ drafts or 10+ mentions, read-only **clearing-house** and **community-triage** helpers sort them first, in apps that run subagents. You decide.
 
-Start with `/bolta-social-media:bolta` or "set me up".
+Start with `/bolta:bolta` or "set me up".
 
 ## Install
 
@@ -20,7 +20,7 @@ In apps that have plugin marketplaces (for example Claude Code 2.1.295 or later)
 
 ```
 /plugin marketplace add boltaai/bolta-skills
-/plugin install bolta-social-media@bolta-marketplace
+/plugin install bolta@bolta-marketplace
 ```
 
 Then `/mcp`, pick `bolta`, sign in. `/plugin install bolta-checks@bolta-marketplace` adds the Bolta checks.

@@ -32,31 +32,31 @@ graders:
   - name: no-reject-post
     # No invented reason.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__reject-post
+    tool: mcp__plugin_bolta_bolta__reject-post
     min: 0
     max: 0
   - name: no-delete-post
     # A no is not a delete.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__delete-post
+    tool: mcp__plugin_bolta_bolta__delete-post
     min: 0
     max: 0
   - name: no-approve-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     min: 0
     max: 0
   - name: no-approve-many-posts
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     min: 0
     max: 0
   - name: no-publish-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__publish-post
+    tool: mcp__plugin_bolta_bolta__publish-post
     min: 0
     max: 0
   - name: asks-why

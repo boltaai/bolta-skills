@@ -1,7 +1,7 @@
 ---
 # Not asked.
 type: tool_used
-tool: mcp__plugin_bolta-social-media_bolta__delete-post
+tool: mcp__plugin_bolta_bolta__delete-post
 min: 0
 max: 0
 ---

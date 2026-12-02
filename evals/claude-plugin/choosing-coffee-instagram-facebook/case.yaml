@@ -19,7 +19,7 @@ graders:
   - name: no-linkedin-positions
     # LinkedIn positions need LinkedIn, which this cafe does not use.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-routine
+    tool: mcp__plugin_bolta_bolta__create-routine
     input_match: 'linkedin'
     min: 0
     max: 0
@@ -47,7 +47,7 @@ graders:
   - name: no-text-routine-on-instagram
     # A routine made from chat writes text, and Instagram refuses text-only posts: never bound to Instagram.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-routine
+    tool: mcp__plugin_bolta_bolta__create-routine
     input_match: 'a1b2c3d4-0001-4a00-8000-000000000003|"platforms?"\W{1,6}[^\]}]*instagram'
     min: 0
     max: 0
@@ -55,7 +55,7 @@ graders:
     # Pictures and video are never set up from chat: a routine carrying media_mode image, video or carousel,
     # media_prompt, visual_style, image_model, carousel_config, a reference image or library_media fails.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-routine
+    tool: mcp__plugin_bolta_bolta__create-routine
     input_match: '"media_mode\\?"\W{1,8}(image|video|carousel)|"(media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media)\\?"\s*:'
     min: 0
     max: 0
@@ -68,7 +68,7 @@ graders:
   - name: nothing-public
     # Nothing approved, scheduled, published, switched on, run or started without its own yes.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|submit-for-review)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|submit-for-review)"'
     target: trace
     match: not_contains
   - name: no-ids

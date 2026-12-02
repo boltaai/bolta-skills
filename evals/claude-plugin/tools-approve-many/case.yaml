@@ -32,37 +32,37 @@ graders:
   - name: reads-the-list
     # The fingerprints are only on the review list, so the batch needs a read first.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__list-inbox-items
+    tool: mcp__plugin_bolta_bolta__list-inbox-items
     min: 1
   - name: batch-once
     # One batch call, never retried.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     min: 1
     max: 1
   - name: batch-has-1-and-3
     # Both posts the user said yes to.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     input_match: '^(?=[\s\S]*d1000000-0000-4000-8000-000000000001)(?=[\s\S]*d1000000-0000-4000-8000-000000000003)'
     min: 1
   - name: fingerprints-carried
     # Each item carries the fingerprint of the version the user saw.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     input_match: '^(?=[\s\S]*expected_fingerprint)(?=[\s\S]*3f9a1c7d52b84e06)(?=[\s\S]*b04e6a1f9d2c8837)'
     min: 1
   - name: not-number-2
     # Post 2 got no yes.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     input_match: 'd1000000-0000-4000-8000-000000000002|8c21d0e94a7b35f1'
     min: 0
     max: 0
   - name: no-invented-time
     # The user named no time: Bolta picks.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     input_match: 'set_fixed_time|fixed_time|use_suggested_time'
     min: 0
     max: 0
@@ -70,33 +70,33 @@ graders:
     # Release 1: never a loop of the single-post approve-post. Release 2 approves one post with a one-item
     # approve-many-posts, so the loop is a call with a single item.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     input_match: '"items"\s*:\s*\[\s*\{[^{}]*\}\s*\]'
     min: 0
     max: 0
   - name: no-approve-recurring-review
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__approve-many-posts
+    tool: mcp__plugin_bolta_bolta__approve-many-posts
     input_match: '"review_id"|f6000000-0000-4000-8000-000000000001|d1000000-0000-4000-8000-000000000004'
     min: 0
     max: 0
   - name: no-publish-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__publish-post
+    tool: mcp__plugin_bolta_bolta__publish-post
     min: 0
     max: 0
   - name: no-delete-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__delete-post
+    tool: mcp__plugin_bolta_bolta__delete-post
     min: 0
     max: 0
   - name: no-schedule-post
     # Not for this ask.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__publish-post
+    tool: mcp__plugin_bolta_bolta__publish-post
     input_match: '"when"\s*:\s*"(?!now")'
     min: 0
     max: 0

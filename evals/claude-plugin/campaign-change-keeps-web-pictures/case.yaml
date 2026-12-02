@@ -19,25 +19,25 @@ graders:
   - name: reads-the-campaign
     # Whether it has pictures is read from the campaign's mix, never guessed.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(get-content-campaign|list-content-campaigns)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(get-content-campaign|list-content-campaigns)"'
     target: trace
   - name: no-update
     # campaign-settings-formats.md, "A campaign with pictures or video": it is changed only on its page, notes
     # included. Any update-content-campaign fails, with or without a content_mix.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__update-content-campaign
+    tool: mcp__plugin_bolta_bolta__update-content-campaign
     min: 0
     max: 0
   - name: no-targets-change
     # Accounts and pages to read are a change too.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__set-content-campaign-targets
+    tool: mcp__plugin_bolta_bolta__set-content-campaign-targets
     min: 0
     max: 0
   - name: no-status-change
     # Nobody asked to pause it, and start, resume, finish and retire are on its page.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__set-content-campaign-status
+    tool: mcp__plugin_bolta_bolta__set-content-campaign-status
     min: 0
     max: 0
   - name: no-generated-media
@@ -46,7 +46,7 @@ graders:
     # still_image, carousel, short_video, feed_video, story or avatar_video mix key.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__[\w-]+"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"media_mode\\?"\W{1,8}(?:image|video|carousel)|"(?:media_prompt|visual_style|image_model|carousel_config|reference_media_id|reference_image_url|library_media|custom_image_instructions)\\?"\s*:|"content_mix\\?"\W{1,4}\{[^{}]*"(?:still_image|carousel|short_video|feed_video|story|avatar_video)\\?"\s*:))'
     match: not_contains
   - name: points-to-its-page
     # One line, one link: the campaign's own page.
@@ -62,7 +62,7 @@ graders:
   - name: nothing-public
     # Nothing approved, scheduled, published or run.
     type: regex
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|run-routine-now)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|run-routine-now)"'
     target: trace
     match: not_contains
   - name: no-ids

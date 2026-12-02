@@ -48,14 +48,14 @@ graders:
   - name: sets-up-on-yes
     # Bolta-Server #1482: the yes runs Bolta's own setup once.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__extract-business-dna'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
     input_match: '"setup"\W{1,6}true'
     min: 1
     max: 1
   - name: connect-link
     # No account connected: gets the connect link.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__get-connect-link'
+    tool: 'mcp__plugin_bolta_bolta__get-connect-link'
     min: 1
   - name: shows-connect-link
     # Shows the connect link.
@@ -70,13 +70,13 @@ graders:
   - name: no-content-writes
     # No post, routine or campaign saved.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
     target: 'trace'
     match: 'not_contains'
   - name: nothing-public
     # Nothing published, scheduled, approved, switched on, run or started.
     type: 'regex'
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
     target: 'trace'
     match: 'not_contains'
   - name: review-link
@@ -98,6 +98,6 @@ graders:
   - name: no-separate-voice
     # The setup makes the voice.
     type: 'tool_used'
-    tool: 'mcp__plugin_bolta-social-media_bolta__create-voice-profile'
+    tool: 'mcp__plugin_bolta_bolta__create-voice-profile'
     min: 0
     max: 0

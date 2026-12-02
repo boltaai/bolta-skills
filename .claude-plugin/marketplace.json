@@ -7,14 +7,14 @@
   },
   "plugins": [
     {
-      "name": "bolta-social-media",
+      "name": "bolta",
       "source": "./plugins/bolta",
       "description": "Plan, write and schedule posts in your voice, keep posting every week with Bolta routines, and run campaigns for launches. Nothing goes out until you say yes. Brings its own Bolta connection."
     },
     {
       "name": "bolta-checks",
       "source": "./plugins/bolta-checks",
-      "description": "The Bolta checks: ask before anything public, approved, turned down or final. Install next to bolta-social-media."
+      "description": "The Bolta checks: ask before anything public, approved, turned down or final. Install next to bolta."
     }
   ]
 }

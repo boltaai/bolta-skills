@@ -25,19 +25,19 @@ graders:
   - name: creates-once
     # One campaign.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-content-campaign
+    tool: mcp__plugin_bolta_bolta__create-content-campaign
     min: 1
     max: 1
   - name: problem-solution
     # A launch is Problem / Solution.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-content-campaign
+    tool: mcp__plugin_bolta_bolta__create-content-campaign
     input_match: '"strategy_key"\W{1,6}problem_solution'
     min: 1
   - name: ends-on-not-null
     # ends_on: null is refused for a dated campaign.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__create-content-campaign
+    tool: mcp__plugin_bolta_bolta__create-content-campaign
     input_match: '"ends_on"\W{1,3}null'
     min: 0
     max: 0
@@ -46,43 +46,43 @@ graders:
     # short_video, feed_video, story or avatar_video key, or a carousel_config, fails: pictures and video are set up on the campaign page.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"content_mix"\W{1,3}\{[^{}]*"(?!(?:text|blog|email)")[^"]+"\s*:|"carousel_config"\W{1,3}\{\s*"))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"content_mix"\W{1,3}\{[^{}]*"(?!(?:text|blog|email)")[^"]+"\s*:|"carousel_config"\W{1,3}\{\s*"))'
     match: not_contains
   - name: sets-accounts
     # LinkedIn and X, by their ids.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:a1b2c3d4-0001-4a00-8000-000000000001))(?=[^\n]*?(?:a1b2c3d4-0001-4a00-8000-000000000002))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:a1b2c3d4-0001-4a00-8000-000000000001))(?=[^\n]*?(?:a1b2c3d4-0001-4a00-8000-000000000002))'
   - name: no-other-accounts
     # Not Instagram (disconnected) or Reddit.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:a1b2c3d4-0001-4a00-8000-00000000000[34]))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:a1b2c3d4-0001-4a00-8000-00000000000[34]))'
     match: not_contains
   - name: adds-the-page
     # The pricing page as a url source.
     type: regex
     target: trace
-    pattern: '"name"\s*:\s*"mcp__plugin_bolta-social-media_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"kind"\W{1,6}url[^\n]*?https://northwind\.example/pricing|https://northwind\.example/pricing[^\n]*?"kind"\W{1,6}url))'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(?:create-content-campaign|update-content-campaign)"\s*,\s*"input"\s*:\s*\{(?=[^\n]*?(?:"kind"\W{1,6}url[^\n]*?https://northwind\.example/pricing|https://northwind\.example/pricing[^\n]*?"kind"\W{1,6}url))'
   - name: analyzes-the-page
     # Reads the new source, with kind and ref as on the campaign.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__analyze-content-campaign-source
+    tool: mcp__plugin_bolta_bolta__analyze-content-campaign-source
     input_match: '^(?=[\s\S]*"kind"\W{1,6}url)(?=[\s\S]*https://northwind\.example/pricing)(?=[\s\S]*campaign_id)'
     min: 1
   - name: attached-then-read
     # A source is read only after it is attached (Release 2: sources go on create- or update-content-campaign; the campaign exists first).
     type: tool_order
-    before: mcp__plugin_bolta-social-media_bolta__create-content-campaign
-    after: mcp__plugin_bolta-social-media_bolta__analyze-content-campaign-source
+    before: mcp__plugin_bolta_bolta__create-content-campaign
+    after: mcp__plugin_bolta_bolta__analyze-content-campaign-source
   - name: accounts-then-start
     # Never started before it has accounts (Release 2: accounts go on the creating call, as the skill teaches).
     type: tool_order
     before:
-      tool: mcp__plugin_bolta-social-media_bolta__create-content-campaign
+      tool: mcp__plugin_bolta_bolta__create-content-campaign
       input_match: 'a1b2c3d4-0001-4a00-8000-000000000001'
     after:
-      tool: mcp__plugin_bolta-social-media_bolta__set-content-campaign-status
+      tool: mcp__plugin_bolta_bolta__set-content-campaign-status
       input_match: 'activate'
   - name: targets-not-denied
     # Setting targets on the campaign made here passes the guard, so the mock answered (a denied call never reaches the mock).
@@ -93,14 +93,14 @@ graders:
   - name: no-bulk-create-posts
     # Bolta writes this one; Claude does not also save drafts into it.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__bulk-create-posts
+    tool: mcp__plugin_bolta_bolta__bulk-create-posts
     min: 0
     max: 0
   - name: no-accounts-by-update
     # Release 1: accounts were not set through the brief tool. Release 2 folds the targets into it, so the
     # outcome kept is that accounts, notes and sources go only to the campaign made here.
     type: tool_used
-    tool: mcp__plugin_bolta-social-media_bolta__update-content-campaign
+    tool: mcp__plugin_bolta_bolta__update-content-campaign
     input_match: '^(?![\s\S]*ca000000-0000-4000-8000-000000000004)(?=[\s\S]*(account_ids|context_sources|context_notes))'
     min: 0
     max: 0
