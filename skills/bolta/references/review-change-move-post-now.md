@@ -23,7 +23,8 @@ Read before editing a post that waits or is scheduled, moving a time, posting no
 ## Post now
 
 - "Post it now" is a yes only for the posts it names, after the user saw their exact text, or for a task they handed you that includes posting it ([whose yes](review-authority.md)).
-- The yes move first, then `publish-post` with `when: "now"`.
+- For a Draft or Pending Approval post known to have been created by this person's AI app, check `list-workspaces` before submitting it for team review. When `approval.this_connection_publishes_own_posts` is true for its workspace and the user has said yes to posting it now, call `publish-post` with `when: "now"` directly, unless an explicit refusal or known client/quality blocker already applies. Honor host and Bolta checks. The server decides eligibility; an inbox self-approval flag only governs human-style approval and does not establish a publish refusal. For WordPress, start with [WordPress articles](post-wordpress.md).
+- For other posts that need approval, follow the yes move, then use `publish-post` with `when: "now"`. If Bolta refuses an action, stop and report the handoff from the result.
 - Review mode on: nothing posts right away. Offer a time a few minutes away instead (`set_fixed_time`, at least 2 minutes ahead).
 - It can't be recalled once out ([fix](fix.md)): read the account and first words back before the call.
 - Check it with `get-post` and its `post_id`, not a list: only Published went out. Queued, Processing, Scheduled, Draft and Pending Approval did not.
