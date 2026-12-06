@@ -2,6 +2,10 @@
 
 Read before carrying out decisions. Times: [review-times.md](review-times.md). Library posts, send-backs: [review-more-decisions.md](review-more-decisions.md). Credits: [review-credits.md](review-credits.md).
 
+## Before this workflow
+
+This workflow is for approval decisions, not every request to publish. If the user asked to publish now, first follow [post now](review-change-move-post-now.md) and, for WordPress, [WordPress articles](post-wordpress.md). An explicitly authorized own-post publication uses the publish gate directly when eligible. Never route it into team review merely to obtain a fingerprint.
+
 ## Order inside one reply
 
 1. `submit-for-review` for every yes not yet on the list, in one call. `note`: a short factual note for reviewers, never invented urgency. Never pass `reviewer_ids` here: a send to a person is its own yes ([send to a person](review-client-send.md)), and you never approve those posts yourself. A post "held back: needs a human edit", or a quality refusal (it carries `how_to_fix`), gets new text via `save-post` with `post_id` and `content` (that edit asks once), then is shown again, not approved now.
