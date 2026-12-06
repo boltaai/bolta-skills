@@ -14,6 +14,15 @@ Bolta facts only. Write the article as usual.
 - **Timeouts:** check with `get-post` (or recent WordPress drafts), then retry with the same `idempotency_key`.
 - **Offer once:** "Want posts written from each new article?" A Bolta routine does that ([routine](routine.md)) once the blog is connected in Bolta.
 
+## Publish now (interactive and scheduled)
+
+- Start here for WordPress, not the generic review workflow. Read `list-workspaces` for the target workspace before routing a publish request. The user's explicit request to publish this exact article, or delegated write-and-publish task, is the yes; do not interpret a draft-only request as publication.
+- New article, with a yes covering publication and `approval.this_connection_publishes_own_posts: true`: use `create-wordpress-blog-post` with `requested_action: "publish"`, the existing SEO/media requirements and a stable idempotency key. Do not create a second article when a saved draft already exists.
+- Existing article, with that same permission and known AI-app ownership: read `get-post` for the exact post, then use `publish-post` with `when: "now"` on its existing ID. Both Draft and Pending Approval may qualify under the server's own-post rule. Do not call `submit-for-review` or `approve-many-posts` first merely because the post is a draft or has a team review. A blocked self-approval flag is not the same as a server publication refusal.
+- The server remains authoritative for post ownership, status, roles, client sign-off, active client review, quality and approval integrity. Honor any host or Bolta check. If the permission is false/unknown, ownership cannot be established, or the server refuses, follow the review authority guidance; never change settings, impersonate a reviewer, retry a refusal through a different endpoint, or recreate a post to get it published.
+- Interactive and unattended tasks use the same permission; unattended tasks additionally need a delegated publish instruction. Never approve on behalf of a missing human.
+- Read back with `get-post` and WordPress details. Report live only when publication is confirmed; report the actual permalink and featured image confirmation when available, otherwise identify what is unverified.
+
 ## Always
 
 - No time or publish action in the saving call without a yes that covers it.
