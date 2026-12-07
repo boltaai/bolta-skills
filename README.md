@@ -2,6 +2,8 @@
 
 One skill that lets an AI assistant run a brand's social media in [Bolta](https://bolta.ai): write posts in your voice, decide what goes out from one review list, keep posting every week with Bolta routines, run campaigns for launches, answer comments and read the results. Drafts save freely. Nothing is approved, scheduled or published until you say yes.
 
+New to Bolta? See [what Bolta's social media agents do](https://bolta.ai/ai-social-media-agent) and the [Bolta MCP server for social media](https://bolta.ai/mcp).
+
 Two parts, and every client needs both:
 
 - **The Bolta connection**: a hosted server at `https://mcp.bolta.ai/mcp`. You sign in to Bolta in the browser the first time; there is no key to paste.
@@ -12,9 +14,9 @@ Two parts, and every client needs both:
 
 | Client | Connection | Skill | Status |
 |-|-|-|-|
-| Claude Code | the plugin brings it | the plugin brings it | Checked in CI; behavioural evals run against a mock Bolta |
-| claude.ai, Claude desktop, Cowork | Customize > Connectors | install the plugin, or upload the skill | Not tested end to end |
-| Cursor | `mcp.json` in this repository | `skills/bolta` | Manifest follows Cursor's plugin docs; not tested |
+| [Claude Code](https://bolta.ai/integrations/claude-code) | the plugin brings it | the plugin brings it | Checked in CI; behavioural evals run against a mock Bolta |
+| [claude.ai, Claude desktop, Cowork](https://bolta.ai/integrations/claude) | Customize > Connectors | install the plugin, or upload the skill | Not tested end to end |
+| [Cursor](https://bolta.ai/integrations/cursor) | `mcp.json` in this repository | `skills/bolta` | Manifest follows Cursor's plugin docs; not tested |
 | Gemini CLI | `gemini-extension.json` | `skills/bolta` | Manifest follows the extension docs; not tested |
 | Codex CLI | `~/.codex/config.toml` | `npx skills add` | Not tested |
 | Grok Build | `grok mcp add` | reads this repository as a Claude Code marketplace | Not tested |
@@ -139,6 +141,14 @@ sh tools/run_plugin_evals.sh safety          # live behavioural checks against m
 - Skills state facts about the Bolta server (what a tool really does, which errors it returns). When the server changes, re-verify the affected skill; the checker only catches names and arguments. The shipped files cite no server paths: this repository is public.
 - The plugin folder must contain only what users need. Test fixtures live in `evals/`.
 <!-- /host-note -->
+
+## Learn more
+
+- [Bolta MCP server documentation](https://bolta.ai/docs/mcp): every tool, sign-in and limits
+- [MCP social media server](https://bolta.ai/mcp): what the connection does for LinkedIn, X and other networks
+- [Social media agents](https://bolta.ai/ai-social-media-agent): what the agents draft, and how approval works
+- [Social media approval workflow](https://bolta.ai/social-media-approval-workflow): client and team sign-off before anything posts
+- Setup guides: [Claude](https://bolta.ai/integrations/claude), [Claude Code](https://bolta.ai/integrations/claude-code), [Cursor](https://bolta.ai/integrations/cursor), [ChatGPT](https://bolta.ai/integrations/chatgpt), [all AI agents and plugins](https://bolta.ai/integrations/ai-agents)
 
 ## Licence
 
