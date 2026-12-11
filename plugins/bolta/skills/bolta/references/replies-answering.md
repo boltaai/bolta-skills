@@ -32,7 +32,7 @@
 
 `list-accounts` with `capabilities: true` (live, per account) wins over this table.
 
-**A reaction** is public too: show which post and which reaction, get a yes, then `react-to-social-content(account_id, target_url, reaction)` with like, upvote, repost, favorite or boost as the table allows. A downvote only when the user named it. Worked, with a Reddit reply: [replies-triage](../examples/replies-triage.json). Reddit limits: [replies-reddit.md](replies-reddit.md).
+**A reaction** is public too: show which post and which reaction, get a yes, then `react-to-social-content(account_id, target_url, reaction)` with like, upvote, repost, favorite or boost as the table allows. A downvote only when the user named it. Worked, with a Reddit reply: [replies-triage](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/replies-triage.json). Reddit limits: [replies-reddit.md](replies-reddit.md).
 
 ## When it goes wrong
 

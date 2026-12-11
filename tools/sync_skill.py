@@ -6,6 +6,10 @@ self-contained). Two things are derived from it and never edited by hand:
 
   skills/bolta/     the same files at the repository root, where every other client looks for a
                     skill (the open `skills` installer, a Cursor plugin, a Gemini CLI extension)
+
+skills/bolta/examples/ is the one exception: it is the source, edited by hand, and never generated.
+The worked examples stay out of the plugin because Anthropic's directory refuses a plugin holding
+more than 500 KiB of text from an organization it has not verified; the skill links them by URL.
   the reconnect-notice matcher in plugins/bolta-checks/hooks/hooks.json, which lists tools by name
                     (any server name is too wide for a hook that runs after every call)
 
@@ -30,6 +34,8 @@ CHECKS = REPO / "plugins" / "bolta-checks"
 #: The skill on its own at the repository root, byte for byte the plugin's.
 ROOT_SKILL = REPO / "skills" / "bolta"
 SKILL_SRC = "skills/bolta"
+#: The folder of skills/bolta that is the source, not generated (the worked examples).
+NOT_GENERATED = "examples"
 
 #: Bolta tools whose name has no hyphen.
 ONE_WORD_TOOLS = ("plan",)
@@ -99,14 +105,19 @@ def dumps(obj: dict) -> bytes:
 def generate_root_skill(src: pathlib.Path = SRC) -> dict[str, tuple[bytes, bool]]:
     """skills/bolta at the repository root: the plugin's skill folder, unchanged."""
     base = src / SKILL_SRC
-    return {p.relative_to(base).as_posix(): (_read(p), False)
-            for p in sorted(base.rglob("*")) if p.is_file() and p.name != ".DS_Store"}
+    files = {p.relative_to(base).as_posix(): (_read(p), False)
+             for p in sorted(base.rglob("*")) if p.is_file() and p.name != ".DS_Store"}
+    if any(rel.split("/")[0] == NOT_GENERATED for rel in files):
+        raise SystemExit(f"sync_skill: {base / NOT_GENERATED} must not exist; the examples live in skills/bolta/{NOT_GENERATED}")
+    return files
 
 
 def existing(dst: pathlib.Path) -> dict[str, tuple[bytes, bool]]:
     out: dict[str, tuple[bytes, bool]] = {}
     if dst.is_dir():
         for path in sorted(dst.rglob("*")):
+            if path.relative_to(dst).parts[0] == NOT_GENERATED:
+                continue
             if path.is_file() or path.is_symlink():
                 out[path.relative_to(dst).as_posix()] = (path.read_bytes() if path.is_file() else b"", bool(path.stat().st_mode & 0o111))
     return out

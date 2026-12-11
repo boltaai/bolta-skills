@@ -92,8 +92,9 @@ That is `.vscode/mcp.json`. Any other client: point it at the same address over 
 
 | Path | What it is |
 |-|-|
-| `plugins/bolta/` | The Claude plugin and **the source of truth**: the skill (`skills/bolta/`: `SKILL.md`, `references/`, `examples/`), two read-only subagents and the Bolta connection (`.mcp.json`). Edit the skill here and nowhere else. |
-| `skills/bolta/` | The skill on its own, for every other client. **Generated**; never edit it by hand. |
+| `plugins/bolta/` | The Claude plugin and **the source of truth**: the skill (`skills/bolta/`: `SKILL.md`, `references/`), two read-only subagents and the Bolta connection (`.mcp.json`). Edit the skill here and nowhere else. |
+| `skills/bolta/` | The skill on its own, for every other client. **Generated** from `plugins/bolta`; never edit it by hand, except `skills/bolta/examples/`. |
+| `skills/bolta/examples/` | The worked examples, and **their source**. They stay out of the plugin because Anthropic's directory refuses more than 500 KiB of text in a plugin from an unverified organization; the skill links them by URL. |
 | `plugins/bolta-checks/` | The hooks behind the Bolta checks, for Claude Code. A plugin of its own because Anthropic's directory accepts command hooks only from Verified organizations. |
 | `.claude-plugin/marketplace.json` | Makes this repository a Claude marketplace listing the two plugins. |
 | `.cursor-plugin/plugin.json`, `mcp.json`, `gemini-extension.json` | The same skill and connection for Cursor and Gemini CLI. |

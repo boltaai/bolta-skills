@@ -17,7 +17,7 @@ Then say what changed, and offer the routine that puts the voice to work:
 
 > Dana's voice is saved, writing as "I", and her LinkedIn now uses it. Acme's voice stays the default for everything else. Want two first-person posts a week from her, ready for her to approve? That's a Bolta routine on her LinkedIn.
 
-Example: [person-voice](../examples/person-voice.json). One idea written for each person on the team: [campaign-formats-and-team](campaign-formats-and-team.md).
+Example: [person-voice](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/person-voice.json). One idea written for each person on the team: [campaign-formats-and-team](campaign-formats-and-team.md).
 
 ## What Bolta learns
 

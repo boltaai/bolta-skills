@@ -1,6 +1,6 @@
 # One weekly Bolta routine for several networks
 
-Read for one weekly routine that posts to two or more networks (a Facebook Page, LinkedIn, Bluesky, X). Posting without a yes each time: [routine-no-approval.md](routine-no-approval.md). Once it's on: [routine-weekly-networks-after.md](routine-weekly-networks-after.md). Worked calls: [setup](../examples/weekly-three-networks-setup.json), then [no approval](../examples/weekly-three-networks-no-approval.json).
+Read for one weekly routine that posts to two or more networks (a Facebook Page, LinkedIn, Bluesky, X). Posting without a yes each time: [routine-no-approval.md](routine-no-approval.md). Once it's on: [routine-weekly-networks-after.md](routine-weekly-networks-after.md). Worked calls: [setup](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/weekly-three-networks-setup.json), then [no approval](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/weekly-three-networks-no-approval.json).
 
 ## In order
 

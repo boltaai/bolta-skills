@@ -10,7 +10,7 @@ Read after the honest read, to pick the single next step. Offer one, never a men
 - **A flop pattern** (one network, format or topic far below the rest over two windows, on synced posts): offer one change to the Bolta routine that writes them, such as fewer posts there or a different topic, shown before and after, saved only on a yes ([routine](routine.md)). A routine with pictures or video: one line, the change is made on its page, bolta.ai/dashboard/routines/<id>.
 - **A disconnected account** behind missing numbers: reconnect first ([connect](connect.md)); nothing else is worth changing until it syncs.
 - **"Send me this every week":** the `performance_digest` Bolta routine ([routine](routine.md)).
-- Worked: [last-week-results](../examples/last-week-results.json).
+- Worked: [last-week-results](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/last-week-results.json).
 
 ## Always
 
