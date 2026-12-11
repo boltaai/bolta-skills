@@ -13,7 +13,7 @@
     },
     {
       "name": "bolta-checks",
-      "source": "./marketplace-only/bolta-checks",
+      "source": "./plugins/bolta-checks",
       "description": "The Bolta checks: ask before anything public, approved, turned down or final. Install next to bolta."
     }
   ]
