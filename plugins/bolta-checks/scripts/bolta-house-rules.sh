@@ -41,5 +41,5 @@ Bolta checks are on in this session.'
 # JSON-escape (backslashes, then double quotes) and join the lines with \n.
 text=$(printf '%s\n' "$rules" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | awk '{ printf "%s%s", (NR > 1 ? "\\n" : ""), $0 }')
 
-printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' "$text"
+printf '{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"%s"}}' "$text"
 exit 0
