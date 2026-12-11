@@ -2,9 +2,9 @@
 
 Read before carrying out decisions. Times: [review-times.md](review-times.md). Library posts, send-backs: [review-more-decisions.md](review-more-decisions.md). Credits: [review-credits.md](review-credits.md).
 
-## Before this workflow
+## Not for publishing now
 
-This workflow is for approval decisions, not every request to publish. If the user asked to publish now, first follow [post now](review-change-move-post-now.md) and, for WordPress, [WordPress articles](post-wordpress.md). An explicitly authorized own-post publication uses the publish gate directly when eligible. Never route it into team review merely to obtain a fingerprint.
+For approval decisions. Asked to publish now? First [post now](review-change-move-post-now.md). An eligible own post with a yes to publish uses the publish gate directly; never send it for review just to get a fingerprint.
 
 ## Order inside one reply
 
