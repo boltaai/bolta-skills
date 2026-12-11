@@ -279,6 +279,8 @@ DIRECTORY_EXT = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg
 CHECKS_EXT = DIRECTORY_EXT | {".sh"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 MAX_TEXT_BYTES = 256 * 1024
+#: The directory's limit for an unverified organization: every file but the images, together.
+MAX_LISTED_NON_IMAGE_BYTES = 500 * 1024
 MAX_FILES = 512
 RESERVED_NAME = re.compile(r"^(claude|anthropic|anthropics|cc-plugin)([-_]|$)|official", re.I)
 BRAND_WORDS = re.compile(r"\b(claude|anthropic)\b", re.I)
@@ -549,6 +551,11 @@ def check_files(plugin: pathlib.Path, bundle: bool = False, checks: bool = False
             err(rel, f"file type {p.suffix or '(none)'} not allowed" + ("" if checks else " in a listed plugin (the directory refuses it from an unverified organization)"))
         if p.suffix.lower() not in IMAGE_EXT and p.stat().st_size > MAX_TEXT_BYTES:
             err(rel, f"{p.stat().st_size} bytes exceeds 256 KiB")
+    if not checks:
+        total = sum(p.stat().st_size for p in files if not p.is_symlink() and p.suffix.lower() not in IMAGE_EXT)
+        if total > MAX_LISTED_NON_IMAGE_BYTES:
+            err(plugin.name, f"{total} bytes of files other than images; the directory accepts at most 500 KiB "
+                        f"({MAX_LISTED_NON_IMAGE_BYTES}) together from an unverified organization")
     if (plugin / "bin").exists():
         err("bin/", "bin/ is not installable on chat or Cowork")
     if (plugin / "CLAUDE.md").exists():
