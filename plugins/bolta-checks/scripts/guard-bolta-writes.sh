@@ -124,7 +124,7 @@ dir="$base/$sid"
 # $1 must contain no double quotes and no backslashes. Every sentence in it
 # stays under 20 words (tools/test_hooks.sh checks).
 ask() {
-  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"%s"}}\n' "$1"
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"%s"}}' "$1"
   exit 0
 }
 
