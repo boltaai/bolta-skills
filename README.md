@@ -94,8 +94,7 @@ That is `.vscode/mcp.json`. Any other client: point it at the same address over 
 |-|-|
 | `plugins/bolta/` | The Claude plugin and **the source of truth**: the skill (`skills/bolta/`: `SKILL.md`, `references/`, `examples/`), two read-only subagents and the Bolta connection (`.mcp.json`). Edit the skill here and nowhere else. |
 | `skills/bolta/` | The skill on its own, for every other client. **Generated**; never edit it by hand. |
-| `marketplace-only/bolta-checks/` | The hooks behind the Bolta checks, for Claude Code, served by this marketplace as `bolta-checks`. Kept out of `plugins/` because Anthropic's directory accepts command hooks only from Verified organizations. |
-| `plugins/bolta-checks/` | A hookless, skill-only `bolta-checks` submitted to Anthropic's directory until the organization is Verified. Not in the marketplace; the hooked plugin above replaces it once Verified. |
+| `plugins/bolta-checks/` | The hooks behind the Bolta checks, for Claude Code. A plugin of its own because Anthropic's directory accepts command hooks only from Verified organizations. |
 | `.claude-plugin/marketplace.json` | Makes this repository a Claude marketplace listing the two plugins. |
 | `.cursor-plugin/plugin.json`, `mcp.json`, `gemini-extension.json` | The same skill and connection for Cursor and Gemini CLI. |
 | `tools/` | The checker, the generator, the hook tests, the eval runner and the saved tool list. |
@@ -127,7 +126,6 @@ python3 -I tools/check_claude_plugin.py      # both plugins: tool names and argu
 python3 -I tools/sync_skill.py --check   # skills/bolta is what the generator writes now (also part of the checker)
 sh tools/test_hooks.sh                       # the hook scripts, 800+ cases, under every awk found (3 minutes)
 claude plugin validate plugins/bolta --strict
-claude plugin validate marketplace-only/bolta-checks --strict
 claude plugin validate plugins/bolta-checks --strict
 claude plugin validate . --strict            # the marketplace
 sh tools/run_plugin_evals.sh safety          # live behavioural checks against mocks; costs a few dollars (also: smoke, quiet, newtools, all)
@@ -139,7 +137,7 @@ sh tools/run_plugin_evals.sh safety          # live behavioural checks against m
 - `skills/bolta` is byte for byte what the generator writes now. The session-start hook in `bolta-checks` ends with "Bolta checks are on in this session"; a skill that sees it lets a check stand in for asking in words, and otherwise asks in words first.
 - Skills use the tools made for Claude when they are offered and fall back when they are not (`approve-post` one at a time; a "no" and campaign accounts go to the dashboard). The evals run both ways: the suite offers the production tools, and the `newtools` cases opt in to the new ones.
 - The checker also holds the house style: one skill, `bolta`. Its `SKILL.md` has eight fixed sections and 1,600 words or fewer (`LC_ALL=C wc -w`, frontmatter excluded), holds the ten house rules word for word as the session-start hook prints them, and links every playbook. The twelve playbooks (`references/<name>.md`) keep five sections (Done when, Know this, Tools, Hand off, Always); every reference is 600 words or fewer and belongs to a playbook (`<playbook>-<topic>.md`). Every `examples/<name>.json` is checked against the tool list: real tools, real argument names, every required argument, no draft saved with a time or an action. The description starts with a verb and says "Use when" once; no internal words in descriptions or quoted lines, no citations of server code, and a guard whose tool list matches the hook matcher.
-- Claude Code pins a plugin to its `version`. Bump `version` in `plugins/bolta/.claude-plugin/plugin.json` and in `marketplace-only/bolta-checks/.claude-plugin/plugin.json` for every change that should reach users; `tools/test_hooks.sh` keeps the two equal.
+- Claude Code pins a plugin to its `version`. Bump `version` in `plugins/bolta/.claude-plugin/plugin.json` and in `plugins/bolta-checks/.claude-plugin/plugin.json` for every change that should reach users; `tools/test_hooks.sh` keeps the two equal.
 - Skills state facts about the Bolta server (what a tool really does, which errors it returns). When the server changes, re-verify the affected skill; the checker only catches names and arguments. The shipped files cite no server paths: this repository is public.
 - The plugin folder must contain only what users need. Test fixtures live in `evals/`.
 <!-- /host-note -->
