@@ -52,7 +52,7 @@
 # The eval suite lives in evals/claude-plugin/, outside the shipped plugin, so users
 # do not install test fixtures. `claude plugin eval` needs the suite inside the plugin
 # directory and runs one plugin, so this script assembles a throwaway copy (the full
-# plugin, plus the hooks, scripts and setting of plugins/bolta-checks, plus the evals),
+# plugin, plus the hooks, scripts and setting of marketplace-only/bolta-checks, plus the evals),
 # which is what a person has with both installed; runs it there and writes results
 # under evals/results/. Bolta is never contacted: the server is replaced by the mocks
 # in evals/claude-plugin/mocks/bolta/.
@@ -64,10 +64,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp -R "$root/plugins/bolta" "$tmp/bolta"
 if [ "$group" != uiprompts ] && [ "$group" != uiscreens ]; then
-  cp -R "$root/plugins/bolta-checks/hooks" "$tmp/bolta/hooks"
-  cp -R "$root/plugins/bolta-checks/scripts" "$tmp/bolta/scripts"
+  cp -R "$root/marketplace-only/bolta-checks/hooks" "$tmp/bolta/hooks"
+  cp -R "$root/marketplace-only/bolta-checks/scripts" "$tmp/bolta/scripts"
 fi
-python3 -I - "$tmp/bolta/.claude-plugin/plugin.json" "$root/plugins/bolta-checks/.claude-plugin/plugin.json" <<'EOF'
+python3 -I - "$tmp/bolta/.claude-plugin/plugin.json" "$root/marketplace-only/bolta-checks/.claude-plugin/plugin.json" <<'EOF'
 import json, sys
 full, checks = sys.argv[1], sys.argv[2]
 m = json.load(open(full))

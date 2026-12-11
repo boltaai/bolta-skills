@@ -6,13 +6,13 @@ self-contained). Two things are derived from it and never edited by hand:
 
   skills/bolta/     the same files at the repository root, where every other client looks for a
                     skill (the open `skills` installer, a Cursor plugin, a Gemini CLI extension)
-  the reconnect-notice matcher in plugins/bolta-checks/hooks/hooks.json, which lists tools by name
+  the reconnect-notice matcher in marketplace-only/bolta-checks/hooks/hooks.json, which lists tools by name
                     (any server name is too wide for a hook that runs after every call)
 
 Usage:
     python3 -I tools/sync_skill.py                # write skills/bolta
     python3 -I tools/sync_skill.py --check        # exit 1 if skills/bolta is out of date
-    python3 -I tools/sync_skill.py --sync-hooks   # refresh the notice matcher in plugins/bolta-checks
+    python3 -I tools/sync_skill.py --sync-hooks   # refresh the notice matcher in marketplace-only/bolta-checks
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SRC = REPO / "plugins" / "bolta"
 #: The checks plugin: the one place hooks/hooks.json and the scripts live.
-CHECKS = REPO / "plugins" / "bolta-checks"
+CHECKS = REPO / "marketplace-only" / "bolta-checks"
 #: The skill on its own at the repository root, byte for byte the plugin's.
 ROOT_SKILL = REPO / "skills" / "bolta"
 SKILL_SRC = "skills/bolta"
@@ -48,7 +48,7 @@ def gated_tools(full_hooks: dict) -> list[str]:
             m = re.search(r"__\(([^)]*)\)\$$", group["matcher"])
             if m:
                 return m.group(1).split("|")
-    raise SystemExit("build_skills_bundle: cannot find the guard matcher in plugins/bolta-checks/hooks/hooks.json")
+    raise SystemExit("build_skills_bundle: cannot find the guard matcher in marketplace-only/bolta-checks/hooks/hooks.json")
 
 
 def skill_tools(src: pathlib.Path) -> set[str]:

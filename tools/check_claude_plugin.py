@@ -22,7 +22,7 @@ the server change is deployed, the live list wins, a changed schema is a warning
 and `--no-pending` makes a missing tool an error again.
 
 It checks two plugins: plugins/bolta (the plugin: the skill, the subagents and
-its own Bolta connection) and plugins/bolta-checks (the hooks and scripts behind
+its own Bolta connection) and marketplace-only/bolta-checks (the hooks and scripts behind
 the Bolta checks). skills/bolta at the repository root, the copy other clients
 read, must match what tools/sync_skill.py would write byte for byte. The listed
 plugin carries no hooks
@@ -76,7 +76,7 @@ import importlib.util
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_PLUGIN = REPO / "plugins" / "bolta"
-DEFAULT_CHECKS = REPO / "plugins" / "bolta-checks"
+DEFAULT_CHECKS = REPO / "marketplace-only" / "bolta-checks"
 DEFAULT_MARKETPLACE = REPO / ".claude-plugin" / "marketplace.json"
 DEFAULT_URL = "https://mcp.bolta.ai/mcp"
 #: The Claude tool list of the server change that adds PENDING_TOOLS: name, title,
@@ -578,7 +578,7 @@ def check_files(plugin: pathlib.Path, bundle: bool = False, checks: bool = False
     for d in ("hooks", "scripts"):
         if (plugin / d).exists():
             err(f"{d}/", "a listed plugin carries no hooks and no scripts (the directory accepts command hooks only from "
-                        "Verified organizations); the Bolta checks live in plugins/bolta-checks")
+                        "Verified organizations); the Bolta checks live in marketplace-only/bolta-checks")
     mcp = plugin / ".mcp.json"
     if bundle:
         # The whole point of the bundle: the person's own connector or server is the only one.
@@ -823,7 +823,7 @@ def check_skills(plugin, skills, tools_by_name, checks):
             if "Bolta house rules:" not in rules_text.split("\n"):
                 err(rel, f"{RULES_SECTION} must open with the line 'Bolta house rules:' (the session-start hook prints the same line)")
             if script_rules is not None and rules != script_rules:
-                err(rel, "the house rules differ from plugins/bolta-checks/scripts/bolta-house-rules.sh; keep them word for word")
+                err(rel, "the house rules differ from marketplace-only/bolta-checks/scripts/bolta-house-rules.sh; keep them word for word")
         refdir = path.parent / "references"
         table = sec.get("Pick the playbook", "")
         for pb in PLAYBOOKS:
@@ -1378,7 +1378,7 @@ def run_checks(plugin, marketplace, tools_by_name, checks, gated, bundle=False, 
     if bundle and manifest.get("name") != "bolta-skills":
         err(".claude-plugin/plugin.json", f"the bundle is named bolta-skills (got {manifest.get('name')!r})")
     if manifest.get("userConfig"):
-        err(".claude-plugin/plugin.json", "userConfig belongs to plugins/bolta-checks (no hook here reads it)")
+        err(".claude-plugin/plugin.json", "userConfig belongs to marketplace-only/bolta-checks (no hook here reads it)")
     check_marketplace(marketplace, plugin, manifest)
     check_files(plugin, bundle)
     skills = check_layout(plugin, bundle)
