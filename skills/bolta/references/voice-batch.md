@@ -1,6 +1,6 @@
 # A batch in the trained voice
 
-Read before running `voice-generate`. Worked: [voice-generate-batch](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/voice-generate-batch.json).
+Read before running `voice-generate`. Worked: [voice-generate-batch](../examples/voice-generate-batch.json).
 
 ## Cost and yes
 

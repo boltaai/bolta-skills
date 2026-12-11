@@ -1,6 +1,6 @@
 # A team version: one idea, a post per person
 
-One idea written as one post for each person or function (2 to 6), each in that person's voice, for the account their voice posts from, saved together as one group on the review list. Call it a team version, never a cascade. Asks: "Have David, Maria and Procurement each post about the new warehouse", "everyone shares the launch in their own words". Worked: [team-version](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/team-version.json). Campaign view of the same: [campaign-formats-and-team.md](campaign-formats-and-team.md).
+One idea written as one post for each person or function (2 to 6), each in that person's voice, for the account their voice posts from, saved together as one group on the review list. Call it a team version, never a cascade. Asks: "Have David, Maria and Procurement each post about the new warehouse", "everyone shares the launch in their own words". Worked: [team-version](../examples/team-version.json). Campaign view of the same: [campaign-formats-and-team.md](campaign-formats-and-team.md).
 
 ## Before planning
 

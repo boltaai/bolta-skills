@@ -1,0 +1,21 @@
+{
+  "ask": "Do Bolta's one.",
+  "playbook": "routine",
+  "before": "Weekly posts is a text routine: get-routine showed no picture or video settings. The reply showed Bolta's recommendation for it (high_rejection: 2 drafts a run instead of 4, because 3 of 5 decided drafts were turned down) and offered an instructions line instead.",
+  "steps": [
+    {
+      "tool": "decide-suggestion",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "suggestion_id": "<recommendation id from list-suggestions with kind routine>",
+        "decision": "accept"
+      },
+      "why": "The user chose Bolta's change over the instructions line, so accept it and nothing else. Accept makes exactly the change shown: output_config count 4 to 2, everything else kept. It returns the routine as it now is; read the count back from that, not from memory. Bolta works out from the id that it is this routine's recommendation."
+    }
+  ],
+  "say": "Done: Weekly posts now writes 2 drafts a run instead of 4, from its next run. I can undo this if you change your mind. Keep giving a reason when you turn one down; that's what Bolta learns from.",
+  "never": [
+    "Also adding the instructions line: one change, one yes.",
+    "Passing a brand suggestion's id, or any id but this recommendation's: accept makes whatever change that row lists."
+  ]
+}

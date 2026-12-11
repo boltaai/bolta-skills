@@ -1,6 +1,6 @@
 # Client approval for an agency, end to end
 
-Read when an agency or team wants a client to sign off, or a client step refuses something. How a request works: [review-client-approval.md](review-client-approval.md). What the client can do: [review-client-details.md](review-client-details.md). Worked: [client-approval-agency](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/client-approval-agency.json).
+Read when an agency or team wants a client to sign off, or a client step refuses something. How a request works: [review-client-approval.md](review-client-approval.md). What the client can do: [review-client-details.md](review-client-details.md). Worked: [client-approval-agency](../examples/client-approval-agency.json).
 
 ## Choosing the setup
 

@@ -1,6 +1,6 @@
 # Accounts added without connecting
 
-A person's account added by name, before anyone hands over a login, so Bolta can learn their voice from pasted posts and write drafts for them. In `list-accounts` its `token_status` is `ghost`. Worked: [ghost-account-connect](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/ghost-account-connect.json).
+A person's account added by name, before anyone hands over a login, so Bolta can learn their voice from pasted posts and write drafts for them. In `list-accounts` its `token_status` is `ghost`. Worked: [ghost-account-connect](../examples/ghost-account-connect.json).
 
 ## What it does and doesn't
 

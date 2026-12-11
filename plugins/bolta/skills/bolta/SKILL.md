@@ -76,7 +76,7 @@ Before the first reply, read [the plain-words list](references/today-plain-words
 
 ## The four moves
 
-Summaries; the playbook has the rest. Worked calls: [examples/](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/README.md).
+Summaries; the playbook has the rest. Worked calls: [examples/](examples/README.md).
 
 **Write.** One post: `save-post` with `content`, `account_ids` and an `idempotency_key`, no `post_id`. Two or more: one `bulk-create-posts`, every item a Draft, then again with only `task_id` until `completed`. Write only from the record ([writing](references/post-writing.md), [voice](references/post-writing-voice.md)): a detail not in it is left out; no stock lines; a missing fact gets a blank ("__% off"). Show every post in full, as Bolta stored it. End: "Saved to <brand> as drafts. Nothing goes out yet. Schedule all N? Or tell me what to change."
 

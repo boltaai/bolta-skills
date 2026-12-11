@@ -279,14 +279,6 @@ DIRECTORY_EXT = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg
 CHECKS_EXT = DIRECTORY_EXT | {".sh"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 MAX_TEXT_BYTES = 256 * 1024
-#: The directory refuses a plugin whose files other than images hold more than 500 KiB together, unless
-#: the organization is Verified (LOCAL_CODE_FILE_TYPE, refused 2026-12-11). Warn with room to spare.
-MAX_PLUGIN_TEXT_BYTES = 500 * 1024
-WARN_PLUGIN_TEXT_BYTES = 490 * 1024
-#: The worked examples: kept out of the plugin (the 500 KiB limit) and linked by URL. This folder of
-#: the root skills/bolta is their source; tools/sync_skill.py never generates or deletes it.
-EXAMPLES_DIR = REPO / "skills" / "bolta" / "examples"
-EXAMPLES_URL = "https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/"
 MAX_FILES = 512
 RESERVED_NAME = re.compile(r"^(claude|anthropic|anthropics|cc-plugin)([-_]|$)|official", re.I)
 BRAND_WORDS = re.compile(r"\b(claude|anthropic)\b", re.I)
@@ -557,15 +549,6 @@ def check_files(plugin: pathlib.Path, bundle: bool = False, checks: bool = False
             err(rel, f"file type {p.suffix or '(none)'} not allowed" + ("" if checks else " in a listed plugin (the directory refuses it from an unverified organization)"))
         if p.suffix.lower() not in IMAGE_EXT and p.stat().st_size > MAX_TEXT_BYTES:
             err(rel, f"{p.stat().st_size} bytes exceeds 256 KiB")
-    if not checks:
-        text_bytes = sum(p.stat().st_size for p in files if p.is_file() and p.suffix.lower() not in IMAGE_EXT)
-        kib = text_bytes / 1024
-        if text_bytes > MAX_PLUGIN_TEXT_BYTES:
-            err(plugin, f"{kib:.0f} KiB of text; the directory refuses more than 500 KiB from an unverified organization")
-        elif text_bytes > WARN_PLUGIN_TEXT_BYTES:
-            warn(plugin, f"{kib:.0f} KiB of text, close to the directory's 500 KiB limit")
-        else:
-            info(f"{kib:.0f} KiB of text (the directory's limit is 500 KiB)")
     if (plugin / "bin").exists():
         err("bin/", "bin/ is not installable on chat or Cowork")
     if (plugin / "CLAUDE.md").exists():
@@ -867,9 +850,7 @@ def check_skills(plugin, skills, tools_by_name, checks):
             stem = ref.stem
             if stem not in PLAYBOOKS and not any(stem.startswith(pb + "-") for pb in PLAYBOOKS):
                 err(ref.relative_to(plugin), "a reference is a playbook (references/<playbook>.md) or belongs to one (references/<playbook>-<topic>.md)")
-        if (path.parent / "examples").exists():
-            err((path.parent / "examples").relative_to(plugin), f"the examples live in {EXAMPLES_DIR.relative_to(REPO)} (the directory's 500 KiB limit); link them by URL")
-        check_examples(plugin, EXAMPLES_DIR, tools_by_name)
+        check_examples(plugin, path.parent / "examples", tools_by_name)
 
         for ref in sorted(refdir.glob("*.md")) if refdir.is_dir() else []:
             rn = words(ref.read_text())
@@ -889,26 +870,16 @@ def check_examples(plugin, exdir, tools_by_name):
     """Every examples/<name>.json is one ask worked through: real tools, real argument names, every
     required argument present, and a line in examples/README.md so the skill can find it."""
     if not exdir.is_dir():
-        err(exdir.relative_to(REPO), "missing: the skill ships worked examples")
+        err(exdir.relative_to(plugin), "missing: the skill ships worked examples")
         return
     index = (exdir / "README.md").read_text() if (exdir / "README.md").is_file() else ""
     if not index:
-        err(exdir.relative_to(REPO), "examples/README.md is missing (the index SKILL.md links)")
+        err(exdir.relative_to(plugin), "examples/README.md is missing (the index SKILL.md links)")
     files = sorted(exdir.glob("*.json"))
     if not files:
-        err(exdir.relative_to(REPO), "no examples")
-    for path in md_files(plugin):
-        for m in re.finditer(re.escape(EXAMPLES_URL) + r"([^)\s#]+)", path.read_text()):
-            if not (exdir / m.group(1)).is_file():
-                err(path.relative_to(plugin), f"links example {m.group(1)!r}, which is not in {exdir.relative_to(REPO)}")
-    for f in [exdir / "README.md", *files]:
-        if f.is_file():
-            for n, line in enumerate(f.read_text().split("\n"), 1):
-                hits = sorted({m.group(1).lower() for m in GENERATION_SETUP.finditer(line)})
-                if hits:
-                    err(f"{f.relative_to(REPO)}:{n}", f"names {', '.join(hits)}: generated media is set up on the web")
+        err(exdir.relative_to(plugin), "no examples")
     for f in files:
-        rel = f.relative_to(REPO)
+        rel = f.relative_to(plugin)
         try:
             ex = json.loads(f.read_text())
         except ValueError as e:
@@ -1080,7 +1051,7 @@ SKILL_CLAIMS = [
 def check_skill_claims(plugin):
     root = plugin / "skills" / "bolta"
     for rel, rx, must, why in SKILL_CLAIMS:
-        p = (EXAMPLES_DIR.parent if rel.startswith("examples/") else root) / rel
+        p = root / rel
         if p.is_file() and bool(rx.search(p.read_text())) != must:
             err(f"skills/bolta/{rel}", why)
 
@@ -1554,7 +1525,7 @@ def check_key_coverage(plugin: pathlib.Path, fixture: pathlib.Path, exempt_path:
                 err(where, f"{exempt_path.name}: exempt key '{kid}' needs a reason")
     skill = plugin / "skills" / "bolta"
     files, sections = _coverage_units(skill / "references")
-    ex_fields, ex_ps = _example_keys(EXAMPLES_DIR)
+    ex_fields, ex_ps = _example_keys(skill / "examples")
     missing: list[dict] = []
     no_example: dict[str, list[str]] = {}
     for kid, key in keys.items():

@@ -45,7 +45,7 @@ A refused `run-routine-now` or credits run out: [routine-runs-refused.md](routin
 3. Propose one change, to `goal`, `instructions`, `schedule` with `timezone`, or the one setting the error names (no reply `topics`; `auto` where the routine can't post without asking: back to ask me first). Offer one run after: "Change it and run it now? Uses credits."
 4. On that one yes: `get-routine` again, `update-routine` (an `instructions` change is the current text plus the new sentence, sent whole), `run-routine-now`.
 
-Example, a skipped run (no topic, business unknown): "Add 'Write about our spring workshops' to its instructions and run it once now? Uses credits." Steps: [fix-a-failed-run](https://github.com/boltaai/bolta-skills/blob/main/skills/bolta/examples/fix-a-failed-run.json).
+Example, a skipped run (no topic, business unknown): "Add 'Write about our spring workshops' to its instructions and run it once now? Uses credits." Steps: [fix-a-failed-run](../examples/fix-a-failed-run.json).
 
 ## Bolta's weekly recommendations
 
