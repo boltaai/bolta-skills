@@ -2,7 +2,7 @@
 # Tests for the Bolta hook scripts (guard v2, the batch-window markers, the
 # new-message reset, the house rules and the auth notice), including the tools
 # made for Claude (approve-many-posts, reject-post, set-content-campaign-targets,
-# analyze-content-campaign-source). The hooks live in plugins/bolta-checks, a
+# analyze-content-campaign-source). The hooks live in marketplace-only/bolta-checks, a
 # plugin of their own; the listed plugin (plugins/bolta) carries none, and section 9 checks that. The matchers fit
 # any server name. Plain POSIX shell.
 #
@@ -30,7 +30,7 @@
 if [ -n "${BASH_VERSION:-}" ]; then set +B; fi
 
 here=$(cd "$(dirname "$0")" && pwd)
-plugin="$here/../plugins/bolta-checks"
+plugin="$here/../marketplace-only/bolta-checks"
 full="$here/../plugins/bolta"
 scripts="$plugin/scripts"
 guard="$scripts/guard-bolta-writes.sh"
