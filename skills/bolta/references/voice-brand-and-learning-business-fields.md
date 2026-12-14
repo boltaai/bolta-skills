@@ -16,6 +16,7 @@ Read before editing about your business, reading a second site, calling `update-
 - **Basics:** `name`, `tagline`, `business_overview`, `website_url`, `brand_values`.
 - **Local details:** `city`, `neighborhood`, `service_area`, `years_in_business`, `owner_name`, `staff_names`.
 - **Story:** `origin_story`, `community_involvement`, `testimonials` as `[{"name": "...", "quote": "..."}]`, real ones only.
+- **Business type:** `business_type`, one of `ecommerce`, `saas`, `local_services`, `professional_services`, `personal_brand`, `general`; `""` clears it. Set it only when they say what kind of business they are.
 
 The brand's look (colors, fonts, logo, image instructions) is set in Bolta, not here: "Change it under Brand > Business in Bolta." Never send those fields.
 
