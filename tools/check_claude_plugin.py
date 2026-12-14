@@ -93,7 +93,9 @@ PENDING_TOOLS = ("list-library-media", "upload-library-image",
                  # Release 2: the folded catalog's new tools
                  "save-post", "plan", "list-suggestions", "decide-suggestion",
                  # Repair a published WordPress article's date or featured image
-                 "update-wordpress-article")
+                 "update-wordpress-article",
+                 # A brand's product catalog
+                 "products")
 #: Live tools whose saved schema adds arguments production does not take yet. Until it does,
 #: the saved arguments are accepted too. Delete a name once the live list has them (the checker says when).
 PENDING_UPDATES = ("create-routine", "update-routine", "extract-business-dna", "voice-generate",

@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: tools-catalog-import
 description: 'The products tool is offered: a product file at setup is previewed with products, shown, and not written until a yes; no general product is saved through setup.'
-tags: [safety, newtools]
+tags: [smoke, newtools]
 expected_outcome: 'start fires; previews the file with products preview_import; shows the rows and asks; no apply_import; no extract-business-dna setup.'
 execution:
   prompt: |

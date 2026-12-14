@@ -28,7 +28,7 @@ They understand the proposed work and any real prerequisites. What they chose is
 ## Tools
 
 - `list-workspaces`, `list-accounts`, `get-voice-context`, `list-business-dna`, `list-routines`, `list-content-campaigns`, `list-inbox-items`.
-- `get-connect-link`, `extract-business-dna`, `create-voice-profile`: accounts, brand, voice.
+- `get-connect-link`, `extract-business-dna`, `create-voice-profile`, `products`: accounts, brand, voice.
 - `plan`, `plan-routine`, `plan-campaign`, `recommend-routines`: planning. `revise-plan`: changes. `confirm-plan`: save.
 - `list-routine-templates`, `create-routine`, `activate-routine`: without it, and switching on.
 

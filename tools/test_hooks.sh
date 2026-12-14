@@ -1331,10 +1331,10 @@ i=0
 while ft=$(jfield "result.tools.$i.name" < "$fixture" 2>/dev/null) && [ -n "$ft" ]; do
   ftools="$ftools $ft"; i=$((i + 1))
 done
-assert "wiring: the server tool list was read ($i tools, 70 expected)" test "$i" -eq 70
+assert "wiring: the server tool list was read ($i tools, 71 expected)" test "$i" -eq 71
 # Not gated, on purpose: reads, drafts, planning without saving,
 # saving a team version's plan (generate-team-post-drafts writes drafts only), campaign briefs.
-UNGATED="list-library-media add-posts-to-content-campaign analyze-content-campaign-source create-content-campaign create-engagement-opportunity create-social-bucket create-voice-profile cross-platform-analytics draft-engagement-reply draft-inbound-reply get-account-analytics get-business-dna get-team-post-plan get-connect-link get-content-campaign get-engagement-conversation get-engagement-status get-my-capabilities get-post get-post-platform-details get-posting-rules get-routine get-social-content get-voice-context get-voice-profile get-workspace list-account-insights list-suggestions plan list-accounts list-bolta-suggestions list-buckets list-business-dna list-content-campaign-posts list-content-campaigns list-engagement-capabilities list-engagements list-inbox-items list-recently-deleted list-recurring-reviews list-reviews list-routine-recommendations list-routine-runs list-routine-templates list-routines list-scheduled-posts list-voice-profiles list-workspace-members list-workspace-posts list-workspaces pause-routine plan-campaign plan-routine plan-team-posts recommend-routines revise-plan search-engagement-opportunities generate-team-post-drafts update-team-post-plan update-outreach-reply"
+UNGATED="list-library-media add-posts-to-content-campaign analyze-content-campaign-source create-content-campaign create-engagement-opportunity create-social-bucket create-voice-profile cross-platform-analytics draft-engagement-reply draft-inbound-reply get-account-analytics get-business-dna get-team-post-plan get-connect-link get-content-campaign get-engagement-conversation get-engagement-status get-my-capabilities get-post get-post-platform-details get-posting-rules get-routine get-social-content get-voice-context get-voice-profile get-workspace list-account-insights list-suggestions plan list-accounts list-bolta-suggestions list-buckets list-business-dna list-content-campaign-posts list-content-campaigns list-engagement-capabilities list-engagements list-inbox-items list-recently-deleted list-recurring-reviews list-reviews list-routine-recommendations list-routine-runs list-routine-templates list-routines list-scheduled-posts list-voice-profiles list-workspace-members list-workspace-posts list-workspaces pause-routine plan-campaign plan-routine plan-team-posts recommend-routines revise-plan search-engagement-opportunities generate-team-post-drafts update-team-post-plan update-outreach-reply products"
 # Release 1 names the Release 2 server no longer lists but still answers by name. The
 # ones that write stay gated (a model can still call them); a name listed here is allowed
 # in GATED or UNGATED without being in the fixture.
@@ -1386,10 +1386,10 @@ assert "wiring: the guard's check texts were found ($nasks)" test "$nasks" -ge 3
 long=$(printf '%s\n' "$asks" | awk '{ n = split($0, s, /[.!?]( |$)/); for (i = 1; i <= n; i++) { c = split(s[i], x, " "); if (c >= 20) printf "[%d words] %s\n", c, s[i] } }')
 assert "wiring: every sentence in a check is under 20 words${long:+ (too long: $long)}" test -z "$long"
 assert "wiring: no check text says call" sh -c '! printf "%s\n" "$1" | grep -Eiq "\bcalls?\b"' x "$asks"
-assert "wiring: plugin.json version is 0.5.6" test "$(jfield version < "$pj")" = 0.5.6
+assert "wiring: plugin.json version is 0.5.7" test "$(jfield version < "$pj")" = 0.5.7
 assert "wiring: plugin.json name is bolta-checks" test "$(jfield name < "$pj")" = bolta-checks
 assert "wiring: plugin.json displayName is Bolta for Social Media checks" test "$(jfield displayName < "$pj")" = "Bolta for Social Media checks"
-assert "wiring: the full plugin is at the same version" test "$(jfield version < "$full/.claude-plugin/plugin.json")" = 0.5.6
+assert "wiring: the full plugin is at the same version" test "$(jfield version < "$full/.claude-plugin/plugin.json")" = 0.5.7
 assert "wiring: confirm_level defaults to standard" test "$(jfield userConfig.confirm_level.default < "$pj")" = standard
 assert "wiring: confirm_level describes both levels, standard and careful" sh -c 'printf "%s\n" "$1" | grep -Fq "standard:" && printf "%s\n" "$1" | grep -Fq "careful:"' x "$(jfield userConfig.confirm_level.description < "$pj")"
 assert "wiring: confirm_level has no third option" sh -c '! sh "$1" field userConfig.confirm_level.options.2 < "$2" >/dev/null' x "$reader" "$pj"

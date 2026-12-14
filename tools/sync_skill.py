@@ -32,7 +32,7 @@ ROOT_SKILL = REPO / "skills" / "bolta"
 SKILL_SRC = "skills/bolta"
 
 #: Bolta tools whose name has no hyphen.
-ONE_WORD_TOOLS = ("plan",)
+ONE_WORD_TOOLS = ("plan", "products")
 #: How every matcher begins: any server name, then a tool name.
 PREFIX = "^mcp__[A-Za-z0-9_-]+__"
 
