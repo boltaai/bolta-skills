@@ -15,7 +15,7 @@ When `list-routine-templates` marks an entry `suggested`, offer that one first: 
 | Personal brand | `founder_story_series` | projects and point of view |
 | General | `weekly_social_posts` | useful updates |
 
-Pass those values to `create-routine` as they are, say its `note` if it has one, and save it switched off; turning it on is its own yes.
+Pass `goal`, `output_config` and `approval_policy` to `create-routine` as they are, with `template_key`, a `name`, and each id in `account_ids` as a `source_bindings` entry `{"provider": "social_account", "ref": id}`. Say its `note` if it has one. It saves switched off; turning it on is its own yes.
 
 ## Bolta's own grouping (Bolta)
 
