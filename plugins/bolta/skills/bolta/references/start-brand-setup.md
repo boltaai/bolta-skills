@@ -20,7 +20,7 @@ For requested setup, use their supplied business, site, audience, products, goal
    - `notes`: their words about the business (what it does, how it talks, what to avoid).
    - `writing_samples`: up to 10 pieces they wrote and shared, verbatim.
    - `audience`, `goals`: who they said they reach, what they want from social.
-   - `products`: up to 5 they named, `{name, description, url}`.
+   - `products`: up to 5 they named, `{name, description, url}`; more: [catalog](start-brand-setup-catalog.md).
    - `favorite_creators`: creators they admire, `{platform, username}`.
    - `voice_name`: only if they named the voice (a founder's own name); left out, it's named after the brand.
 4. **Follow it:** it starts in the background (`started`, about a minute). Say "Bolta is reading your site", then `check: true` about every 15 seconds until `succeeded`, `reused` or `failed`. No posts meanwhile.

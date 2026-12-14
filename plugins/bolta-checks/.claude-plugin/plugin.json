@@ -1,7 +1,7 @@
 {
   "name": "bolta-checks",
   "displayName": "Bolta for Social Media checks",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Bolta's checks in words: Claude shows what will happen and waits for your yes before anything public, approved, turned down or final in Bolta. Install next to bolta.",
   "author": {
     "name": "Bolta Platforms Inc.",
