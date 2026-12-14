@@ -15,7 +15,7 @@ For requested setup, use their supplied business, site, audience, products, goal
 ## With a website
 
 1. **The site:** from the findings or their answer.
-2. **Preview:** `extract-business-dna` with `url` and `preview: true`. Nothing is saved; it returns `preview_id`. Show it in 3-4 lines as "what your site says", assumptions as statements ("I guessed..."), never questions; one question at the end: "Save this?". A `suggested_business_type` is one of those guesses.
+2. **Preview:** `extract-business-dna` with `url` and `preview: true`. Nothing is saved; it returns `preview_id`. Show it in 3-4 lines as "what your site says", assumptions as statements ("I guessed..."), never questions; one question at the end: "Save this?". A `suggested_business_type` is one of those guesses. With `business_type_locked: true` they already chose the type (`business_type`): leave it.
 3. **On their yes:** `extract-business-dna` with `url`, `setup: true`, `preview_id` and their findings:
    - `notes`: their words about the business (what it does, how it talks, what to avoid).
    - `writing_samples`: up to 10 pieces they wrote and shared, verbatim.
