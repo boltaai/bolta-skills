@@ -469,11 +469,11 @@ function brand_key(ti,   t, v) {
   return "w" v
 }
 
-# 1 when a products call writes no catalog row: list, a website scan and its
-# status, and a file preview. apply_import, or anything else, asks.
+# 1 when a products call neither writes nor spends: list, scan_status and
+# a file preview. scan_site, apply_import or anything else asks.
 function products_read(ti) {
   if (jtype(ti, "action") != "s") return 0
-  return (jstr(ti, "action") ~ /^(list|scan_site|scan_status|preview_import)$/) ? 1 : 0
+  return (jstr(ti, "action") ~ /^(list|scan_status|preview_import)$/) ? 1 : 0
 }
 
 function guard_main(   ok, ti) {

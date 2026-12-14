@@ -312,7 +312,7 @@ case "$tool" in
     ask "Check before it changes ($conn): this changes your voice or what Bolta knows about your business. Every future draft uses it. OK only if you have seen the before and after." ;;
   products)
     if [ "$preview" = 1 ]; then exit 0; fi
-    ask "Check before it changes ($conn): this adds products to your catalog or overwrites their details. OK only if you saw the rows and said yes." ;;
+    ask "Check before it changes ($conn): this scans a website for products, or adds and overwrites products in your catalog. OK only if you asked for that scan, or saw the rows and said yes." ;;
   extract-business-dna)
     # preview: true only reads the site and shows it; check: true reads a setup's status. Nothing is saved.
     if [ "$preview" = 1 ]; then exit 0; fi

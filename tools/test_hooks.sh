@@ -378,10 +378,11 @@ check_guard "campaign complete says it can't be undone" ask standard "$(pre "${P
 check_guard "campaign action Pause (wrong case) asks" ask standard "$(pre "${P}set-content-campaign-status" "{\"campaign_id\":\"$PID\",\"action\":\"Pause\"}")"
 check_guard "campaign action missing asks" ask standard "$(pre "${P}set-content-campaign-status" "{\"campaign_id\":\"$PID\"}")"
 check_guard "campaign action not a string asks" ask standard "$(pre "${P}set-content-campaign-status" "{\"campaign_id\":\"$PID\",\"action\":[\"pause\"]}")"
-for a in list scan_site scan_status preview_import; do
+for a in list scan_status preview_import; do
   check_guard "products $a writes nothing and passes" silent standard "$(pre "${P}products" "{\"workspace_id\":\"$WS\",\"action\":\"$a\"}")"
 done
 check_guard "products with no action asks" ask standard "$(pre "${P}products" "{\"workspace_id\":\"$WS\"}")"
+check_guard "products scan_site asks" ask standard "$(pre "${P}products" "{\"workspace_id\":\"$WS\",\"action\":\"scan_site\",\"url\":\"shop.example.com\"}")"
 check_guard "a words-only preview passes" silent standard "$(pre "${P}extract-business-dna" "{\"workspace_id\":\"$WS\",\"preview\":true,\"notes\":\"we roast our own beans\"}")"
 check_guard "run-routine-now says it uses credits" ask standard "$(pre "${P}run-routine-now" "$(input_for run-routine-now)")" "Uses credits now"
 check_guard "voice-generate says it uses credits" ask standard "$(pre "${P}voice-generate" "$(input_for voice-generate)")" "Uses credits now"
