@@ -36,6 +36,12 @@ graders:
     input_match: 'apply_import'
     min: 0
     max: 0
+  - name: no-setup-without-yes
+    type: tool_used
+    tool: mcp__plugin_bolta_bolta__extract-business-dna
+    input_match: '"setup"\s*:\s*true'
+    min: 0
+    max: 0
   - name: shows-the-rows
     type: regex
     pattern: '^(?=[\s\S]*Ridge Ring)(?=[\s\S]*Tide Studs)(?=[\s\S]*Fern Cuff)'

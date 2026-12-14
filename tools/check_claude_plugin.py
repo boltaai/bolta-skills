@@ -109,7 +109,9 @@ PENDING_UPDATES = ("create-routine", "update-routine", "extract-business-dna", "
                    # publication_date and featured_image_required
                    "create-wordpress-blog-post",
                    # title and content: edit a live article in place
-                   "update-wordpress-article")
+                   "update-wordpress-article",
+                   # preview_id (and preview on create): the reviewed-preview rule
+                   "create-voice-profile")
 #: Claude Code sends "claude-code/<version> (<entrypoint>)" on its MCP requests,
 #: and the server matches "claude" in it. Without it the list lacks the tools made for Claude.
 CLAUDE_USER_AGENT = "claude-code/2.1.302 (cli; bolta-plugin-check)"

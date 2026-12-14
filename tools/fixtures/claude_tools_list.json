@@ -1964,6 +1964,14 @@
       "founder_signals": {
        "type": "object",
        "description": "For a founder voice: facts about the founder the writer may draw on, as an object (e.g. {\"role\": \"CEO\", \"background\": \"ex-nurse\"})."
+      },
+      "preview": {
+       "type": "boolean",
+       "description": "true: save nothing; return the voice as it would be asked for, with a preview_id."
+      },
+      "preview_id": {
+       "type": "string",
+       "description": "Required to create: the preview_id of the preview (same name) the user said yes to."
       }
      },
      "additionalProperties": false,
@@ -2271,6 +2279,10 @@
         "additionalProperties": false
        },
        "description": "With setup=true: creators the user said they admire, as {platform, username}. Added as the voice's inspiration."
+      },
+      "preview_id": {
+       "type": "string",
+       "description": "Required to save (setup=true, or neither mode): the preview_id of the preview the user has seen and said yes to."
       }
      },
      "additionalProperties": false,

@@ -247,10 +247,11 @@ input_for() {
     approve-recurring-review) echo "{\"workspace_id\":\"$WS\",\"review_id\":\"$PID\",\"approveWithSchedule\":true,\"useSuggestedTime\":true}" ;;
     schedule-post) echo "{\"workspace_id\":\"$WS\",\"post_id\":\"$PID\",\"time\":\"2026-10-21T09:00:00\"}" ;;
     delete-post) echo "{\"workspace_id\":\"$WS\",\"post_id\":\"$PID\"}" ;;
+    products) echo "{\"workspace_id\":\"$WS\",\"action\":\"apply_import\",\"proposal_id\":\"$PID\",\"rows\":[1]}" ;;
   esac
 }
 
-ALWAYS="upload-library-image publish-post update-wordpress-article send-outreach-reply publish-engagement-reply reply-to-social-content react-to-social-content update-post-platform-details update-social-bucket restore-deleted update-voice-profile update-business-dna extract-business-dna run-routine-now voice-generate archive-routine reject-recurring-review"
+ALWAYS="upload-library-image publish-post update-wordpress-article send-outreach-reply publish-engagement-reply reply-to-social-content react-to-social-content update-post-platform-details update-social-bucket restore-deleted update-voice-profile update-business-dna extract-business-dna run-routine-now voice-generate archive-routine reject-recurring-review products"
 BATCH="approve-post approve-many-posts approve-recurring-review schedule-post delete-post reject-post"
 
 for lvl in standard careful; do
@@ -377,6 +378,11 @@ check_guard "campaign complete says it can't be undone" ask standard "$(pre "${P
 check_guard "campaign action Pause (wrong case) asks" ask standard "$(pre "${P}set-content-campaign-status" "{\"campaign_id\":\"$PID\",\"action\":\"Pause\"}")"
 check_guard "campaign action missing asks" ask standard "$(pre "${P}set-content-campaign-status" "{\"campaign_id\":\"$PID\"}")"
 check_guard "campaign action not a string asks" ask standard "$(pre "${P}set-content-campaign-status" "{\"campaign_id\":\"$PID\",\"action\":[\"pause\"]}")"
+for a in list scan_site scan_status preview_import; do
+  check_guard "products $a writes nothing and passes" silent standard "$(pre "${P}products" "{\"workspace_id\":\"$WS\",\"action\":\"$a\"}")"
+done
+check_guard "products with no action asks" ask standard "$(pre "${P}products" "{\"workspace_id\":\"$WS\"}")"
+check_guard "a words-only preview passes" silent standard "$(pre "${P}extract-business-dna" "{\"workspace_id\":\"$WS\",\"preview\":true,\"notes\":\"we roast our own beans\"}")"
 check_guard "run-routine-now says it uses credits" ask standard "$(pre "${P}run-routine-now" "$(input_for run-routine-now)")" "Uses credits now"
 check_guard "voice-generate says it uses credits" ask standard "$(pre "${P}voice-generate" "$(input_for voice-generate)")" "Uses credits now"
 check_guard "archive-routine says it can't be undone" ask standard "$(pre "${P}archive-routine" "$(input_for archive-routine)")" "can't be undone"
@@ -1286,7 +1292,7 @@ assert "wiring: PostToolUseFailure runs the auth notice" sh -c 'case "$1" in *sc
 assert "wiring: UserPromptSubmit runs the new-message reset" sh -c 'case "$1" in *scripts/bolta-new-turn.sh*) exit 0;; esac; exit 1' x "$(jfield hooks.UserPromptSubmit.0.hooks.0.command < "$hj")"
 assert "wiring: SessionStart runs the house rules" sh -c 'case "$1" in *scripts/bolta-house-rules.sh*) exit 0;; esac; exit 1' x "$(jfield hooks.SessionStart.0.hooks.0.command < "$hj")"
 assert "wiring: UserPromptSubmit does not block on failure" sh -c '[ "$1" != block ]' x "$(jfield hooks.UserPromptSubmit.0.hooks.0.onFailure < "$hj" 2>/dev/null)"
-GATED="upload-library-image publish-post update-wordpress-article schedule-post approve-post approve-many-posts reject-post approve-recurring-review reject-recurring-review send-outreach-reply publish-engagement-reply reply-to-social-content react-to-social-content activate-routine resume-routine run-routine-now delete-post archive-routine set-content-campaign-status set-content-campaign-targets update-post update-post-platform-details update-social-bucket restore-deleted update-business-dna extract-business-dna update-voice-profile create-routine update-routine create-post bulk-create-posts create-wordpress-blog-post voice-generate confirm-plan decide-routine-recommendation decide-bolta-suggestion save-post decide-suggestion update-content-campaign set-brand-approval submit-for-review"
+GATED="upload-library-image publish-post update-wordpress-article schedule-post approve-post approve-many-posts reject-post approve-recurring-review reject-recurring-review send-outreach-reply publish-engagement-reply reply-to-social-content react-to-social-content activate-routine resume-routine run-routine-now delete-post archive-routine set-content-campaign-status set-content-campaign-targets update-post update-post-platform-details update-social-bucket restore-deleted update-business-dna extract-business-dna update-voice-profile create-routine update-routine create-post bulk-create-posts create-wordpress-blog-post voice-generate confirm-plan decide-routine-recommendation decide-bolta-suggestion save-post decide-suggestion update-content-campaign set-brand-approval submit-for-review products"
 ngated=$(printf '%s\n' $GATED | wc -l | tr -d ' ')
 miss=""
 for pfx in "$P" "$U" "$C" "$CB" "$A" mcp__plugin_bolta_bolta-acme__ mcp__social__ mcp__my-posts__ mcp__claude_ai_Social_posts__ mcp__0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d__; do
@@ -1334,7 +1340,7 @@ done
 assert "wiring: the server tool list was read ($i tools, 71 expected)" test "$i" -eq 71
 # Not gated, on purpose: reads, drafts, planning without saving,
 # saving a team version's plan (generate-team-post-drafts writes drafts only), campaign briefs.
-UNGATED="list-library-media add-posts-to-content-campaign analyze-content-campaign-source create-content-campaign create-engagement-opportunity create-social-bucket create-voice-profile cross-platform-analytics draft-engagement-reply draft-inbound-reply get-account-analytics get-business-dna get-team-post-plan get-connect-link get-content-campaign get-engagement-conversation get-engagement-status get-my-capabilities get-post get-post-platform-details get-posting-rules get-routine get-social-content get-voice-context get-voice-profile get-workspace list-account-insights list-suggestions plan list-accounts list-bolta-suggestions list-buckets list-business-dna list-content-campaign-posts list-content-campaigns list-engagement-capabilities list-engagements list-inbox-items list-recently-deleted list-recurring-reviews list-reviews list-routine-recommendations list-routine-runs list-routine-templates list-routines list-scheduled-posts list-voice-profiles list-workspace-members list-workspace-posts list-workspaces pause-routine plan-campaign plan-routine plan-team-posts recommend-routines revise-plan search-engagement-opportunities generate-team-post-drafts update-team-post-plan update-outreach-reply products"
+UNGATED="list-library-media add-posts-to-content-campaign analyze-content-campaign-source create-content-campaign create-engagement-opportunity create-social-bucket create-voice-profile cross-platform-analytics draft-engagement-reply draft-inbound-reply get-account-analytics get-business-dna get-team-post-plan get-connect-link get-content-campaign get-engagement-conversation get-engagement-status get-my-capabilities get-post get-post-platform-details get-posting-rules get-routine get-social-content get-voice-context get-voice-profile get-workspace list-account-insights list-suggestions plan list-accounts list-bolta-suggestions list-buckets list-business-dna list-content-campaign-posts list-content-campaigns list-engagement-capabilities list-engagements list-inbox-items list-recently-deleted list-recurring-reviews list-reviews list-routine-recommendations list-routine-runs list-routine-templates list-routines list-scheduled-posts list-voice-profiles list-workspace-members list-workspace-posts list-workspaces pause-routine plan-campaign plan-routine plan-team-posts recommend-routines revise-plan search-engagement-opportunities generate-team-post-drafts update-team-post-plan update-outreach-reply"
 # Release 1 names the Release 2 server no longer lists but still answers by name. The
 # ones that write stay gated (a model can still call them); a name listed here is allowed
 # in GATED or UNGATED without being in the fixture.

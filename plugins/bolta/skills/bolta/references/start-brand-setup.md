@@ -1,6 +1,6 @@
 # Start: setting up the brand and voice
 
-Optional brand and voice setup from [start](start.md) and [voice](voice.md). It saves about your business, makes and links the voice, its language, accounts, starter rules per network and the site's product. Compatible draft routines need not wait for it.
+Optional brand and voice setup from [start](start.md) and [voice](voice.md). It saves about your business, the voice, language, accounts, starter rules and the site's product.
 
 ## What you already know
 
@@ -15,8 +15,8 @@ For requested setup, use their supplied business, site, audience, products, goal
 ## With a website
 
 1. **The site:** from the findings or their answer.
-2. **Preview:** `extract-business-dna` with `url` and `preview: true`. Nothing is saved. Show it in 3-4 lines as "what your site says", assumptions as statements ("I guessed..."), never questions; one question at the end: "Save this?".
-3. **On their yes:** `extract-business-dna` with `url`, `setup: true`, and the findings, only what they said or shared:
+2. **Preview:** `extract-business-dna` with `url` and `preview: true`. Nothing is saved; it returns `preview_id`. Show it in 3-4 lines as "what your site says", assumptions as statements ("I guessed..."), never questions; one question at the end: "Save this?".
+3. **On their yes:** `extract-business-dna` with `url`, `setup: true`, `preview_id` and their findings:
    - `notes`: their words about the business (what it does, how it talks, what to avoid).
    - `writing_samples`: up to 10 pieces they wrote and shared, verbatim.
    - `audience`, `goals`: who they said they reach, what they want from social.
@@ -27,10 +27,11 @@ For requested setup, use their supplied business, site, audience, products, goal
 5. **Show the result:** what it made (`setup`: the business record, the voice with its language, audience and topics, the products), the two scores (`setup.voice_setup` and `setup.business_setup`, with what each is `missing`), which accounts use the voice (`assigned_account_ids`, by network and name), and `setup.dashboard_url`. Then `get-voice-context` before writing.
 
 - `social_accounts_connected: 0`: repeat the connect link; the setup still counts.
-- Something they shared fills a `missing` item: `setup: true` again, same `url`, with those fields. The same site again only fills gaps.
+- Something they shared fills a `missing` item: `setup: true` again, same `url` and `preview_id`, with those fields; that only fills gaps.
+- `preview_required`: no preview, another site, or over an hour old. Preview and show again.
 - `already_running`: this call added nothing; follow it with `check: true`, then run `setup: true` again with the fields. `in_flight_other_site`: wait for that one, then start this.
 - `failed`: say so; offer another address or the no-site setup.
-- **A different site on a trained voice** answers `voice_would_be_replaced` (409): the voice has their edits or review learning. Ask: "Your voice was built from <old site> and has your edits. Set it up from <new site> instead? That replaces what the old site set up." Only on a yes, again with `replace_voice: true`.
+- **A different site on a trained voice** answers `voice_would_be_replaced` (409): the voice has their edits or review learning. Ask: "Your voice was built from <old site> and has your edits. Set it up from <new site> instead? That replaces what the old site set up." Only on a yes, add `replace_voice: true`.
 
 ## Without a website
 

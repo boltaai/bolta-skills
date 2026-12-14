@@ -6,7 +6,7 @@ Read with [start-brand-setup.md](start-brand-setup.md) when they sell more produ
 
 1. **Look first:** `products` with `action: "list"`. Reuse what is there; import only what is missing or out of date.
 2. **Read the catalog**, from one source:
-   - Their site: `action: "scan_site"` with `url`, then `action: "scan_status"` with the `scan_id` until `done` or `failed`. A scan uses AI credits: say so.
+   - Their site: `action: "scan_site"` with `url`, then `action: "scan_status"` with the `scan_id` until `done` or `failed`. A scan charges no credits.
    - Their file: `action: "preview_import"` with `csv`, the file's text as they gave it, header row first. A name column is required; Shopify and WooCommerce exports work.
 3. **Show it** with the rest of the setup preview: the counts, a few rows, the rows marked review and their choices. Nothing is written yet.
 4. **On their yes:** `action: "apply_import"` with `proposal_id`, `rows` (every chosen row in one call; a proposal applies once) and `resolutions` for review rows.

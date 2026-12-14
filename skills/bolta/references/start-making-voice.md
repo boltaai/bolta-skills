@@ -4,6 +4,7 @@ Optional voice setup from [start](start.md), when wanted; a saved voice is not a
 
 ## A person voice, a second voice, or an older Bolta: `create-voice-profile`, one save
 
+- Call it with `preview: true` (saves nothing, returns `preview_id`), show that, and on their yes call again with the same fields and `preview_id`.
 - Start from what you know of how they write: samples they pasted, phrases they use, likes and dislikes. Show it in a few lines, confirm, ask only the gaps.
 - `writing_sample`: 50+ characters they wrote (their best post, or pasted text); Bolta reads the tone from it. `tone`: the four dials (`playful`, `professional`, `direct`, `thoughtful`, 0-100), the fallback. Neither usable: refused. Never `website_url`: it reads and saves a site with no preview; a site goes through the setup.
 - 3-5 DOs and DON'Ts from their posts or words, each a checkable sentence, 200 characters at most. Nothing to draw on: leave them out; Bolta fills them from about your business.
