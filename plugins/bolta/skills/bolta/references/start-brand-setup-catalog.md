@@ -20,3 +20,7 @@ Read with [start-brand-setup.md](start-brand-setup.md) when they sell more produ
 ## When it is not offered
 
 Say this connection cannot import a catalog. Set the brand up with up to 5 products they named, and point them to the brand's products in Bolta to import the rest by CSV or website. Do not call them a full catalog.
+
+## A routine that rotates through it
+
+On `create-routine` or `update-routine` (weekly posts only): `output_config.settings.editorial.productScope` as `{"mode": "all"}`, `{"mode": "ids", "ids": [...]}` or `{"mode": "category", "category": "..."}`, with `writing_mode: "custom"`, chosen accounts, text only, no set posting times and no other source. `count` (up to 10) is drafts per run across the accounts, each about a different product and always held for review. TikTok and YouTube drafts are video concepts to film.

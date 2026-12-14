@@ -20,6 +20,7 @@
 - `hashtagStrategy`: `none`, `minimal`, `moderate` or `heavy`. `minimal` suits LinkedIn and X; `moderate` Instagram (advice).
 - `promotionalAngle`: true or false, whether posts may sell. False for founder and thought-leadership routines (advice).
 - `includeProductCta` with `productId`: mention one of the brand's products. Only with a product id the user or Bolta's page gave, or one `products` `action: "list"` returned.
+- `productScope`, instead of `productId`, rotates weekly posts through a [catalog](start-brand-setup-catalog.md).
 
 ## `tone`
 
