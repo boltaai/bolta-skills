@@ -1971,7 +1971,7 @@
       },
       "preview_id": {
        "type": "string",
-       "description": "Required to create: the preview_id of the preview (same name) the user said yes to."
+       "description": "Required to create: the preview_id of the preview (same details) the user said yes to."
       }
      },
      "additionalProperties": false,
