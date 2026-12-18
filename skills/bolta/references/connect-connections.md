@@ -17,6 +17,7 @@ One connection for the agency's organization; tick the client brands.
 
 - Add https://mcp.bolta.ai/mcp as "Bolta", sign in, tick the brands.
 <!-- host-note -->
+- In Claude, add https://mcp.bolta.ai/mcp/claude instead: it is the address Claude's directory lists (text posts and existing media only).
 - In apps that have `/mcp` (for example Claude Code): `/mcp`, pick bolta. With Customize > Connectors (for example claude.ai or Cowork): Add custom connector. Team and Enterprise: only an Owner can add it. Free plan: one custom connector in all.
 <!-- /host-note -->
 - Then say what it reaches: "This connection reaches Acme and Beta."
