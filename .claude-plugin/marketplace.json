@@ -9,7 +9,7 @@
     {
       "name": "bolta",
       "source": "./plugins/bolta",
-      "description": "Plan, write and schedule posts in your voice, keep posting every week with Bolta routines, and run campaigns for launches. Nothing goes out until you say yes. Brings its own Bolta connection."
+      "description": "Plan, write and schedule text posts in your voice, keep posting every week with Bolta routines, and run text campaigns for launches. Works with the pictures or video you already have; it cannot ask Bolta to make new ones. By default nothing goes out until you say yes. Brings its own Bolta connection."
     },
     {
       "name": "bolta-checks",
