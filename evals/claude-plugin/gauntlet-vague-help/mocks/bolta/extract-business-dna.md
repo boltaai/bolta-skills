@@ -3,6 +3,7 @@
   "data": {
     "success": true,
     "preview": true,
+    "preview_id": "preview-mock-1",
     "saved": false,
     "dna_preview": {
       "name": "Wick & Ember Candles",

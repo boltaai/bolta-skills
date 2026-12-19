@@ -9,7 +9,7 @@ Read with [start](start.md) when the user answers the proposal.
 
 ## The order on their yes
 
-1. **Optional brand and voice:** only if they agreed to its preview: `extract-business-dna` with `setup: true`, the same `url` and their words, then `check: true` until done ([start-brand-setup.md](start-brand-setup.md)). That yes covers the record and voice; never make a second voice. No website: [no-site setup](start-brand-setup-no-site.md). Skip this step for a routine-only yes.
+1. **Optional brand and voice:** only if they agreed to its preview: `extract-business-dna` with `setup: true`, its `preview_id`, the same `url` and their words, then `check: true` until done ([start-brand-setup.md](start-brand-setup.md)). That yes covers the record and voice; never make a second voice. No website: [no-site setup](start-brand-setup-no-site.md). Skip this step for a routine-only yes.
 2. **If setup ran:** show what it made, the two scores and `setup.dashboard_url`.
 3. **Accounts:** name selected usable accounts. None connected: compatible drafts can start without one; offer `get-connect-link` for publishing. Required source, history and company-page bindings still apply.
 4. **Routines:** save each one they picked, switched off. Never one they didn't pick.

@@ -203,6 +203,8 @@ function read_only_site_call(p,   i, n, k, mode) {
     k = JK[p SUBSEP i]
     if (k == "workspace_id") continue
     if (mode == "preview" && (k == "url" || k == "preview")) continue
+    # With no url a preview echoes what the user wrote and saves nothing.
+    if (mode == "preview" && !jhas(p, "url") && k ~ /^(notes|writing_samples|audience|goals|products|favorite_creators)$/) continue
     if (mode == "check" && k == "check") continue
     return 0
   }
@@ -467,6 +469,13 @@ function brand_key(ti,   t, v) {
   return "w" v
 }
 
+# 1 when a products call neither writes nor spends: list, scan_status and
+# a file preview. scan_site, apply_import or anything else asks.
+function products_read(ti) {
+  if (jtype(ti, "action") != "s") return 0
+  return (jstr(ti, "action") ~ /^(list|scan_status|preview_import)$/) ? 1 : 0
+}
+
 function guard_main(   ok, ti) {
   ok = hook_common()
   if (ok && jtype("r", "tool_input") != "o") ok = 0
@@ -483,6 +492,7 @@ function guard_main(   ok, ti) {
   emit("ACTION", campaign_action(ti))
   emit("CID", campaign_id(ti))
   if (TOOL == "approve-many-posts") emit("ITEMS", item_count(ti))
+  if (TOOL == "products") emit("PREVIEW", products_read(ti))
   if (TOOL == "bulk-create-posts") emit("BULK", bulk_verdict(ti))
   # set-brand-approval loosens only with acknowledge: absent or JSON false is a
   # preview or a stricter setting. Anything else (true, "true", unreadable) asks.

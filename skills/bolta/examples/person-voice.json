@@ -22,7 +22,25 @@
         "target_audience": "<who she said she writes for>",
         "account_ids": [
           "<Dana's LinkedIn account id>"
-        ]
+        ],
+        "preview": true
+      },
+      "why": "Saves nothing: returns the voice as asked for and a preview_id. Show it; create only on their yes."
+    },
+    {
+      "tool": "create-voice-profile",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "name": "Dana",
+        "is_default": false,
+        "writing_sample": "<one of the posts Dana pasted earlier, verbatim>",
+        "speaker_mode": "founder",
+        "perspective": "<whose eyes, in her words>",
+        "target_audience": "<who she said she writes for>",
+        "account_ids": [
+          "<Dana's LinkedIn account id>"
+        ],
+        "preview_id": "<preview_id from the preview>"
       },
       "why": "First shown to her as findings: what her two pasted posts and her words say about how she writes; confirmed. A person voice, not a second brand voice: is_default false keeps Acme's voice the default. The sample is hers, never one you wrote. speaker_mode founder writes as I. account_ids only because she named her LinkedIn: it moves that account off the Acme voice."
     },

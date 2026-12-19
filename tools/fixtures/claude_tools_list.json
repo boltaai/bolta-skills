@@ -1964,6 +1964,14 @@
       "founder_signals": {
        "type": "object",
        "description": "For a founder voice: facts about the founder the writer may draw on, as an object (e.g. {\"role\": \"CEO\", \"background\": \"ex-nurse\"})."
+      },
+      "preview": {
+       "type": "boolean",
+       "description": "true: save nothing; return the voice as it would be asked for, with a preview_id."
+      },
+      "preview_id": {
+       "type": "string",
+       "description": "Required to create: the preview_id of the preview (same details) the user said yes to."
       }
      },
      "additionalProperties": false,
@@ -2249,7 +2257,7 @@
          }
         ]
        },
-       "description": "With setup=true: up to 5 products or services the user named, as {name, description?, url?}. Added to the brand."
+       "description": "With setup=true: up to 5 products or services the user named, as {name, description?, url?}. Added to the brand. For a catalog, use the products tool instead."
       },
       "favorite_creators": {
        "type": "array",
@@ -2271,6 +2279,10 @@
         "additionalProperties": false
        },
        "description": "With setup=true: creators the user said they admire, as {platform, username}. Added as the voice's inspiration."
+      },
+      "preview_id": {
+       "type": "string",
+       "description": "Required to save (setup=true, or neither mode): the preview_id of the preview the user has seen and said yes to."
       }
      },
      "additionalProperties": false,
@@ -4250,6 +4262,95 @@
     },
     "annotations": {
      "title": "Upload Public Library Image",
+     "readOnlyHint": false,
+     "destructiveHint": true,
+     "idempotentHint": false,
+     "openWorldHint": true
+    }
+   },
+   {
+    "name": "products",
+    "title": "Products",
+    "description": "A brand's product catalog. action=list: its products (q, page). action=scan_site: read a public website's catalog (url), then scan_status (scan_id) until status is done. action=preview_import: check the user's product file without writing (csv = its text; a name column is required; Shopify and WooCommerce exports work). A preview or finished scan returns proposal_id, counts and numbered rows: show them. action=apply_import: only after the user's yes, write the chosen rows (proposal_id, rows; resolutions for rows marked review). A proposal applies once, so send every chosen row together. Stories and prices come from the user's own source; never write them yourself.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "workspace_id": {
+       "type": "string",
+       "format": "uuid",
+       "description": "The brand to act on (an id from list-workspaces). Needed when the connection reaches more than one brand."
+      },
+      "action": {
+       "type": "string",
+       "enum": [
+        "list",
+        "scan_site",
+        "scan_status",
+        "preview_import",
+        "apply_import"
+       ],
+       "description": "list, scan_site, scan_status, preview_import or apply_import."
+      },
+      "q": {
+       "type": "string",
+       "description": "list: search name, SKU, description, category, collection or url."
+      },
+      "page": {
+       "type": "integer",
+       "minimum": 1,
+       "description": "list: page, from 1."
+      },
+      "page_size": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100,
+       "description": "list: up to 100. Default 25."
+      },
+      "url": {
+       "type": "string",
+       "description": "scan_site: the website, like shop.example.com."
+      },
+      "resume_scan_id": {
+       "type": "string",
+       "format": "uuid",
+       "description": "scan_site: carry on a scan that says can_resume, instead of url."
+      },
+      "scan_id": {
+       "type": "string",
+       "format": "uuid",
+       "description": "scan_status: the id scan_site returned."
+      },
+      "csv": {
+       "type": "string",
+       "description": "preview_import: the CSV text, header row first, as the user gave it."
+      },
+      "proposal_id": {
+       "type": "string",
+       "format": "uuid",
+       "description": "apply_import: from preview_import or a finished scan's preview."
+      },
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "description": "apply_import: the row numbers the user chose."
+      },
+      "resolutions": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       },
+       "description": "apply_import: for each row marked review, the user's choice: {\"5\": \"new\"} or {\"5\": \"<candidate product_id>\"}."
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "action"
+     ]
+    },
+    "annotations": {
+     "title": "Products",
      "readOnlyHint": false,
      "destructiveHint": true,
      "idempotentHint": false,

@@ -29,6 +29,24 @@
       "tool": "extract-business-dna",
       "arguments": {
         "workspace_id": "<brand's workspace id>",
+        "notes": "Harbor Physio, a physio clinic in Leeds for runners and desk workers. Sports massage and rehab plans. We keep it short and plain, no jargon.",
+        "audience": "Runners and desk workers in Leeds",
+        "products": [
+          {
+            "name": "Sports massage"
+          },
+          {
+            "name": "Rehab plans"
+          }
+        ],
+        "preview": true
+      },
+      "why": "Saves nothing: returns what would be saved and a preview_id. Show it; save only on their yes."
+    },
+    {
+      "tool": "extract-business-dna",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
         "setup": true,
         "notes": "Harbor Physio, a physio clinic in Leeds for runners and desk workers. Sports massage and rehab plans. We keep it short and plain, no jargon.",
         "audience": "Runners and desk workers in Leeds",
@@ -39,7 +57,8 @@
           {
             "name": "Rehab plans"
           }
-        ]
+        ],
+        "preview_id": "<preview_id from the preview>"
       },
       "why": "Only on their yes to the preview of these findings. No url: Bolta's setup builds the business record and the voice from their words. Everything passed is something they said: no prices, no years in business."
     },

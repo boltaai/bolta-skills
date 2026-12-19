@@ -8,7 +8,7 @@ About your business (which record a voice reads, a second site, the fields) and 
 
 One brand voice, but a founder or team member can have their own ("Her posts should sound like her, not like Acme").
 
-- `create-voice-profile` with the person's `name`, `is_default` false, and a `writing_sample` they wrote themselves, never one you or Bolta wrote. The sample also sets the voice's tone, so it must be theirs.
+- `create-voice-profile` with the person's `name`, `is_default` false, (`preview: true`, then `preview_id`) and a `writing_sample` they wrote themselves, never one you or Bolta wrote. The sample also sets the voice's tone, so it must be theirs.
 - Create doesn't save `speaker_mode`: follow with `update-voice-profile` `speaker_mode` founder so drafts write as "I".
 - Name their accounts in `account_ids` only when they say so: those accounts move off the brand voice. Left out, every account no voice owns yet goes to this voice.
 - Their angle is set in Bolta under Brand > Edit voice. Moving an account to their voice after both voices exist is in Bolta too ([rules or settings](voice-rules-or-settings.md)).

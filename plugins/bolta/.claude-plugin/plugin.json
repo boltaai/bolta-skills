@@ -1,8 +1,8 @@
 {
   "name": "bolta",
   "displayName": "Bolta for Social Media",
-  "version": "0.5.6",
-  "description": "Plan, write and schedule text posts in your voice, keep posting every week with Bolta routines, and run text campaigns for launches. Works with text and the pictures or video you already have; it cannot ask Bolta to make new ones. By default nothing goes out until you say yes; an owner can let a brand publish without review.",
+  "version": "0.5.7",
+  "description": "Plan, write and schedule posts in your voice, keep posting every week with Bolta routines, and run campaigns for launches. By default nothing goes out until you say yes.",
   "author": {
     "name": "Bolta Platforms Inc.",
     "email": "support@bolta.ai",

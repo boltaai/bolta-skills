@@ -24,7 +24,8 @@
       "arguments": {
         "workspace_id": "<brand's workspace id>",
         "url": "https://acmestudio.com",
-        "setup": true
+        "setup": true,
+        "preview_id": "<preview_id from the preview>"
       },
       "why": "Only after they saw it and said save. A different site than the voice was built from, on a voice with their edits, answers voice_would_be_replaced (409) and saves nothing. The same site again would only fill gaps."
     },
@@ -34,7 +35,8 @@
         "workspace_id": "<brand's workspace id>",
         "url": "https://acmestudio.com",
         "setup": true,
-        "replace_voice": true
+        "replace_voice": true,
+        "preview_id": "<preview_id from the preview>"
       },
       "why": "Only after they agreed to replace what the old site set up, told plainly: their edits from the old site are replaced."
     },
