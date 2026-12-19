@@ -1,6 +1,6 @@
 # Replies
 
-Answer comments and mentions, or find conversations to join; Bolta writes every reply in your voice, nothing sent without your yes (Premium). Use for: reply to this comment, any mentions, send the reply drafts, find Reddit threads to join, like that post.
+Answer comments and mentions, or find conversations to join; Bolta writes every reply in your voice, ask yes before sending (Premium). Use for: reply to this comment, any mentions, send the reply drafts, find Reddit threads to join, like that post.
 
 ## Done when
 

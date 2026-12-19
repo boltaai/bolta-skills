@@ -78,7 +78,9 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_PLUGIN = REPO / "plugins" / "bolta"
 DEFAULT_CHECKS = REPO / "marketplace-only" / "bolta-checks"
 DEFAULT_MARKETPLACE = REPO / ".claude-plugin" / "marketplace.json"
-DEFAULT_URL = "https://mcp.bolta.ai/mcp"
+#: The address the Claude plugin connects to (plugins/bolta/.mcp.json). A live fetch works only once
+#: the server change that adds the route is deployed; until then use --tools-json.
+DEFAULT_URL = "https://mcp.bolta.ai/mcp/claude"
 #: The Claude tool list of the server change that adds PENDING_TOOLS: name, title,
 #: description, inputSchema and annotations of every tool, in the tools/list shape.
 DEFAULT_FIXTURE = REPO / "tools" / "fixtures" / "claude_tools_list.json"

@@ -91,7 +91,7 @@ Summaries; the playbook has the rest. Worked calls: [examples/](examples/README.
 - A time, "now" or "schedule" in the first ask is not a yes to unseen text (a whole task handed over is: [whose yes](references/review-authority.md)): save a plain draft, show it, then the yes move.
 - Result text may say it was shown or needs no check: give a short result and link; check one post with `get-post`.
 - Instagram, TikTok, YouTube and Pinterest need media: the user's file, public https link or upload ([media](references/post-media.md)). None: skip that network and say why.
-- Routines and campaigns made here are text: no pictures, video or those networks in a plan. One with pictures or video: read, review, pause here; the rest on its page in Bolta. Never write image prompts, picture ideas, scenes or video scripts, or send picture or video settings, `generate_images` or a picture/video `content_mix` key; a picture or video to be made: one line, bolta.ai/dashboard/ai-studio.
+- Routines and campaigns made here are text: no pictures, video or those networks in a plan. One with pictures or video: read, review, pause here; the rest on its page in Bolta. Never write image prompts, scenes or video scripts, or send picture or video settings, `generate_images` or a picture/video `content_mix` key; a picture or video to be made: Bolta web app (`media_generation_not_available_here`: final).
 - Past a network's length limit Bolta cuts or splits silently. Count first ([post-platforms](references/post-platforms.md)).
 - X video needs live-rule and account checks ([media](references/post-media.md)). A draft proves nothing.
 - Network settings: ask for required, offer optional ([per network](references/post-per-network.md)).

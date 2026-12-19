@@ -18,7 +18,7 @@ Read before running `voice-generate`. Worked: [voice-generate-batch](../examples
 ## Text only
 
 - Leave `generate_images` out (off). A batch writes text; it makes no images.
-- Want a picture on a post? Their own file or link goes on the draft ([post](post.md)). One made for them: "Make it in AI Studio at bolta.ai/dashboard/ai-studio, then attach it."
+- Want a picture on a post? Their own file or link goes on the draft ([post](post.md)). One made for them: "Make it in the Bolta web app (bolta.ai), then attach it."
 
 ## Reading the result
 
