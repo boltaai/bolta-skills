@@ -45,4 +45,4 @@ In apps that run plugin hooks (for example Claude Code), `bolta-checks` shows a 
 
 Bolta (mcp.bolta.ai) gets your requests and decisions and sends back your posts, voice and analytics; your AI app sees them. Sign-in is your AI app's: the plugin never sees a password and makes no network calls of its own. What each tool can send, publish, delete, spend or change: [DISCLOSURE.md](DISCLOSURE.md).
 
-v0.5.6 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence
+v0.5.7 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence

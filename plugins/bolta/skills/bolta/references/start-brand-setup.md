@@ -26,12 +26,7 @@ For requested setup, use their supplied business, site, audience, products, goal
 4. **Follow it:** it starts in the background (`started`, about a minute). Say "Bolta is reading your site", then `check: true` about every 15 seconds until `succeeded`, `reused` or `failed`. No posts meanwhile.
 5. **Show the result:** what it made (`setup`: the business record, the voice with its language, audience and topics, the products), the two scores (`setup.voice_setup` and `setup.business_setup`, with what each is `missing`), which accounts use the voice (`assigned_account_ids`, by network and name), and `setup.dashboard_url`. Then `get-voice-context` before writing. Setup never saves the business type: if you showed a `suggested_business_type` and they said yes, set it now with `update-business-dna` `business_type`.
 
-- `social_accounts_connected: 0`: repeat the connect link; the setup still counts.
-- Something they shared fills a `missing` item: `setup: true` again, same `url` and `preview_id`, with those fields; that only fills gaps.
-- `preview_required`: no preview, another site, or over an hour old. Preview and show again.
-- `already_running`: this call added nothing; follow it with `check: true`, then run `setup: true` again with the fields. `in_flight_other_site`: wait for that one, then start this.
-- `failed`: say so; offer another address or the no-site setup.
-- **A different site on a trained voice** answers `voice_would_be_replaced` (409): the voice has their edits or review learning. Ask: "Your voice was built from <old site> and has your edits. Set it up from <new site> instead? That replaces what the old site set up." Only on a yes, add `replace_voice: true`.
+Any other answer (no accounts, `preview_required`, `already_running`, `failed`, `voice_would_be_replaced`, a gap to fill): [start-brand-setup-answers.md](start-brand-setup-answers.md).
 
 ## Without a website
 
