@@ -1,0 +1,92 @@
+{
+  "ask": "I want to show my colleague Priya how Bolta would write one idea for both of us on LinkedIn: we open in Leeds on March 3. She hasn't connected anything, but she sent me four of her posts.",
+  "playbook": "connect",
+  "steps": [
+    {
+      "tool": "list-accounts",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "platform": "linkedin"
+      },
+      "why": "Is Priya already here? No row, so she gets added without connecting: her name and her posts, nothing to sign in to. That happens in Bolta, so the reply says: \"Priya doesn't need to connect anything. In Bolta, open Brand > Accounts (bolta.ai/dashboard/knowledge-base?tab=accounts), open the arrow next to Connect account and pick Add without connecting. Choose LinkedIn, type her name, paste the posts she sent, one per box, and press Add account. Tell me when it's done, and paste one of her posts here too.\""
+    },
+    {
+      "tool": "list-accounts",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "platform": "linkedin"
+      },
+      "why": "After the user says it's done. Priya's row with token_status ghost means she was added: finished as it is, nothing to connect or reconnect. Its id goes on her voice."
+    },
+    {
+      "tool": "create-voice-profile",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "name": "Priya",
+        "is_default": false,
+        "writing_sample": "<one of the posts Priya sent, verbatim>",
+        "speaker_mode": "founder",
+        "account_ids": [
+          "<the id of Priya's row>"
+        ],
+        "preview": true
+      },
+      "why": "A team version writes each person in their own voice, and Priya has none yet. Saves nothing: show it and wait for a yes. The sample is hers, never one you wrote."
+    },
+    {
+      "tool": "create-voice-profile",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "name": "Priya",
+        "is_default": false,
+        "writing_sample": "<one of the posts Priya sent, verbatim>",
+        "speaker_mode": "founder",
+        "account_ids": [
+          "<the id of Priya's row>"
+        ],
+        "preview_id": "<preview_id from the preview>"
+      },
+      "why": "On the yes. account_ids ties her voice to the row just added, so her version is written for her and not for the company page."
+    },
+    {
+      "tool": "plan-team-posts",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "idea": "We open in Leeds on March 3.",
+        "participants": [
+          {
+            "name": "<the user's own voice>"
+          },
+          {
+            "name": "Priya"
+          }
+        ]
+      },
+      "why": "The two people the user named, each in their own voice. Saves a plan only: show who, voice, account and angle."
+    },
+    {
+      "tool": "generate-team-post-drafts",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "cascade_id": "<id from plan-team-posts>",
+        "revision": "<revision the user said yes to>"
+      },
+      "why": "Only after a yes to the plan. Drafts only."
+    },
+    {
+      "tool": "get-team-post-plan",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "cascade_id": "<id from plan-team-posts>"
+      },
+      "why": "Until both rows have a draft. Priya's comes back held back: her draft is saved, and it can be copied but not posted from Bolta. That is what was wanted, so no connect link. Show both drafts side by side."
+    }
+  ],
+  "say": "Here's the same news twice: yours in your voice, Priya's in hers, learned from the posts she sent. Nothing is connected for her and nothing is posted. She can copy her draft and post it herself. Want to change anything before you show her?",
+  "never": [
+    "Asking for, accepting or using Priya's password, or telling anyone else to sign in as her.",
+    "Pushing Priya to connect, or calling her account disconnected: showing her how it works needs no connection.",
+    "Saying Bolta reads her LinkedIn: it only has the posts that were pasted.",
+    "Adding someone the user only admires this way: a creator on X or Threads goes under Inspiration on the user's own voice."
+  ]
+}

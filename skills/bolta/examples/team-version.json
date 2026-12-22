@@ -59,7 +59,7 @@
         "workspace_id": "<brand's workspace id>",
         "cascade_id": "<id from plan-team-posts>"
       },
-      "why": "Poll until every row is saved, held back or failed. A held-back row means its account isn't connected: say which and give the connect link. Say written only for saved rows."
+      "why": "Poll until every row is saved, held back or failed. A held-back row means its account isn't connected: say which. Its draft is saved to copy; only that person connects their own account. Say written only for saved rows."
     },
     {
       "tool": "list-inbox-items",

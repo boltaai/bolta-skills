@@ -33,6 +33,12 @@ Routines, campaigns and single posts all write through a voice, so one rule chan
 
 `business_overview` missing: "Bolta has no description of Acme yet. Tell me what you do in two sentences and I'll add it." No record at all: offer to read their own site ([voice-setup-and-documents](voice-setup-and-documents.md)).
 
+## Creators to learn from
+
+"Make me sound more like @someone": add them as inspiration on the user's own voice, in Bolta only: Brand > Edit voice, "Inspiration", "Creators to learn from", by @handle on X or Threads. Finding a new one needs the user's own account on that network connected.
+
+Bolta learns patterns and ideas from them. Drafts stay the user's: never write as that creator, copy their posts or suggest they are involved. A colleague who will post their own version is added differently ([added without connecting](connect-ghost-accounts.md)).
+
 ## Always
 
 - Follow the house rules in the Bolta skill.

@@ -16,7 +16,7 @@ Start with `/bolta:bolta` or "set me up".
 Connect Bolta (`https://mcp.bolta.ai/mcp/claude`) in your AI app, sign in, tick the brands, then add the skill: `npx skills add boltaai/bolta-skills --skill bolta`.
 
 <!-- host-note -->
-In apps that have plugin marketplaces (for example Claude Code 2.1.295 or later):
+In apps with plugin marketplaces (for example Claude Code 2.1.295+):
 
 ```
 /plugin marketplace add boltaai/bolta-skills
@@ -33,7 +33,7 @@ claude.ai and Cowork (untested): add this repository as a marketplace, install B
 By default Bolta refuses to publish a post that isn't approved. Your yes is your AI app asking you; Bolta can't tell whether it asked. An owner can let a brand publish without review. Apps without plugin hooks show no Bolta check: set approve, schedule, publish and reject to ask first.
 
 <!-- host-note -->
-In apps that run plugin hooks (for example Claude Code), `bolta-checks` shows a Bolta check before anything public, approving, turning down or scheduling, spending credits now, changing your voice, business details or a running campaign, and anything that can't be undone. Saving drafts needs none. **Bolta checks** `careful` in `/config` checks every approval.
+In apps with plugin hooks (for example Claude Code), `bolta-checks` shows a Bolta check before anything public, approving, turning down or scheduling, spending credits now, changing your voice, business details or a running campaign, and anything that can't be undone. Saving drafts needs none. **Bolta checks** `careful` in `/config` checks every approval.
 <!-- /host-note -->
 
 ## Limits
@@ -43,6 +43,6 @@ In apps that run plugin hooks (for example Claude Code), `bolta-checks` shows a 
 
 ## Sent and stored
 
-Bolta (mcp.bolta.ai) gets your requests and decisions and sends back your posts, voice and analytics; your AI app sees them. Sign-in is your AI app's: the plugin never sees a password and makes no network calls of its own. What each tool can send, publish, delete, spend or change: [DISCLOSURE.md](DISCLOSURE.md).
+Bolta (mcp.bolta.ai) gets your requests and decisions and sends back your posts, voice and analytics; your AI app sees them. Owners connect their own accounts. Sign-in is your AI app's: the plugin never sees a password and makes no network calls of its own. What each tool can send, publish, delete, spend or change: [DISCLOSURE.md](DISCLOSURE.md).
 
-v0.5.6 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence
+v0.5.8 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence

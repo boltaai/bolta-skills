@@ -6,6 +6,7 @@ One idea written as one post for each person or function (2 to 6), each in that 
 
 - Each person needs their own voice with their account ([voice-brand-and-learning.md](voice-brand-and-learning.md)). A function such as Procurement, or a name the user says should use the brand voice, writes in the brand voice.
 - The idea is the user's words, a sentence or two, at most 600 characters. Facts, numbers and names in the drafts come only from it: ask for the date or number rather than let Bolta guess.
+- A colleague who hasn't connected can be in it, added by name and pasted posts ([how](connect-ghost-accounts.md)). Their draft is saved to copy, not to post from Bolta.
 
 ## Steps
 
