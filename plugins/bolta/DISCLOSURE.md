@@ -37,4 +37,4 @@ A routine or campaign with pictures or video that you set up on bolta.ai can sti
 
 ## Sent and stored
 
-Bolta (mcp.bolta.ai) gets your requests and decisions, and sends back what your AI app asks to read: your brands, posts and drafts, voice, analytics and the text of mentions and replies. Your AI app sees all of it. When you publish, reply or react, Bolta sends that to the networks you connected, and to WordPress when you ask. The plugin makes no network calls of its own. The optional `bolta-checks` hooks run small shell scripts on your machine and send nothing.
+Bolta (mcp.bolta.ai) gets your requests and decisions, and sends back what your AI app asks to read: your brands, posts and drafts, voice, analytics and the text of mentions and replies. Your AI app sees all of it. When you publish, reply or react, Bolta sends that to the networks you connected, and to WordPress when you ask. The plugin makes no network calls of its own. Each social account is connected by its owner; the plugin never asks for or uses another person's login. The optional `bolta-checks` hooks run small shell scripts on your machine and send nothing.

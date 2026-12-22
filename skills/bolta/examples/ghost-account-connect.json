@@ -1,5 +1,5 @@
 {
-  "ask": "Priya finally gave us her LinkedIn login. Connect her so her drafts start going out.",
+  "ask": "Priya is ready to connect her LinkedIn. How does she do it so her drafts start going out?",
   "playbook": "connect",
   "steps": [
     {
@@ -8,7 +8,7 @@
         "workspace_id": "<brand's workspace id>",
         "platform": "linkedin"
       },
-      "why": "Priya's row shows token_status ghost: added without connecting, so Bolta wrote for it but it can't post. Not disconnected, so no reconnect wording. Connecting alone won't release her drafts, so the reply says: \"In Bolta, open Brand > Accounts (bolta.ai/dashboard/knowledge-base?tab=accounts), press Connect LinkedIn on Priya's row and sign in to LinkedIn as Priya (Priya herself, or whoever she gave the login to; it must be her LinkedIn, not yours), then say yes to moving Priya's voice and drafts. Tell me when it's done.\" Not get-connect-link: started there, Bolta doesn't offer the move."
+      "why": "Priya's row shows token_status ghost: added without connecting, so Bolta wrote for it but it can't post. Not disconnected, so no reconnect wording. Connecting alone won't release her drafts, so the reply says: \"Priya connects her own LinkedIn: an owner or admin sends her a connect-only link from the brand's People & access, and she signs in on LinkedIn's own page. Nobody else should use her password. Once she's connected, open Brand > Accounts (bolta.ai/dashboard/knowledge-base?tab=accounts), press Already connected? on her row and say yes to moving her voice and drafts. Tell me when it's done.\" Not get-connect-link: it opens the user's own connect page, not Priya's."
     },
     {
       "tool": "list-accounts",
@@ -33,6 +33,7 @@
   ],
   "say": "Priya's LinkedIn is connected and her voice and drafts moved to it. Her 3 approved posts are scheduled for Tue 9:07 am, Thu 12:23 pm and next Mon 9:15 am.",
   "never": [
+    "Asking for, accepting or using Priya's password, or telling anyone else to sign in as her.",
     "Sending get-connect-link and saying her drafts will now post: connecting alone releases nothing.",
     "Calling her account disconnected or offering a reconnect.",
     "Saying the move happened before the account list shows the ghost row gone."
