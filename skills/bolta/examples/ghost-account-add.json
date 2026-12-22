@@ -1,0 +1,30 @@
+{
+  "ask": "I want LinkedIn drafts that sound like Priya, but we're not connecting her account.",
+  "playbook": "connect",
+  "steps": [
+    {
+      "tool": "list-accounts",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "platform": "linkedin"
+      },
+      "why": "Is Priya already here? No row for her, so she gets added without connecting: a name and a few posts she wrote, nothing to sign in to. That happens in Bolta, not from here, so the reply says: \"You don't need to connect anything. In Bolta, open Brand > Accounts (bolta.ai/dashboard/knowledge-base?tab=accounts), open the arrow next to Connect account and pick Add without connecting. Choose LinkedIn, type Priya's first and last name, paste 3 to 5 posts she wrote, one per box, and press Add account. Bolta learns her voice from them in about 30 seconds. Tell me when it's done.\""
+    },
+    {
+      "tool": "list-accounts",
+      "arguments": {
+        "workspace_id": "<brand's workspace id>",
+        "platform": "linkedin"
+      },
+      "why": "After the user says it's done. Priya's row with token_status ghost means she was added. That is the finished state, not a problem: don't offer to connect or reconnect it. No row: say she isn't there yet and ask what Bolta showed."
+    }
+  ],
+  "say": "Priya is added, and nothing is connected. Bolta can now write LinkedIn drafts for her, using the posts you pasted. They stay in Bolta: nothing posts to her LinkedIn. What should the first draft be about?",
+  "never": [
+    "Asking for, accepting or using Priya's password, or telling anyone else to sign in as her.",
+    "Sending get-connect-link or pushing her to connect: learning from pasted posts needs no connection.",
+    "Saying Bolta reads her LinkedIn: it only has the posts that were pasted.",
+    "Pasting posts you or Bolta wrote as hers.",
+    "Calling her account disconnected or offering a reconnect."
+  ]
+}
