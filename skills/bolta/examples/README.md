@@ -80,7 +80,7 @@ Each file is one ask from start to finish: the calls in order, why each one is s
 | [undo-a-delete.json](undo-a-delete.json) | Bring a deleted post back | [fix](../references/fix.md) |
 | [replies-triage.json](replies-triage.json) | Send, trim or leave drafted replies, and answer one Reddit comment from its link | [replies](../references/replies.md) |
 | [reconnect-account.json](reconnect-account.json) | An account that needs reconnecting: the link, then a check that scheduled posts still go out | [connect](../references/connect.md) |
-| [ghost-account-add.json](ghost-account-add.json) | Drafts in a person's voice without connecting their account: a name and a few pasted posts | [connect](../references/connect.md) |
+| [colleague-without-connecting.json](colleague-without-connecting.json) | Show a colleague one idea in both your voices: add them by name and pasted posts, nothing connected | [connect](../references/connect.md) |
 | [how-did-it-do.json](how-did-it-do.json) | The last 30 days' results, read honestly | [results](../references/results.md) |
 | [best-posts.json](best-posts.json) | The best LinkedIn post, on LinkedIn's own numbers, with its link | [results](../references/results.md) |
 | [last-week-results.json](last-week-results.json) | "How did last week do": the numbers, then one change to make | [results](../references/results.md) |

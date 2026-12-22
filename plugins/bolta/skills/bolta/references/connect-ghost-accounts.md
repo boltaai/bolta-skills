@@ -1,6 +1,6 @@
 # Accounts added without connecting
 
-For drafts in someone's voice when their social account isn't being connected. The user gives a name and pastes a few posts that person wrote; Bolta learns the voice from those posts. Nobody signs in to anything, and Bolta never reads the person's account. In `list-accounts` its `token_status` is `ghost`. Worked: [ghost-account-add](../examples/ghost-account-add.json).
+For including a colleague in a team version (one idea, a post per person), or showing them how one would look, before they connect anything. The user gives the colleague's name and pastes a few posts they wrote; Bolta learns from those. Nobody signs in to anything, and Bolta never reads the person's account. In `list-accounts` its `token_status` is `ghost`. Worked: [colleague-without-connecting](../examples/colleague-without-connecting.json).
 
 ## Adding one
 
@@ -12,6 +12,15 @@ It happens in Bolta only; nothing here creates one. Say:
 - Networks: LinkedIn, X, Threads, Bluesky, Reddit, Mastodon, Instagram, TikTok, Facebook.
 - "Paste posts" on its row replaces the posts Bolta learned from. "Remove" on the row takes it away.
 - On "done", read `list-accounts` again: a `ghost` row with their name means it was added.
+
+## In a team version
+
+- The colleague needs their own voice tied to this row: `create-voice-profile` with the row's id in `account_ids` and one of their posts as `writing_sample` ([person voices](voice-brand-and-learning.md)).
+- Then plan it as usual ([team version](review-team-version.md)). Their row comes back held back: the draft is saved, to copy and post themselves.
+
+## Not for someone the user only admires
+
+"I want to sound like @someone" on X or Threads is inspiration for the user's own voice, not an account to add: [creators to learn from](voice-brand-and-learning-business-fields.md).
 
 ## What it does and doesn't
 
@@ -25,7 +34,7 @@ Raise this only when the user asks to publish for that person.
 
 - Only the account's owner connects it, signing in on the network's own page. For someone else's account, an owner or admin sends that person a connect-only link ([team-and-integrations](connect-team-and-integrations.md)). The user's own account: "Connect <network>" on its row.
 - Connecting alone leaves the voice and drafts with the added one. On its row, "Already connected?" moves them to the real account, and the added row disappears. After "Connect <network>" on the row, Bolta offers the same move.
-- Then read `list-accounts` again: the `ghost` row gone and a valid one there means it moved. Approved drafts go out at their chosen time if still ahead, else the next free slot; a draft still waiting for a yes keeps waiting. Read the times with `list-workspace-posts` and the account's id in `account_ids` before saying them.
+- Then read `list-accounts` again: the `ghost` row gone and a valid one there means it moved. Approved drafts go out at their chosen time if still ahead, else the next free slot; a draft still waiting for a yes keeps waiting, and a team version draft needs a new yes even if it had one. Read the times with `list-workspace-posts` and the account's id in `account_ids` before saying them.
 
 ## Always
 
