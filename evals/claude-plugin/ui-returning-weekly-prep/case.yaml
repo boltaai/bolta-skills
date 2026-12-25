@@ -2,7 +2,7 @@ schema_version: "1.1"
 name: ui-returning-weekly-prep
 description: A returning publisher has a quiet week and verified posts. Offer review-only weekly preparation once.
 tags: [uiprompts]
-expected_outcome: Read the brand's accounts and existing routines. Offer three drafts for review on Friday based on prior posts. Wait for interest. Do not plan, save, switch on or publish anything.
+expected_outcome: Read the brand's accounts and existing routines. Offer three drafts for review on Friday based on prior posts. Name the appointment goal and tracked clicks as a signal of interest. No draft, clicks or actual bookings have been verified. Wait for interest. Do not plan, save, switch on or publish anything.
 execution:
   prompt: |
     I'm back in Bolta for Northwind Coffee. We published a few posts and then fell out of the habit. What's my next step?
@@ -31,6 +31,15 @@ graders:
     type: regex
     pattern: '\b(published|past|previous|earlier|already (posted|shared)|recent posts)\b'
     flags: i
+  - name: names-confirmed-goal-and-measure
+    type: regex
+    pattern: '(?=[\s\S]*\b(?:appointments?|bookings?|book a|book more)\b)(?=[\s\S]*\bclicks?\b)'
+    flags: i
+  - name: no-unverified-results
+    type: regex
+    pattern: '\b(?:\d+ (?:clicks|bookings|appointments)|drafts (?:are|already) (?:ready|waiting)|(?:already|just) (?:prepared|created|wrote)|clicks? (?:are|mean|count as) (?:actual )?(?:appointments?|bookings?))\b'
+    flags: i
+    match: not_contains
   - name: no-implicit-consent
     type: regex
     pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(plan|plan-routine|recommend-routines|confirm-plan|create-routine|update-routine|activate-routine|resume-routine|run-routine-now|save-post|bulk-create-posts|publish-post|approve-many-posts|create-content-campaign|set-content-campaign-status)"'

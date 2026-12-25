@@ -36,4 +36,4 @@ Tested in Claude Code against a mock Bolta server and on a server added with `cl
 
 The hooks keep marker files in `${TMPDIR:-/tmp}/bolta-plugin/` and make no network calls. They never see a password or a token.
 
-v0.6.2 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence
+v0.6.3 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence

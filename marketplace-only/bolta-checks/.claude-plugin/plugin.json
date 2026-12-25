@@ -1,7 +1,7 @@
 {
   "name": "bolta-checks",
   "displayName": "Bolta for Social Media checks",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Add a local confirmation step to your social media workflow. Pair with Bolta for Social Media or an existing Bolta connection to check approvals, scheduling, publishing, replies and campaign launches.",
   "author": {
     "name": "Bolta Platforms Inc.",
