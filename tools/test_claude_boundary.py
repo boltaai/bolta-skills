@@ -252,11 +252,13 @@ class Documentation(unittest.TestCase):
     def test_checks_recommends_the_main_plugin_without_requiring_it(self):
         checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
         self.assertFalse(checks.get("dependencies"))
-        self.assertIn(self.manifest["displayName"], checks["description"])
+        self.assertIn(self.manifest["displayName"], checks["description"].split(". ", 1)[0])
         link = "https://claude.com/marketplace/plugins/bolta-for-social-media"
-        for path in (DIRECTORY_CHECKS / "README.md", DIRECTORY_CHECKS / "skills" / "bolta-checks" / "SKILL.md"):
-            with self.subTest(file=path.name):
-                self.assertIn(f"[{self.manifest['displayName']}]({link})", path.read_text())
+        companion = f"[{self.manifest['displayName']}]({link})"
+        readme = (DIRECTORY_CHECKS / "README.md").read_text()
+        _, intro, _ = readme.split("\n\n", 2)
+        self.assertIn(companion, intro)
+        self.assertIn(companion, (DIRECTORY_CHECKS / "skills" / "bolta-checks" / "SKILL.md").read_text())
 
     def texts(self):
         listed = next(p for p in self.market["plugins"] if p["name"] == "bolta")

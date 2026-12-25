@@ -1,10 +1,31 @@
 # Bolta for Social Media checks
 
-Review social media posts and manage client approvals in Claude. See which drafts your team can approve, which need a client’s sign-off and which account will publish each post.
+Pair Checks with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media) to manage client approvals in Claude. The main plugin turns a campaign brief into posts in each brand’s voice. With Checks, review the exact copy, account and posting time before you approve.
 
-Checks includes the Bolta connector. Use it on its own or pair it with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media) to plan content, write in each brand’s voice and track results.
+Checks also works on its own with the included Bolta connector. Agencies and social media teams can select multiple brands in one Bolta organization at sign-in. Name a brand to see which posts your team can approve and which still need a client’s sign-off.
 
-## Ask Claude
+## Ask Claude to
+
+- Separate drafts waiting on your team from posts waiting on clients. See who still needs to respond.
+- Check whether a LinkedIn post is going to a company page or a personal profile.
+- Review a batch of drafts, approve selected posts by number and leave the rest in review.
+- Show the revised caption and list the attached media before sending a post back to a client.
+- Identify who receives drafts from a weekly routine and which accounts a launch campaign will use.
+- Confirm which posts Bolta scheduled and flag any that still need a time.
+
+## How client approval works
+
+Clients can approve individual posts or request changes in Bolta. While a post waits for the client, your team can review other drafts but can’t approve that post on the client’s behalf.
+
+When multiple reviewers are required, each must approve the same version. Changing the copy, media or destination account after sign-off means the client needs to review the new version.
+
+Approval can schedule a post automatically. If Bolta will choose a time, Checks asks you to confirm that choice. If you set a time, you can review it in the brand’s time zone.
+
+## Supported channels
+
+Review posts for Facebook Pages, Instagram, LinkedIn, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress. Publishing options vary by channel.
+
+## Seven prompts to try
 
 - **Client approvals.** “Which Facebook and Instagram posts are waiting on our team? Which still need client sign-off?”
 - **Reviewers.** “Who still needs to approve the launch post?”
@@ -14,28 +35,28 @@ Checks includes the Bolta connector. Use it on its own or pair it with [Bolta fo
 - **Weekly routines.** “Will Monday’s drafts go to our team or straight to the client?”
 - **Campaigns.** “Which accounts will this launch campaign use? Show me before starting it.”
 
-## How approval works
+## Agency walkthrough for a three-post launch
 
-Clients can approve individual posts or request changes in Bolta. Your team can’t approve on a client’s behalf. Changing the copy after sign-off requires a new review.
+Harbor Coffee is opening a second location. Maya is the client reviewer.
 
-Approval can schedule a post automatically. If Bolta will choose a time, Checks asks you to confirm that choice.
-
-## Supported channels
-
-Review posts for Facebook Pages, Instagram, LinkedIn, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress. Publishing options vary by channel.
+1. **Choose Harbor Coffee.** If needed, invite Maya as a reviewer under **People & access** in Bolta.
+2. **Check the drafts.** Verify the opening date, accounts and local times for Facebook, Instagram and LinkedIn.
+3. **Request approval.** Review the full Facebook and Instagram posts and confirm that Maya should receive them. Keep LinkedIn as a draft.
+4. **Fix one caption.** Maya approves Facebook and requests an address correction on Instagram. Update that caption and resend it through **Approvals** in Bolta.
+5. **Verify the schedule.** After Maya approves the revision, check both posting times and confirm LinkedIn is still a draft.
 
 ## Connect Bolta
 
-Under **Connectors**, sign in to **Bolta** and choose your brands, or reuse your existing connection. Ask “What’s waiting for my approval?” to read the list without changing anything.
+Under **Connectors**, sign in to your Bolta account and choose your brands, or reuse an existing connection. Asking “What’s waiting for my approval?” changes nothing.
 
-## When to expect a check
+## What Checks confirms
 
-Claude asks in chat before approving, scheduling, publishing, replying, rejecting or deleting. It also asks before starting a routine or campaign, changing brand settings or spending credits right away. Saving a plain draft needs no confirmation.
+Claude asks before approving, scheduling, publishing, replying, rejecting, deleting, starting routines or campaigns, changing brand settings or spending credits immediately. Saving a plain draft needs no confirmation.
 
-This plugin runs no local hooks or scripts. Bolta cannot tell whether Claude asked. Set Claude to ask first for approvals, scheduling, publishing and rejection. A brand owner can allow publishing without review.
+These checks run in chat without local hooks or scripts. Bolta can’t verify that Claude asked. Set Claude to ask first for approvals, scheduling, publishing and rejection. Brand owners can allow publishing without review.
 
 ## Sent and stored
 
-Claude sends requests and decisions to `https://mcp.bolta.ai/mcp/claude` and sees the requested brand data, such as drafts, accounts and analytics. Publishing sends content to the connected network. The plugin stores no passwords. It works with text and existing media. [See which actions spend credits or change your account](https://github.com/boltaai/bolta-skills/blob/main/plugins/bolta/DISCLOSURE.md).
+Claude sends requests and decisions to `https://mcp.bolta.ai/mcp/claude` and receives requested brand data, including drafts, accounts and analytics. Publishing sends content to the connected network. The plugin stores no passwords. It uses text and existing media. [Review actions and credit use](https://github.com/boltaai/bolta-skills/blob/main/plugins/bolta/DISCLOSURE.md).
 
 [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence
