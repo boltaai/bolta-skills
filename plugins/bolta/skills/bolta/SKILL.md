@@ -1,14 +1,13 @@
 ---
 name: bolta
 description: >-
-  Run social media in Bolta: draft posts in your voice, decide what waits for your yes, post weekly
-  with Bolta routines, run 1-4 week campaigns for a launch or sale,
-  answer comments, set up Brand Intelligence after connecting, undo a
-  mistake. Use when anything about Bolta comes up, before answering (a pasted Bolta error too), or someone asks to draft, schedule,
-  approve or publish social posts (LinkedIn, X, Instagram, Threads, Facebook,
-  TikTok, YouTube, Reddit, Pinterest, Bluesky, Mastodon, Discord, WordPress), plan a
-  campaign, see their review list, or how posts did. Not for
-  email, calendars, documents or other apps.
+  Schedule social media posts in each brand's voice, manage client approvals, automate weekly
+  drafts with Bolta routines, run campaigns and compare results. Use when anything about Bolta
+  comes up, before answering, including Brand Intelligence setup after connecting, errors or
+  undoing a mistake. Also for requests to draft, schedule, approve or publish posts on LinkedIn,
+  X, Instagram, Threads, Facebook, TikTok, YouTube, Reddit, Pinterest, Bluesky, Mastodon,
+  Discord or WordPress, plan a campaign, check the review list, answer comments or see how
+  posts did. Not for email, calendars, documents or other apps.
 ---
 
 On “I just connected Bolta”, “what now?” or brand setup, follow [start](references/start.md) in chat. Brand Intelligence covers the business, products and writing voice together. Honor specific tasks first. Compatible drafts need no account or saved voice. Every ask: read house rules, look once, read one playbook, act and check the result.

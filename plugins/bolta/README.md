@@ -1,48 +1,53 @@
 # Bolta for Social Media
 
-Say “I just connected Bolta.” Review Brand Intelligence, then try a draft in your voice.
+Plan a week of social media posts, get client approvals and schedule content in one conversation. Agencies and marketing teams can keep each brand's voice, accounts and review queue separate.
 
-## Ask for
+## Try these prompts
 
-- "Plan a week of LinkedIn posts about our new pricing." Drafts in your voice; "yes to 1, 3 and 4" schedules them.
-- "Keep me posting every week." A **Bolta routine** writes drafts every Monday, even with this app closed.
-- "We launch on Nov 3." A **campaign**: 1 to 4 weeks, a strategy, a verdict.
-- "What's waiting?" or "Any mentions?" With 8+ drafts or 10+ mentions, read-only helpers sort them first. You decide.
+- **Brand voice.** “Use our website and these writing samples to set up Brand Intelligence. Show me a sample post first.”
+- **Cross-posting.** “Turn these launch notes into a LinkedIn post, an X thread and a question for Threads.”
+- **Client approvals.** “Send drafts 1 and 3 to Maya for approval. Keep 2 with our team.”
+- **Scheduling.** “Schedule the approved LinkedIn post for Tuesday at 9 a.m. Chicago time.”
+- **Routines.** “Every Monday, draft three posts from our latest blog for review.” Routines run even with the app closed.
+- **Campaigns.** “Plan two weeks of posts leading up to our webinar.” Campaigns run for one to four weeks.
+- **Analytics.** “Which posts earned the most engagement last month? What should we try next?”
+- **Replies.** “Draft a reply to this comment in our voice.” Share the comment link. Replies require Premium or Team.
 
-Start with `/bolta:bolta` or "set me up".
+Clients approve individual posts or request changes in Bolta. See who still needs to respond. Approval can schedule a post automatically.
 
-## Install
-
-Connect Bolta (`https://mcp.bolta.ai/mcp/claude`) in your AI app, sign in, tick the brands, then add the skill: `npx skills add boltaai/bolta-skills --skill bolta`.
+## Connect Bolta
 
 <!-- host-note -->
-In apps with plugin marketplaces (for example Claude Code 2.1.295+):
+In Claude, open **Connectors**, sign in to Bolta and choose your brands. Say “I just connected Bolta” to get started. For a final review in chat, add [Bolta for Social Media checks](https://claude.com/marketplace/plugins/bolta-for-social-media-checks).
+
+For Claude Code:
 
 ```
 /plugin marketplace add boltaai/bolta-skills
 /plugin install bolta@bolta-marketplace
 ```
 
-`/mcp`, pick `bolta`, sign in. `/plugin install bolta-checks@bolta-marketplace` adds the Bolta checks.
-
-claude.ai and Cowork (untested): add this repository as a marketplace, install Bolta for Social Media, connect Bolta under Customize > Connectors; keep approve, schedule, publish and reject on "Needs approval".
+Sign in via `/mcp`. Run `/bolta:bolta` to start. For local checks, install `bolta-checks@bolta-marketplace`.
 <!-- /host-note -->
 
-## What Bolta checks
+Already connected? Install just the skill:
 
-By default Bolta refuses to publish a post that isn't approved. Your yes is your AI app asking you; Bolta can't tell whether it asked. An owner can let a brand publish without review. Apps without plugin hooks show no Bolta check: set approve, schedule, publish and reject to ask first.
+```
+npx skills add boltaai/bolta-skills --skill bolta
+```
 
-<!-- host-note -->
-In apps with plugin hooks (for example Claude Code), `bolta-checks` shows a Bolta check before anything public, approving, turning down or scheduling, spending credits now, changing your voice, business details or a running campaign, and anything that can't be undone. Saving drafts needs none. **Bolta checks** `careful` in `/config` checks every approval.
-<!-- /host-note -->
+## Supported channels
 
-## Limits
+LinkedIn, Instagram, Facebook, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress.
 
-- Text, and pictures or video you already have (public link or upload). This connection offers no way to make new ones; DISCLOSURE.md lists what can slip through. Instagram and Pinterest need an image or video; TikTok and YouTube, a video.
-- One connection reaches the brands you tick; for a new brand, reconnect and tick it.
+Instagram and Pinterest require media. TikTok and YouTube require video. Use existing images or videos for individual posts. This connection offers no way to make new ones. Routines and campaigns here use text.
+
+## Approval settings
+
+By default, Bolta requires approval before publishing. An owner can allow a brand to publish without review. Your app asks for confirmation. Bolta can't tell whether it asked. Apps without plugin hooks show no Bolta check dialog. Set your app to ask first before approving, scheduling, publishing or rejecting.
 
 ## Sent and stored
 
-Bolta (mcp.bolta.ai) gets your requests and decisions and sends back your posts, voice and analytics; your AI app sees them. Owners connect their own accounts. Sign-in is your AI app's: the plugin never sees a password and makes no network calls of its own. What each tool can send, publish, delete, spend or change: [DISCLOSURE.md](DISCLOSURE.md).
+Your app sends requests and decisions to `https://mcp.bolta.ai/mcp/claude` and receives brand data, posts, voice and analytics. Account owners connect their own profiles. The plugin stores no passwords. [DISCLOSURE.md](DISCLOSURE.md) explains publishing, data sharing, credit use and media limits.
 
 v0.6.0 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence

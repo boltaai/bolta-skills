@@ -2,7 +2,7 @@
   "name": "bolta-checks",
   "displayName": "Bolta for Social Media checks",
   "version": "0.6.0",
-  "description": "Bolta's local checks: ask before anything public, approved, turned down or final, under any Bolta connection name. Install next to bolta.",
+  "description": "Add a local confirmation step to your social media workflow. Pair with Bolta for Social Media or an existing Bolta connection to check approvals, scheduling, publishing, replies and campaign launches.",
   "author": {
     "name": "Bolta Platforms Inc.",
     "email": "support@bolta.ai",
@@ -14,6 +14,8 @@
   "keywords": [
     "social-media",
     "approvals",
+    "content-review",
+    "publishing",
     "hooks",
     "safety"
   ],
