@@ -1,8 +1,8 @@
 {
   "name": "bolta",
   "displayName": "Bolta for Social Media",
-  "version": "0.5.8",
-  "description": "Plan, write and schedule posts in your voice, keep posting every week with Bolta routines, and run campaigns for launches. By default nothing goes out until you say yes.",
+  "version": "0.6.0",
+  "description": "Set up Brand Intelligence from your website or notes in chat. Draft in your voice, review posts, plan routines and run campaigns. Nothing goes out by default without your approval.",
   "author": {
     "name": "Bolta Platforms Inc.",
     "email": "support@bolta.ai",

@@ -1,6 +1,6 @@
 # First session: what to show and say
 
-Real names, counts and times; these are examples. Skip what's done. Moments 1 to 3 are one reply, ending on one question.
+For an explicit routine request only. For a new connection follow [start](start.md). Use real names, counts and times. Skip what's done. Moments 1 to 3 are one reply, ending on one question.
 
 ## 1. You're in, and this is you
 

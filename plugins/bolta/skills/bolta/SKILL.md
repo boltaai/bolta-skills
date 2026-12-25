@@ -3,7 +3,7 @@ name: bolta
 description: >-
   Run social media in Bolta: draft posts in your voice, decide what waits for your yes, post weekly
   with Bolta routines, run 1-4 week campaigns for a launch or sale,
-  answer comments, set up voice and accounts, undo a
+  answer comments, set up Brand Intelligence after connecting, undo a
   mistake. Use when anything about Bolta comes up, before answering (a pasted Bolta error too), or someone asks to draft, schedule,
   approve or publish social posts (LinkedIn, X, Instagram, Threads, Facebook,
   TikTok, YouTube, Reddit, Pinterest, Bluesky, Mastodon, Discord, WordPress), plan a
@@ -11,9 +11,7 @@ description: >-
   email, calendars, documents or other apps.
 ---
 
-Bolta is a content factory: it learns how a brand writes, drafts in that voice, and puts every draft on one review list, where each yes, edit and reasoned no on Bolta's drafts and app posts teaches it.
-
-Start with routines from their goal, campaigns for dated work, then weekly review ([start](references/start.md)). Compatible drafts need no account, saved voice or brand setup. Every ask: read house rules, look once, read one playbook, act, check the result. Only a failure holds back requested work.
+On “I just connected Bolta”, “what now?” or brand setup, follow [start](references/start.md) in chat. Brand Intelligence covers the business, products and writing voice together. Honor specific tasks first. Compatible drafts need no account or saved voice. Every ask: read house rules, look once, read one playbook, act and check the result.
 
 ## House rules
 
@@ -57,8 +55,8 @@ Read exactly one before acting, plus what it names. Never act from this page alo
 
 | The ask | Read |
 |-|-|
-| What needs me, catch me up, anything vague | [today](references/today.md) |
-| Set me up, get going, I have nothing set up, no accounts | [start](references/start.md) |
+| What needs me, catch me up | [today](references/today.md) |
+| Just connected, set me up, Brand Intelligence, no accounts | [start](references/start.md) |
 | Write a post, a week of posts, an article; turn this into posts | [post](references/post.md) |
 | What's waiting, yes to 1 and 3, schedule this Tuesday 9am, post now, delete drafts, move a time, the client's yes, a post per teammate | [review](references/review.md) |
 | Every week, each new blog post, no approval, pause or run my routine, its drafts keep missing | [routine](references/routine.md) |

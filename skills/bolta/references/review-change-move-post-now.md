@@ -1,6 +1,6 @@
 # Changing a post, moving a time, posting now, and Bolta checks
 
-Read before editing a post that waits or is scheduled, moving a time, posting now, or when a Bolta check is declined. Back to [review](review.md).
+For edits, time changes, posting now and declined checks. Back to [review](review.md).
 
 ## Change the text
 
@@ -28,6 +28,8 @@ Read before editing a post that waits or is scheduled, moving a time, posting no
 - Review mode on: nothing posts right away. Offer a time instead (`set_fixed_time`, at least 2 minutes ahead).
 - It can't be recalled once out ([fix](fix.md)): read the account and first words back before the call.
 - Check it with `get-post` on its `post_id`, not a list: only Published went out. Queued, Processing, Scheduled, Draft and Pending Approval did not.
+
+First confirmed publication? Refresh `list-accounts`. For `offer_routine` follow [start](start.md).
 
 ## Bolta checks
 
