@@ -179,6 +179,15 @@ class Documentation(unittest.TestCase):
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
     skill = (PLUGIN / "skills" / "bolta" / "SKILL.md").read_text()
 
+    def test_marketplace_descriptions_fit_the_upload_limit(self):
+        listings = list(self.market["plugins"])
+        for plugin in (PLUGIN, DIRECTORY_CHECKS, ROOT / "marketplace-only" / "bolta-checks"):
+            listings.append(json.loads((plugin / ".claude-plugin" / "plugin.json").read_text()))
+        for listing in listings:
+            with self.subTest(name=listing["name"], source=listing.get("source")):
+                self.assertTrue(listing["description"].strip())
+                self.assertLessEqual(len(listing["description"]), 500)
+
     def test_checks_recommends_the_main_plugin_without_requiring_it(self):
         checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
         self.assertFalse(checks.get("dependencies"))

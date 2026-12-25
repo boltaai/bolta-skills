@@ -1,10 +1,11 @@
 ---
 name: bolta-checks
 description: >-
-  Ask before taking public or final actions in Bolta. Use when setting up Bolta checks, reviewing
-  posts waiting for approval in Bolta, or before using Bolta to post, reply, react, approve, schedule,
-  turn down, delete or restore a post, publish an article, run or switch on a routine, start, change
-  or finish a campaign, spend credits right away, or change approval settings, voice or business details.
+  Review social media posts, check client approvals and ask before public or final actions in Bolta.
+  Use when setting up Bolta checks, reviewing pending drafts in Bolta, or before using Bolta to
+  post, reply, react, approve, schedule, turn down, delete or restore a post, publish an article,
+  run or switch on a routine, start, change or finish a campaign, spend credits right away,
+  or change approval settings, voice or business details.
 ---
 
 # Bolta checks
@@ -17,6 +18,7 @@ description: >-
 ## Reviewing posts
 
 - For "what's waiting for approval?", use `list-workspaces` if needed. Ask which brand if unclear. Read `list-inbox-items` with that `workspace_id` and number the pending posts. Leave replies and reports separate. A request to see the list grants no approval.
+- Separate posts marked `waiting_on_client` from team decisions. Show outstanding reviewers when listed. For a specific post, check `client_signoff` with `get-post`. Never approve on a client's behalf.
 - Before asking for a yes, explain that approval can schedule a post automatically. If Bolta will choose the time, say so. Show any fixed time in the brand's time zone.
 - Only after the check below, use `approve-many-posts` for the selected posts. For team posts, pass the displayed version's `content_fingerprint` as `expected_fingerprint`. For recurring reviews, use `review_id`. Report each result. If a post changed, show it again and wait for a new yes.
 

@@ -1,32 +1,31 @@
 # Bolta for Social Media checks
 
-See the exact post, account and time before you say yes. The Bolta connector is included, so you can use Checks on its own.
+Manage social media approvals for multiple clients without losing track of which version goes to which account. Ask for a numbered list of pending posts, check the copy and posting time, then decide which drafts are ready.
 
-For weekly drafts in your voice, content planning and launch campaigns, pair Checks with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media). Both plugins use the same Bolta connection.
+Checks includes the Bolta connector. Use it on its own or pair it with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media) for content planning, writing in each brand's voice, weekly routines, launch campaigns and analytics.
 
-## Get started
+## Try these prompts
 
-1. Open **Connectors** on this plugin's page and select **Bolta**. If you already connected the right brands, use that connection. Otherwise, sign in to Bolta and choose your brands.
-2. Ask “What's waiting for my approval? Show me the posts without changing anything.”
-3. Check the account, text and time. Approval can schedule a post automatically. Ask for an edit, approve a specific post or leave it waiting.
+- **Client review.** “Which posts are waiting on our team, and which still need the client's approval?”
+- **Account check.** “Show me the exact text, LinkedIn page and time zone for tomorrow's post.”
+- **Batch approvals.** “Approve posts 1 and 3 for the times you showed me. Leave 2 in review.”
+- **Revisions.** “Rewrite the opening of post 2. Show me the new draft before scheduling it.”
+- **Campaigns.** “Which accounts will this launch campaign use? Show me before starting it.”
 
-## What Bolta checks
+Approval can schedule a post automatically. If Bolta will choose a time, Checks asks you to confirm that choice. A changed draft needs fresh approval. Posts waiting on a client stay with that client.
 
-- Publishing posts and articles, updating live articles, replying and reacting.
-- Approving, scheduling, turning down, deleting or restoring posts.
-- Running or switching on a Bolta routine, and starting, changing or finishing a campaign.
-- Changing approval settings, your voice or business details, and anything that spends credits right away.
+## Connect Bolta
 
-Saving a plain draft needs no confirmation. A changed post needs a fresh yes. If you say no, Claude stops. After a sign-in error, reconnect Bolta before continuing.
+In Claude, open **Connectors** on this plugin's page, select **Bolta**, sign in and choose your brands. If the correct brands are already connected, use that connection. To start, ask “What's waiting for my approval?” Reading the list changes nothing.
 
-## Limits
+## When to expect a check
 
-Claude asks for confirmation in the conversation. This plugin runs no local hooks or scripts. Bolta cannot tell whether Claude asked. Set Claude to ask first before approving, scheduling, publishing or rejecting. A brand owner can allow routines or campaigns to publish without review.
+Claude asks in chat before approving, scheduling, publishing, replying, rejecting or deleting. It also asks before starting a routine or campaign, changing brand settings or spending credits right away. Saving a plain draft needs no confirmation.
 
-The connector works with text and existing pictures or video. See [what the connector can do](https://github.com/boltaai/bolta-skills/blob/main/plugins/bolta/DISCLOSURE.md) for limits and which actions spend credits.
+This plugin runs no local hooks or scripts. Bolta cannot tell whether Claude asked. Set Claude to ask first for approvals, scheduling, publishing and rejection. A brand owner can allow publishing without review.
 
 ## Sent and stored
 
-Claude sends requests and decisions to Bolta at `https://mcp.bolta.ai/mcp/claude`. Bolta returns the requested brand data, such as drafts, account details and analytics. Claude sees those results. Publishing sends content to the connected network. You sign in through Bolta. Checks stores no passwords or files locally.
+Claude sends requests and decisions to `https://mcp.bolta.ai/mcp/claude` and sees the requested brand data, such as drafts, accounts and analytics. Publishing sends content to the connected network. The plugin stores no passwords. It works with text and existing media. [See which actions spend credits or change your account](https://github.com/boltaai/bolta-skills/blob/main/plugins/bolta/DISCLOSURE.md).
 
 [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence

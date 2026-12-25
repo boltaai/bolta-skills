@@ -1,8 +1,8 @@
 {
   "name": "bolta-checks",
   "displayName": "Bolta for Social Media checks",
-  "version": "0.5.9",
-  "description": "Review posts before you schedule or publish. Pair with Bolta for Social Media to draft in your voice and run campaigns. Includes the Bolta connector.",
+  "version": "0.6.0",
+  "description": "Manage social media approvals across clients and brands. Use Checks on its own or pair it with Bolta for Social Media. Review the exact post, account and time before you schedule or publish. Approve selected drafts together, see which posts still need client sign-off and confirm before starting a routine or campaign. Includes the Bolta connector.",
   "author": {
     "name": "Bolta Platforms Inc.",
     "email": "support@bolta.ai",
@@ -13,8 +13,15 @@
   "license": "MIT",
   "keywords": [
     "social-media",
-    "approvals",
-    "safety"
+    "social-media-approvals",
+    "client-approvals",
+    "content-review",
+    "team-collaboration",
+    "approval-workflow",
+    "agency",
+    "multi-brand",
+    "scheduling",
+    "publishing"
   ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://bolta.ai/docs/mcp",
