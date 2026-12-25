@@ -1,28 +1,46 @@
 # Bolta connector listing for Claude
 
-This copy belongs in the [developer portal](https://claude.ai/directory/manage) under **MCP connector**. Check for an existing Bolta submission before creating one. Use the same server as the plugins, `https://mcp.bolta.ai/mcp/claude`, and pair the connector with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media). Changes here do not update the portal.
+Use the **existing** Bolta MCP connector in the [developer portal](https://claude.ai/directory/manage). Copy the two fields below separately, without the headings. Repository changes do not update this submission.
+
+Confirm the server is `https://mcp.bolta.ai/mcp/claude`. Pair the connector with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media) when available. If the connector is approved but unpublished, [editing it returns it to draft](https://claude.com/docs/directory/submission-status).
+
+For the two GitHub plugins, the short summaries come from each `plugin.json`. The longer descriptions and prompts live in the [Bolta README](../plugins/bolta/README.md) and the [Checks README](../plugins/bolta-checks/README.md). After a release, use **Check for new commits** on each plugin and verify its live version and listing in Claude. The [plugin release process](https://claude.com/docs/plugins/submit) is separate from [editing the connector](https://claude.com/docs/connectors/building/managing-your-listing).
 
 ## One-liner
 
-Plan, schedule and analyze social media posts in Claude. Get client approvals, automate weekly drafts and run campaigns across brands.
+Plan, schedule and publish social media posts in Claude. Manage client approvals, automate weekly drafts with Bolta routines and track campaign performance across brands.
 
 ## Description
 
-Bolta connects Claude to your social media accounts so you can take a client brief from first draft to scheduled post. Choose a brand, share your notes and ask for a version that fits each channel. Bolta keeps each brand's voice, accounts and approvals separate.
+Bolta is a social media management platform for agencies, marketing teams, founders and creators. Connect Bolta to Claude to plan content, write in your brand’s voice, manage client approvals, schedule posts and analyze performance.
 
-Try these prompts in Claude
+Manage multiple brands in one conversation. Each brand has its own voice, accounts, content and approval workflow.
 
-- “Turn these launch notes into a Facebook Page update, a LinkedIn post and an X thread. Keep them as drafts.”
-- “Use this video for an Instagram Reel and a TikTok post. Write a different caption for each.”
-- “Which posts still need client approval? Show me the copy, account and posting time.”
-- “Send drafts 1 and 3 to Maya for review. Keep draft 2 with our team.”
-- “Schedule the approved Facebook post for Tuesday at 9 a.m. Chicago time.”
-- “Every Monday, draft three LinkedIn posts from our latest blog for review.”
-- “Plan a two-week campaign for our webinar. Show me the plan before you start.”
-- “Which posts got the most engagement last month? What should we try next?”
+Ask Claude to
 
-Clients can approve individual posts or request changes in Bolta. Approval can schedule a post automatically. Brand owners can also allow publishing without review.
+- Turn blog posts, meeting notes, documents and announcements into posts tailored to each platform.
+- Set up Brand Intelligence from your website and writing samples to capture your voice, audience and products.
+- Schedule posts for a specific time or publish approved content right away.
+- Send drafts to clients or teammates for approval and see who still needs to respond.
+- Set up Bolta routines to draft fresh content every week, even when Claude is closed.
+- Plan and run campaigns for product launches, promotions and events.
+- Compare engagement across posts and channels with social media analytics.
+- Draft replies to comments and mentions in your brand’s voice on Premium or Team.
 
-Bolta supports Facebook Pages, Instagram, LinkedIn, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress. Use existing photos and videos for individual posts. Routines and campaigns in Claude use text.
+Try asking
 
-Sign in to Bolta and choose your brands. Pair this connector with Bolta for Social Media for guided planning, or add Bolta for Social Media checks for a final review in chat.
+- “Turn this blog into three LinkedIn posts, a Facebook Page update and an X thread.”
+- “Every Monday, prepare a week of content for my client’s approval.”
+- “Which posts still need client sign-off?”
+- “Build a two-week campaign for our product launch.”
+- “Which posts performed best last month, and what should we try next?”
+
+Supported platforms
+
+Facebook Pages, Instagram, LinkedIn, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress.
+
+Use existing photos and videos for individual posts. Routines and campaigns in Claude use text.
+
+Clients can approve posts or request changes in Bolta. Approval can schedule posts automatically, depending on the brand’s settings.
+
+Add Bolta for Social Media for guided planning, or pair it with Bolta for Social Media checks for a final review in chat before publishing.

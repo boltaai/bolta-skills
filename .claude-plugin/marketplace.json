@@ -9,7 +9,7 @@
     {
       "name": "bolta",
       "source": "./plugins/bolta",
-      "description": "Bolta is a social media scheduler with client approvals built in. Try “Turn these launch notes into a week of Facebook and LinkedIn posts.” Draft in each brand's voice, send posts to clients for review, then schedule and publish. Automate weekly drafts with routines, run campaigns and use analytics to see which posts got the most engagement. Bolta also supports Instagram, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress."
+      "description": "Bolta is a social media scheduler for creators, agencies and marketing teams. Write in each brand’s voice, get client approvals and publish across channels. Try “Plan a week of LinkedIn and Facebook posts from this brief.” Ask “Which Instagram posts got the most saves?” Automate weekly drafts with routines, run launch campaigns and compare post analytics. Also supports X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress."
     },
     {
       "name": "bolta-checks",
