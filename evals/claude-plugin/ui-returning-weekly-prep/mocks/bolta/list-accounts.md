@@ -13,6 +13,13 @@
     "brand_intelligence": {
       "next_action": "offer_weekly_prep",
       "can_offer_routine": true,
+      "weekly_prep_returning": true,
+      "weekly_goal": {
+        "slug": "appointment-booking",
+        "label": "Drive appointments",
+        "measure_label": "tracked link clicks",
+        "guidance": "Make it easy to picture the visit or call and why now. End on booking as the one next step when the post suits one."
+      },
       "has_business": true,
       "has_voice": true,
       "has_assigned_account": true,

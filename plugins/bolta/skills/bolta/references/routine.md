@@ -8,7 +8,7 @@ It's on, changed, paused or stopped; they know when drafts land: "Bolta routine 
 
 ## Know this
 
-- **Start from their brief.** Keep optional settings optional. Compatible drafts need no account, saved voice or brand setup; proof and founder stories need real results or events. What fits: [routine-templates.md](routine-templates.md).
+- [Weekly prep from past posts](start-weekly-prep.md) requires review. Compatible drafts need no account, saved voice or brand setup. Proof and founder stories need real events. [Options](routine-templates.md).
 - **Bolta's planner first**, even for a template. One routine, or a blank start: `plan` `kind: "routine"`; several: `kind: "recommend"`. First one "Based on..." line, passed as `context` ([planner-context](routine-planner-context.md)).
 - **Ask only what blocks setup**, at most 2. Honor stated cadence and networks. Show Bolta's complete proposed plan before saving. Reviewer: the asker and `list-workspace-members` approvers. Edit: `revise-plan`; save off: `confirm-plan`: [routine-planner.md](routine-planner.md).
 - **Load first:** `list-inbox-items` (what waits), drafts a week from active routines and campaigns, whether drafts get decided (`get-routine` `performance_summary`). Over about 6 a week: "That's 9 drafts a week to review. Make it 2?" 10+ waiting or undecided: say the counts, offer to go through them first. Still want more: at most what the planner sizes; never three onto a backlog. Same job and network: change that routine.
