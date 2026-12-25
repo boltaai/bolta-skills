@@ -22,6 +22,7 @@ KEY_RE and TEXT_FORMATS mirror the server's claude_surface.py. A change there
 must be made here too.
 """
 
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -249,11 +250,22 @@ class Documentation(unittest.TestCase):
                 path = ROOT / listing["source"] / ".claude-plugin" / "plugin.json"
                 self.assertEqual(listing["description"], json.loads(path.read_text())["description"])
 
-    def test_checks_directory_icon_and_listing_links(self):
+    def test_checks_assets_match_published_package(self):
+        # Checks v0.5.8 (0286a39). The directory refused a path-only move in
+        # v0.6.4 despite recommending .claude-plugin/icon.png at validation.
         checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
-        self.assertEqual(checks["icon"], "./.claude-plugin/icon.png")
-        self.assertTrue((DIRECTORY_CHECKS / checks["icon"]).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
-        self.assertFalse((DIRECTORY_CHECKS / "assets" / "icon.png").exists())
+        self.assertEqual(checks["icon"], "./assets/icon.png")
+        media = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".ttf", ".otf", ".woff", ".woff2"}
+        assets = {
+            path.relative_to(DIRECTORY_CHECKS).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in DIRECTORY_CHECKS.rglob("*") if path.is_file() and path.suffix.lower() in media
+        }
+        self.assertEqual(assets, {
+            "assets/icon.png": "10a205685bfea48ed58888edf7a075026683afe48b42a529fa536426dc5b6225",
+        })
+
+    def test_checks_directory_listing_links(self):
+        checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
         # The directory reads these fields even when a runtime validator ignores them.
         for field in ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
             with self.subTest(field=field):
