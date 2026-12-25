@@ -29,7 +29,7 @@ For edits, time changes, posting now and declined checks. Back to [review](revie
 - It can't be recalled once out ([fix](fix.md)): read the account and first words back before the call.
 - Check it with `get-post` on its `post_id`, not a list: only Published went out. Queued, Processing, Scheduled, Draft and Pending Approval did not.
 
-First confirmed publication? Refresh `list-accounts`. For `offer_routine` follow [start](start.md).
+After confirmed publication, refresh `list-accounts`. Follow [start](start.md) for optional next steps.
 
 ## Bolta checks
 

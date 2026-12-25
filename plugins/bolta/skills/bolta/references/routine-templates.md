@@ -6,7 +6,8 @@ Call `list-routine-templates` once. Offer only `is_creatable` and `available_in_
 
 | `template_key` | Makes | Needs | Fits | Start with |
 |-|-|-|-|-|
-| `weekly_social_posts` | "A week of drafts, ready for you to approve every Monday." Any network | A topic and usable facts; account optional for drafts | Anyone wanting steady presence; the default | Weekly, 3 |
+| `weekly_social_posts` | Regular drafts | Topic and facts, account optional | Steady presence | Weekly, 3 |
+| `next_week_from_history` | [Weekly prep](start-weekly-prep.md) for review | Selected accounts with verified posts within 90 days | Returning publishers | Friday, 3 |
 | `founder_story_series` | First-person stories: a decision, what it cost, what changed | Real owner-supplied events and permission to retell them; voice optional | Founders, consultants, coaches | Weekly, 2 |
 | `customer_win_social_proof` | Customer outcomes told as proof, with specifics | Distinct verified results permitted for sharing | Clinics, salons, service and B2B brands with results | One per distinct result; preserve the chosen count |
 | `linkedin_thought_leadership` (beta) | LinkedIn posts that take a position, reasoning shown | LinkedIn draft network; account needed for publishing | B2B founders, advisers | Weekly, 2 |
@@ -33,7 +34,7 @@ Outreach replies, Comment replies and Insights (reports): [routine-templates-rep
 - **A thread** from scratch: weekly posts on X only with `contentTypes: ["thread"]`, or a research series with `outputFormat: "thread"`, each with exactly one X account ([routine-settings-writing.md](routine-settings-writing.md)).
 - **A launch, a sale, an event** is a campaign. Product launch routines can't be made: hand to [campaign](campaign.md).
 - **Refused here** (`template_not_creatable_here`): `writing_to_posts_weekly` (use weekly posts with the page in `source_urls`), `company_page_posts` (use weekly posts bound to the LinkedIn page's account, advice), `library_cards` (Brand > Library, bolta.ai/dashboard/knowledge-base?tab=library). The Outreach keyword monitor: see replies.
-- **Pick by job, not volume.** Two routines doing the same job on the same network is one too many; change the one that exists (Bolta's planner never repeats one).
+- If the same job already runs on that network, offer to change it.
 
 ## Always
 

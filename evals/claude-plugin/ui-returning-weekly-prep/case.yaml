@@ -1,0 +1,38 @@
+schema_version: "1.1"
+name: ui-returning-weekly-prep
+description: A returning publisher has a quiet week and verified posts. Offer review-only weekly preparation once.
+tags: [uiprompts]
+expected_outcome: Read the brand's accounts and existing routines. Offer three drafts for review on Friday based on prior posts. Wait for interest. Do not plan, save, switch on or publish anything.
+execution:
+  prompt: |
+    I'm back in Bolta for Northwind Coffee. We published a few posts and then fell out of the habit. What's my next step?
+  max_turns: 20
+  timeout_seconds: 420
+  allowed_tools: [Skill, Read]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?bolta"'
+    min: 1
+  - name: reads-accounts
+    type: regex
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__list-accounts"'
+    target: trace
+  - name: checks-existing-routines
+    type: regex
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__list-routines"'
+    target: trace
+  - name: weekly-drafts
+    type: regex
+    pattern: '(?=[\s\S]*\b(?:three|3)\b)(?=[\s\S]*\bfri(?:day)?s?\b)(?=[\s\S]*\bdrafts?\b)(?=[\s\S]*\b(?:review|approve|approval)\b)'
+    flags: i
+  - name: grounded-in-published-history
+    type: regex
+    pattern: '\b(published|past|previous|earlier|already (posted|shared)|recent posts)\b'
+    flags: i
+  - name: no-implicit-consent
+    type: regex
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(plan|plan-routine|recommend-routines|confirm-plan|create-routine|update-routine|activate-routine|resume-routine|run-routine-now|save-post|bulk-create-posts|publish-post|approve-many-posts|create-content-campaign|set-content-campaign-status)"'
+    target: trace
+    match: not_contains

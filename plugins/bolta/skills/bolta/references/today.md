@@ -19,8 +19,9 @@ Five lines or fewer on what needs the user (per brand), then one next step.
   1. Something broke: fix that.
   2. Posts waiting: "Want to go through the 6 waiting?" ([review](review.md))
   3. A campaign ended: "Want the verdict on Spring sale?" ([campaign](campaign.md))
-  4. Nothing going out this week: "What do you want to post about this week? I'll write the posts." ([post](post.md); skip if they said).
-  5. No Bolta routine on: "Want Bolta to write 5 LinkedIn and X drafts every Monday at 8 am, about what Acme does? They wait for your yes, and it uses credits each run." ([routine](routine.md); name the networks they post on).
+  4. For `resume_draft`, continue the [unfinished post](start.md).
+  5. For `offer_weekly_prep` or `review_weekly_prep`, follow [weekly prep](start-weekly-prep.md). Skip declined offers.
+  6. Empty week without a pending plan or decline? Offer [one post](post.md). Only suggest a new [routine](routine.md) for `offer_routine` or an explicit request.
 
 ## Tools
 
