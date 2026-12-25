@@ -1,30 +1,35 @@
 # Bolta for Social Media checks
 
-Bolta's checks, in words. Before anything public, approved, turned down or final in Bolta, Claude shows you what will happen and waits for your yes. Drafts need none.
+Manage social media approvals for multiple clients without losing track of which version goes to which account. Ask for a numbered list of pending posts, check the copy and posting time, then decide which drafts are ready.
 
-## Install
+Checks includes the Bolta connector. Use it on its own or pair it with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media) for content planning, writing in each brand's voice, weekly routines, launch campaigns and analytics.
 
-Install `bolta` first, then add this:
+## Try these prompts
 
-```
-/plugin install bolta-checks --marketplace boltaai/bolta-skills
-```
+- **Client review.** “Which Facebook and Instagram posts are waiting on our team, and which still need the client's approval?”
+- **Account check.** “Show me the exact text, LinkedIn page and time zone for tomorrow's post.”
+- **Batch approvals.** “Approve posts 1 and 3 for the times you showed me. Leave 2 in review.”
+- **Revisions.** “Rewrite the opening of post 2. Show me the new draft before scheduling it.”
+- **Campaigns.** “Which accounts will this launch campaign use? Show me before starting it.”
 
-## What Bolta checks
+Approval can schedule a post automatically. If Bolta will choose a time, Checks asks you to confirm that choice. A changed draft needs fresh approval. Posts waiting on a client stay with that client.
 
-- Anything public: a post, a reply, a reaction, an article going live.
-- Approving, scheduling, turning down, deleting or restoring posts.
-- Running or switching on a Bolta routine, and starting, changing or finishing a campaign.
-- Changing your voice or business details, and anything that spends credits right away.
+## Supported channels
 
-A no is final: Claude says it was not done and does not try another way. After a sign-in error, Claude tells you to reconnect instead of retrying.
+Review posts for Facebook Pages, Instagram, LinkedIn, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress. Publishing options vary by channel.
 
-## Limits
+## Connect Bolta
 
-This version asks in the conversation; nothing on your computer enforces it. It runs no hooks or scripts and keeps no files. Installed from GitHub with the line above, Claude Code gets the version that also checks on your computer before each such action.
+In Claude, open **Connectors** on this plugin's page, select **Bolta**, sign in and choose your brands. If the correct brands are already connected, use that connection. To start, ask “What's waiting for my approval?” Reading the list changes nothing.
+
+## When to expect a check
+
+Claude asks in chat before approving, scheduling, publishing, replying, rejecting or deleting. It also asks before starting a routine or campaign, changing brand settings or spending credits right away. Saving a plain draft needs no confirmation.
+
+This plugin runs no local hooks or scripts. Bolta cannot tell whether Claude asked. Set Claude to ask first for approvals, scheduling, publishing and rejection. A brand owner can allow publishing without review.
 
 ## Sent and stored
 
-Nothing. It makes no network calls and stores nothing.
+Claude sends requests and decisions to `https://mcp.bolta.ai/mcp/claude` and sees the requested brand data, such as drafts, accounts and analytics. Publishing sends content to the connected network. The plugin stores no passwords. It works with text and existing media. [See which actions spend credits or change your account](https://github.com/boltaai/bolta-skills/blob/main/plugins/bolta/DISCLOSURE.md).
 
 [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence

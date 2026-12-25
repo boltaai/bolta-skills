@@ -11,7 +11,7 @@ plugin's side of it:
 
   * no worked example sends a media-generation setting (the examples are what
     the model copies), and every example still parses;
-  * the plugin's own connection stays a bare URL (the directory allows no headers);
+  * both directory plugins use the same bare URL and work independently;
   * the manifest and README claim no more than the tools do: no absolute
     "nothing goes out" promise, no "Bolta makes pictures and video", and a
     disclosure of every tool that sends, publishes, deletes, spends or changes
@@ -28,6 +28,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "bolta"
+DIRECTORY_CHECKS = ROOT / "plugins" / "bolta-checks"
 EXAMPLES = sorted((PLUGIN / "skills" / "bolta" / "examples").glob("*.json"))
 TOOLS_FIXTURE = ROOT / "tools" / "fixtures" / "claude_tools_list.json"
 
@@ -148,9 +149,13 @@ class Examples(unittest.TestCase):
 class Connection(unittest.TestCase):
     ROUTE = "https://mcp.bolta.ai/mcp/claude"
 
-    def test_plugin_connection_is_the_claude_route_and_a_bare_url(self):
-        server = json.loads((PLUGIN / ".mcp.json").read_text())["mcpServers"]["bolta"]
-        self.assertEqual(server, {"type": "http", "url": self.ROUTE})
+    def test_directory_plugins_share_one_bare_claude_connection(self):
+        expected = {"mcpServers": {"bolta": {"type": "http", "url": self.ROUTE}}}
+        for plugin in (PLUGIN, DIRECTORY_CHECKS):
+            with self.subTest(plugin=plugin.name):
+                self.assertEqual(json.loads((plugin / ".mcp.json").read_text()), expected)
+                manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text())
+                self.assertNotIn("mcpServers", manifest)
 
     def test_the_checker_defaults_to_the_same_address(self):
         text = (ROOT / "tools" / "check_claude_plugin.py").read_text()
@@ -159,9 +164,11 @@ class Connection(unittest.TestCase):
     def test_nothing_claude_facing_points_at_the_unrestricted_address(self):
         # Only other hosts' configs may name plain /mcp.
         bare = re.compile(r"https://mcp\.bolta\.ai/mcp(?!/claude)(?![A-Za-z0-9_-])")
-        for path in (PLUGIN / ".mcp.json", PLUGIN / "README.md",
-                     PLUGIN / ".claude-plugin" / "plugin.json", ROOT / ".claude-plugin" / "marketplace.json"):
-            with self.subTest(file=path.name):
+        paths = [ROOT / ".claude-plugin" / "marketplace.json"]
+        for plugin in (PLUGIN, DIRECTORY_CHECKS):
+            paths.extend([plugin / ".mcp.json", plugin / "README.md", plugin / ".claude-plugin" / "plugin.json"])
+        for path in paths:
+            with self.subTest(file=path.relative_to(ROOT)):
                 self.assertIsNone(bare.search(path.read_text()))
 
 
@@ -171,6 +178,24 @@ class Documentation(unittest.TestCase):
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
     skill = (PLUGIN / "skills" / "bolta" / "SKILL.md").read_text()
+
+    def test_marketplace_descriptions_fit_the_upload_limit(self):
+        listings = list(self.market["plugins"])
+        for plugin in (PLUGIN, DIRECTORY_CHECKS, ROOT / "marketplace-only" / "bolta-checks"):
+            listings.append(json.loads((plugin / ".claude-plugin" / "plugin.json").read_text()))
+        for listing in listings:
+            with self.subTest(name=listing["name"], source=listing.get("source")):
+                self.assertTrue(listing["description"].strip())
+                self.assertLessEqual(len(listing["description"]), 500)
+
+    def test_checks_recommends_the_main_plugin_without_requiring_it(self):
+        checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
+        self.assertFalse(checks.get("dependencies"))
+        self.assertIn(self.manifest["displayName"], checks["description"])
+        link = "https://claude.com/marketplace/plugins/bolta-for-social-media"
+        for path in (DIRECTORY_CHECKS / "README.md", DIRECTORY_CHECKS / "skills" / "bolta-checks" / "SKILL.md"):
+            with self.subTest(file=path.name):
+                self.assertIn(f"[{self.manifest['displayName']}]({link})", path.read_text())
 
     def texts(self):
         listed = next(p for p in self.market["plugins"] if p["name"] == "bolta")
