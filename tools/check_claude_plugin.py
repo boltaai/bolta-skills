@@ -195,7 +195,8 @@ MAX_SKILL_WORDS = 1_600        # SKILL.md body, frontmatter excluded: the one en
 MAX_REFERENCE_WORDS = 600      # each references/*.md (a playbook is one of them)
 MAX_SKILLS_TOTAL_WORDS = 2_000   # all SKILL.md files together, frontmatter included
 MAX_DESCRIPTION_WORDS = 100    # one description now, where twelve of 60 words used to be in context
-MAX_README_WORDS = 430         # was 400 before the plugin gained its review helper (one line)
+MAX_README_WORDS = 430
+MAX_BOLTA_README_WORDS = 700   # main directory listing, worked prompts and setup instructions
 MAX_ALWAYS_MUSTS = 3
 
 #: Strings a customer-facing file must never contain (host neutrality).
@@ -575,10 +576,11 @@ def check_files(plugin: pathlib.Path, bundle: bool = False, checks: bool = False
         err("README.md", "missing")
     else:
         n = words(strip_fences(readme.read_text()))
+        limit = MAX_BOLTA_README_WORDS if plugin.resolve() == DEFAULT_PLUGIN else MAX_README_WORDS
         if n < 40:
             err("README.md", f"{n} words outside code blocks; need >= 40")
-        elif n > MAX_README_WORDS:
-            err("README.md", f"{n} words outside code blocks; keep it to {MAX_README_WORDS} or fewer")
+        elif n > limit:
+            err("README.md", f"{n} words outside code blocks; keep it to {limit} or fewer")
     if checks:
         if (plugin / ".mcp.json").exists():
             err(".mcp.json", "the checks plugin starts no connection; the connection comes from bolta or the person's own")
