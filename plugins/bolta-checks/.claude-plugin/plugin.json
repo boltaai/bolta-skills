@@ -1,7 +1,7 @@
 {
   "name": "bolta-checks",
   "displayName": "Bolta for Social Media checks",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Review social media posts and manage client approvals. Pair Checks with Bolta for Social Media or use the included Bolta connector on its own. Ask “Which Facebook and Instagram posts still need client approval?” Try “Show me the account and time before I approve.” Review drafts in batches and confirm before starting routines or campaigns. Also supports LinkedIn, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress.",
   "author": {
     "name": "Bolta Platforms Inc.",
