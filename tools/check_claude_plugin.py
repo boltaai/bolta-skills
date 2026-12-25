@@ -25,10 +25,9 @@ It checks two plugins: plugins/bolta (the plugin: the skill, the subagents and
 its own Bolta connection) and marketplace-only/bolta-checks (the hooks and scripts behind
 the Bolta checks). skills/bolta at the repository root, the copy other clients
 read, must match what tools/sync_skill.py would write byte for byte. The listed
-plugin carries no hooks
-and no shell scripts, and only the file types Anthropic's directory accepts from
-an unverified organization; the checks plugin carries nothing else. Its hook
-matchers must fit Bolta under any server name (the plugin's own, a connector, or
+plugin carries no hooks or shell scripts. Bolta is a verified publisher, so the
+checker reports the total non-image size of plugins/bolta for information only.
+The hook matchers must fit Bolta under any server name (the plugin's own, a connector, or
 a server added by hand), because a call a matcher misses gets no check.
 
 Usage:
@@ -278,15 +277,14 @@ GENERATION_SETUP = re.compile(
 
 PUBLISH_CAPABLE_CREATE_TOOLS = ("save-post", "bulk-create-posts", "create-wordpress-blog-post")
 
-#: What Anthropic's directory accepts from an unverified organization: Markdown, text, JSON, YAML
-#: and these image types. Anything else (a shell script, an SVG) makes it refuse the version.
+#: Keep our file allowlist even for the verified plugin.
 #: The checks plugin is not listed there, so it may carry .sh as well.
 DIRECTORY_EXT = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 CHECKS_EXT = DIRECTORY_EXT | {".sh"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 MAX_TEXT_BYTES = 256 * 1024
 #: The directory's limit for an unverified organization: every file but the images, together.
-MAX_LISTED_NON_IMAGE_BYTES = 500 * 1024
+MAX_UNVERIFIED_NON_IMAGE_BYTES = 500 * 1024
 MAX_FILES = 512
 RESERVED_NAME = re.compile(r"^(claude|anthropic|anthropics|cc-plugin)([-_]|$)|official", re.I)
 BRAND_WORDS = re.compile(r"\b(claude|anthropic)\b", re.I)
@@ -559,9 +557,13 @@ def check_files(plugin: pathlib.Path, bundle: bool = False, checks: bool = False
             err(rel, f"{p.stat().st_size} bytes exceeds 256 KiB")
     if not checks:
         total = sum(p.stat().st_size for p in files if not p.is_symlink() and p.suffix.lower() not in IMAGE_EXT)
-        if total > MAX_LISTED_NON_IMAGE_BYTES:
-            err(plugin.name, f"{total} bytes of files other than images; the directory accepts at most 500 KiB "
-                        f"({MAX_LISTED_NON_IMAGE_BYTES}) together from an unverified organization")
+        # Verification covers this repository's Bolta plugin. A custom path
+        # cannot claim the same exemption just by using the same plugin name.
+        if plugin.resolve() == DEFAULT_PLUGIN:
+            info(f"{plugin.name}: {total} non-image bytes (verified publisher)")
+        elif total > MAX_UNVERIFIED_NON_IMAGE_BYTES:
+            err(plugin.name, f"{total} non-image bytes exceed the 500 KiB limit "
+                             f"({MAX_UNVERIFIED_NON_IMAGE_BYTES} bytes) for unverified publishers")
     if (plugin / "bin").exists():
         err("bin/", "bin/ is not installable on chat or Cowork")
     if (plugin / "CLAUDE.md").exists():

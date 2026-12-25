@@ -12,6 +12,7 @@ plugin's side of it:
   * no worked example sends a media-generation setting (the examples are what
     the model copies), and every example still parses;
   * both directory plugins use the same bare URL and work independently;
+  * only the verified Bolta package gets an exception to the total size limit;
   * the manifest and README claim no more than the tools do: no absolute
     "nothing goes out" promise, no "Bolta makes pictures and video", and a
     disclosure of every tool that sends, publishes, deletes, spends or changes
@@ -21,9 +22,11 @@ KEY_RE and TEXT_FORMATS mirror the server's claude_surface.py. A change there
 must be made here too.
 """
 
+import importlib.util
 import json
 import pathlib
 import re
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -170,6 +173,48 @@ class Connection(unittest.TestCase):
         for path in paths:
             with self.subTest(file=path.relative_to(ROOT)):
                 self.assertIsNone(bare.search(path.read_text()))
+
+
+class PackageSize(unittest.TestCase):
+    def setUp(self):
+        # Isolate the checker's diagnostics for each test, including under python -I.
+        spec = importlib.util.spec_from_file_location("checker", ROOT / "tools" / "check_claude_plugin.py")
+        self.checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.checker)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.plugin = pathlib.Path(tmp.name).resolve() / "bolta"
+        self.plugin.mkdir()
+        (self.plugin / "LICENSE").touch()
+        (self.plugin / ".mcp.json").write_text("{}")
+        (self.plugin / "README.md").write_text("word " * 40)
+        (self.plugin / "a.txt").write_bytes(b"a" * (250 * 1024))
+        # Fill exactly 500 KiB before adding the image.
+        remaining = 500 * 1024 - sum(p.stat().st_size for p in self.plugin.iterdir())
+        (self.plugin / "b.txt").write_bytes(b"b" * remaining)
+        (self.plugin / "icon.png").write_bytes(b"image")
+
+    def test_verified_total_is_informational(self):
+        self.checker.DEFAULT_PLUGIN = self.plugin
+        (self.plugin / "extra.txt").write_bytes(b"x")
+        self.checker.check_files(self.plugin)
+        self.assertEqual(self.checker.errors + self.checker.warns, [])
+        self.assertIn("512001", " ".join(self.checker.infos))
+
+    def test_other_directory_named_bolta_still_has_a_limit_excluding_images(self):
+        self.checker.check_files(self.plugin)
+        self.assertEqual(self.checker.errors + self.checker.warns, [])
+        (self.plugin / "extra.txt").write_bytes(b"x")
+        self.checker.check_files(self.plugin)
+        self.assertEqual(len(self.checker.errors), 1)
+        self.assertIn("500 KiB", self.checker.errors[0])
+
+    def test_verified_plugin_still_has_a_per_file_limit(self):
+        self.checker.DEFAULT_PLUGIN = self.plugin
+        (self.plugin / "a.txt").write_bytes(b"a" * (256 * 1024 + 1))
+        self.checker.check_files(self.plugin)
+        self.assertEqual(len(self.checker.errors), 1)
+        self.assertIn("256 KiB", self.checker.errors[0])
 
 
 class Documentation(unittest.TestCase):
