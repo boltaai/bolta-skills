@@ -5,7 +5,7 @@ Plan a week of social media posts, get client approvals and schedule content in 
 ## Try these prompts
 
 - **Brand voice.** “Use our website and these writing samples to set up Brand Intelligence. Show me a sample post first.”
-- **Cross-posting.** “Turn these launch notes into a LinkedIn post, an X thread and a question for Threads.”
+- **Cross-posting.** “Turn these launch notes into a Facebook Page update, a LinkedIn post and an X thread.”
 - **Client approvals.** “Send drafts 1 and 3 to Maya for approval. Keep 2 with our team.”
 - **Scheduling.** “Schedule the approved LinkedIn post for Tuesday at 9 a.m. Chicago time.”
 - **Routines.** “Every Monday, draft three posts from our latest blog for review.” Routines run even with the app closed.
