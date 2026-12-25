@@ -233,6 +233,22 @@ class Documentation(unittest.TestCase):
                 self.assertTrue(listing["description"].strip())
                 self.assertLessEqual(len(listing["description"]), 500)
 
+    def test_connector_copy_fits_directory_fields(self):
+        copy = (ROOT / "docs" / "claude-connector-listing.md").read_text()
+        _, fields = copy.split("\n## One-liner\n")
+        summary, description = fields.split("\n## Description\n")
+        for name, value, limit in (("one-liner", summary, 200), ("description", description, 2000)):
+            with self.subTest(field=name):
+                self.assertTrue(value.strip())
+                self.assertLessEqual(len(value.strip()), limit)
+
+    def test_marketplace_summaries_match_their_source_plugins(self):
+        # The local Checks edition has its own summary and no bundled connector.
+        for listing in self.market["plugins"]:
+            with self.subTest(source=listing["source"]):
+                path = ROOT / listing["source"] / ".claude-plugin" / "plugin.json"
+                self.assertEqual(listing["description"], json.loads(path.read_text())["description"])
+
     def test_checks_recommends_the_main_plugin_without_requiring_it(self):
         checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
         self.assertFalse(checks.get("dependencies"))
