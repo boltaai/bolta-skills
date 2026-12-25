@@ -8,13 +8,14 @@ They can continue in this chat from the first unfinished step. Say what changed 
 
 ## Know this
 
-**First conversation.** Look once. With several brands, confirm the intended one before scoped reads if unclear. Use `workspace_id` throughout. Client reviewers only review work sent to them. Check `list-accounts` and `brand_intelligence.next_action` for this brand, following its `next_step` within the user's request. Refresh after changes. Without a hint, use the records below.
+**New or returning.** Resolve the brand before scoped reads. Use `workspace_id` throughout. Client reviewers only review assigned posts. Check `list-accounts` and `brand_intelligence.next_action`. Follow `next_step` within the request. Refresh after changes.
 
 - **connect_account** or **reconnect_account**. For setup, lead with the exact `get-connect-link` (use their network if named). Explain that connecting in the browser lets Bolta learn from their posts and gives drafts a destination. Recheck on return. If they skip, continue here. A known site can be previewed in the same reply.
 - **setup_brand** or a requested setup with missing business or voice. Follow [Brand Intelligence](start-brand-setup.md). A starting voice alone does not mean setup is finished. **check_setup** means follow the running setup there.
 - **review_brand** or **assign_voice**. Confirm the intended profile and verify account assignments. Never restart setup. For manual changes link to [Brand > Voices](https://bolta.ai/dashboard/knowledge-base?tab=voices). Preserve existing choices.
 - **first_draft**. Offer one post about a real product or topic. Confirm the destination, check its assigned voice and `get-posting-rules`. Show it here and ask before [saving](post.md). **resume_draft**. Find the existing draft via `list-workspace-posts` (`status: "draft"`), ask which if unclear, then `get-post` and [review](review.md) it. Avoid duplicates.
-- **offer_routine**. Only after confirmed publication, check `list-routines` and offer one fitting routine if none exists and they have not declined. **ready**. Show [what's waiting](today.md) and [what it knows](start-first-session-voice.md). **unavailable**. Respect access limits. Skip completed or declined steps.
+- **offer_weekly_prep** or **review_weekly_prep**. Follow [weekly prep](start-weekly-prep.md). Skip completed or declined steps.
+- **offer_routine**. For onboarding only, check `list-routines` after confirmed publication. If none exists, offer one fitting routine. For weekly prep use [its own plan](start-weekly-prep.md). **ready**. Show [what's waiting](today.md) and [what it knows](start-first-session-voice.md). **unavailable**. Respect access limits.
 
 **For recurring work only.** Read `list-routines`, `list-content-campaigns`, `list-business-dna` and the pending `list-inbox-items` count. Compatible review-only drafts can start with their brief alone. Honor required sources, history and accounts.
 
