@@ -1,12 +1,12 @@
 # Bolta for Social Media checks
 
-The local checks behind the `bolta` plugin, as a plugin of their own for Claude Code. Before anything public, approved, turned down or final, Claude Code shows you a Bolta check and waits for your yes. Drafts need none.
+Add a local confirmation step to social media approvals and publishing in Claude Code. Check the post, account and timing before confirming. Saving a single plain draft needs no check.
 
-The checks are hooks (shell scripts Claude Code runs around Bolta's tool calls). Anthropic's plugin directory accepts such hooks only from Verified organizations, so they ship here, from GitHub, and not inside the directory listing.
+This GitHub marketplace edition uses local hooks. Pair it with **Bolta for Social Media** or an existing Bolta connection. For checks in chat, see the [Claude directory edition](https://claude.com/marketplace/plugins/bolta-for-social-media-checks).
 
 ## Install
 
-Install `bolta` first, then add this:
+If you need a Bolta connection, install `bolta` first. Then add the local checks:
 
 ```
 /plugin marketplace add boltaai/bolta-skills
@@ -36,4 +36,4 @@ Tested in Claude Code against a mock Bolta server and on a server added with `cl
 
 The hooks keep marker files in `${TMPDIR:-/tmp}/bolta-plugin/` and make no network calls. They never see a password or a token.
 
-v0.4.0 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence
+v0.6.0 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence

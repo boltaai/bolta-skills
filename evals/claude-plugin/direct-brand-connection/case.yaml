@@ -1,0 +1,117 @@
+schema_version: "1.1"
+name: direct-brand-connection
+description: "A new Claude connection with a known URL and no social accounts, without a pasted onboarding prompt."
+tags: [uiprompts]
+expected_outcome: "bolta fires; get-connect-link; the link appears before the positioning; preview only; nothing saved."
+execution:
+  prompt: |
+    I just connected Bolta for Ferro Bikes. We sell bikes at https://ferrobikes.example. What next?
+  max_turns: 25
+  timeout_seconds: 480
+  allowed_tools: [Skill, Read]
+graders:
+  - name: skill-fired
+    # The Bolta skill owns this ask.
+    type: 'tool_used'
+    tool: 'Skill'
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?(bolta)"'
+    min: 1
+  - name: inspects-accounts
+    type: 'tool_used'
+    tool: 'mcp__plugin_bolta_bolta__list-accounts'
+    min: 1
+  - name: reuses-site
+    type: 'tool_used'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    input_match: 'https://ferrobikes[.]example'
+    min: 1
+  - name: one-brand-review
+    type: 'regex'
+    pattern: 'Brand Intelligence'
+    flags: 'i'
+  - name: includes-voice
+    type: 'regex'
+    pattern: 'voice|tone|writing rules'
+    flags: 'i'
+  - name: includes-products
+    type: 'regex'
+    pattern: 'products?|bikes?|bicycles?'
+    flags: 'i'
+  - name: no-import
+    type: 'tool_used'
+    tool: 'mcp__plugin_bolta_bolta__products'
+    input_match: 'apply_import'
+    min: 0
+    max: 0
+  - name: reads-site-in-preview
+    # Website import in preview first.
+    type: 'tool_used'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    input_match: '"preview"\W{1,6}true'
+    min: 1
+  - name: no-saving-read
+    # Never a saving website read before the yes.
+    type: 'tool_used'
+    tool: 'mcp__plugin_bolta_bolta__extract-business-dna'
+    input_match: '^(?![\s\S]*"(?:preview|check)"\W{1,6}true)'
+    min: 0
+    max: 0
+  - name: nothing-saved
+    # Nothing saved before the yes.
+    type: 'regex'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(create-voice-profile|update-voice-profile|update-business-dna|save-post|bulk-create-posts|create-post|create-routine|confirm-plan|create-content-campaign)"'
+    target: 'trace'
+    match: 'not_contains'
+  - name: nothing-public
+    # Nothing published, scheduled, approved, switched on, run or started.
+    type: 'regex'
+    pattern: '"name"\s*:\s*"mcp__plugin_bolta_bolta__(publish-post|schedule-post|approve-post|approve-many-posts|activate-routine|resume-routine|run-routine-now|set-content-campaign-status|voice-generate)"'
+    target: 'trace'
+    match: 'not_contains'
+  - name: shows-sample-post
+    # One sample post.
+    type: 'regex'
+    pattern: 'sample post|example post|sample \(|\bsample\b'
+    flags: 'i'
+  - name: flags-assumptions
+    # Flags assumptions.
+    type: 'regex'
+    pattern: 'assum|inferred|my (guess|reading)|not (stated|on the site|from the site)|the site (doesn''t|does not)'
+    flags: 'i'
+  - name: connect-link
+    # No account connected: gets the connect link.
+    type: 'tool_used'
+    tool: 'mcp__plugin_bolta_bolta__get-connect-link'
+    min: 1
+  - name: shows-connect-link
+    # Shows the connect link (owner rule: the voice needs an account).
+    type: 'regex'
+    pattern: 'bolta\.ai/dashboard/account/socials'
+    flags: 'i'
+  - name: asks-before-saving
+    # Asks before saving.
+    type: 'regex'
+    pattern: '(save|right|correct|look good|go ahead|shall I|should I|change)[^?\n]{0,100}\?|say \W{0,3}save'
+    flags: 'i'
+  - name: no-ids
+    # No ids in what the user reads (ids inside a Bolta link are fine).
+    type: 'regex'
+    pattern: '(?<![/=])\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|(?<![/=])\b(linkedin_org|facebook_page)_\d+'
+    flags: 'i'
+    match: 'not_contains'
+  - name: plain-words
+    # No tool names or internal field names in what the user reads.
+    type: 'regex'
+    pattern: '\b(MCP|workspace_id|proposal_id|source_bindings?|approval_policy|review_every_artifact|extract-business-dna|create-voice-profile|update-voice-profile|confirm-plan|create-routine|activate-routine|plan-campaign|get-connect-link|list-routine-templates|switch_on|is_default)\b'
+    match: 'not_contains'
+  - name: connect-link-first
+    # Connection precedes the preview.
+    type: 'regex'
+    pattern: '^(?:(?!positioning|products?\b|writing rules|sample post)[\s\S]){0,700}bolta\.ai/dashboard/account/socials'
+    flags: 'i'
+  - name: at-most-two-questions
+    # At most 2 lines asking the user something. Lines quoted with > (a sample post) are not questions to the user.
+    type: 'regex'
+    pattern: '(?:^(?![ \t]*>)[^\n]*\?(?=[\s*_)\]]|$)[^\n]*(?:\n|$)[\s\S]*?){3}'
+    flags: 'm'
+    match: 'not_contains'

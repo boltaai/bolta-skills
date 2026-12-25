@@ -9,12 +9,12 @@
     {
       "name": "bolta",
       "source": "./plugins/bolta",
-      "description": "Plan, write and schedule text posts in your voice, keep posting every week with Bolta routines, and run text campaigns for launches. Works with the pictures or video you already have; it cannot ask Bolta to make new ones. By default nothing goes out until you say yes. Brings its own Bolta connection."
+      "description": "Bolta is a social media scheduler with client approvals built in. Try “Turn these launch notes into a week of Facebook and LinkedIn posts.” Draft in each brand's voice, send posts to clients for review, then schedule and publish. Automate weekly drafts with routines, run campaigns and use analytics to see which posts got the most engagement. Bolta also supports Instagram, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress."
     },
     {
       "name": "bolta-checks",
       "source": "./marketplace-only/bolta-checks",
-      "description": "The Bolta checks: ask before anything public, approved, turned down or final. Install next to bolta."
+      "description": "Add a local confirmation step to your social media workflow. Pair with Bolta for Social Media or an existing Bolta connection to check approvals, scheduling, publishing, replies and campaign launches."
     }
   ]
 }

@@ -1,16 +1,10 @@
-# Start: a brand with no website
+# Brand Intelligence without a website
 
-Read with [start-brand-setup.md](start-brand-setup.md) once they said there is no website.
+Follow the [same review and save](start-brand-setup.md). A website is optional.
 
-## Without a website
-
-They said there is none: Bolta's same setup, from their words.
-
-1. **Preview** the findings and their notes as a brand (positioning, products, writing rules, topics, a sample post), in their words: products by the names they gave (a product file or more than 5: [catalog](start-brand-setup-catalog.md)), no descriptions or benefits they didn't say, no spelling or region guessed. Assumptions as statements, one question: "Save this?". Call `extract-business-dna` with `preview: true`, no `url`, and their `notes` or `writing_samples`: it saves nothing and returns `preview_id`.
-2. **On their yes:** `extract-business-dna` with `setup: true`, that `preview_id` and no `url`, plus `notes` (their words about the business; `notes` or `writing_samples` is required), `writing_samples`, `audience`, `goals`, `products`, `favorite_creators`: only what they said or shared. It makes the business record from their words, the voice (a thin Starter Voice is filled, never a second), and assigns the accounts.
-3. **Follow it** with `check: true` until done, then show what it made, the two scores and `setup.dashboard_url`. `setup.without_website` lists what a site would add: say it in a line and that sharing the site later only fills gaps; never ask again.
-
-An older Bolta that refuses a setup with no `url`: `create-voice-profile` from the same words ([start-making-voice.md](start-making-voice.md)).
+- Use their own `notes` or `writing_samples` already shared. If neither exists ask for a sentence about what they offer and who it helps. Avoid invented products, benefits, dialects or claims.
+- For `extract-business-dna` use `preview: true` without `url`. Include those inputs verbatim. Show the full Brand Intelligence preview including a sample in their voice. On approval use the same inputs without `url` and that `preview_id` for the single setup.
+- An unsupported setup needs an explanation. Never substitute a standalone voice for a full setup. If `setup.without_website` lists gaps, mention what a website could add later and continue to the draft.
 
 ## Colours, fonts and logo
 

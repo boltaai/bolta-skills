@@ -1,10 +1,10 @@
 # Which Bolta routines fit which business
 
-Read after [routine-templates.md](routine-templates.md) when someone asks "what should Bolta run for us?" and Bolta's planner isn't offered (with it, `plan` with `kind: "recommend"` picks and sizes the set: [routine-planner.md](routine-planner.md)). **Bolta** marks Bolta's own grouping; the starter sets are **advice**. Offer only rows `list-routine-templates` shows as creatable and available.
+Use [recommendations](routine-planner.md) when available. Otherwise use [available templates](routine-templates.md) from `list-routine-templates`.
 
-## The one routine to suggest after setup
+## After the first confirmed publication or on request
 
-When `list-routine-templates` marks an entry `suggested`, offer that one first: it comes from the brand's business type, and `suggested` carries its `goal`, `account_ids`, `output_config` and `approval_policy` (always review). No mark (no type set, or a routine from it already exists): don't pick one from the type yourself.
+Offer one available `suggested` routine. Without that marker, avoid guessing from business type.
 
 | Business type | Suggested | About |
 |-|-|-|
@@ -15,7 +15,7 @@ When `list-routine-templates` marks an entry `suggested`, offer that one first: 
 | Personal brand | `founder_story_series` | projects and point of view |
 | General | `weekly_social_posts` | useful updates |
 
-Pass `goal`, `output_config` and `approval_policy` to `create-routine` as they are, with `template_key`, a `name`, and each id in `account_ids` as a `source_bindings` entry `{"provider": "social_account", "ref": id}`. Say its `note` if it has one. It saves switched off; turning it on is its own yes.
+On agreement, `create-routine` with `template_key`, `name`, unchanged `goal`, `output_config` and `approval_policy` (review). Map each `account_ids` value to `source_bindings` as `{"provider": "social_account", "ref": id}`. Share any `note`. Save switched off.
 
 ## Bolta's own grouping (Bolta)
 
@@ -30,13 +30,13 @@ Reports fit every business. A business in none of these rows (a shop, a cafe): s
 
 ## Starter sets (advice)
 
-Each set is 3-5 Bolta routines doing different jobs, about 3-6 drafts a week in total. Reports add no review.
+Offer sets only on request. Aim for 3-6 drafts weekly plus a report.
 
-- **Local service** (salon, gym, groomer): weekly posts, 2 for Facebook (Instagram needs pictures, added on the routine's page: [routine-outputs.md](routine-outputs.md)); customer wins, 1, only from wins the customer agreed to share; the weekly report. With Square connected, add open slots, 2.
-- **Practice** (clinic, dentist, law firm): weekly posts, 2; a research series, 1, on the question patients or clients keep asking; a weekly article, 1, if they have a site; the weekly report.
-- **Founder or software company**: founder stories, 2, in a person voice, from real events; LinkedIn positions, 2; the weekly report. GitHub connected: posts from each merged pull request.
-- **Consultant, coach or agency**: LinkedIn positions, 2; founder stories, 1; a weekly article, 1; the weekly report.
-- **Shop, cafe or restaurant**: weekly posts, 3, as text (pictures and Instagram are added on the routine's page, [routine-outputs.md](routine-outputs.md)); the weekly report.
+- **Local service**. Two Facebook posts, one customer-approved win, two open slots if Square is connected.
+- **Practice**. Two weekly posts, one research series on common questions, one article if they have a site.
+- **Founder or software**. Two founder stories from real events, two LinkedIn positions, merged pull requests if GitHub is connected.
+- **Consultant, coach or agency**. Two LinkedIn positions, one founder story, one article.
+- **Shop or restaurant**. Three text posts. Add pictures and Instagram in [Bolta](routine-outputs.md).
 
 ## Choosing within a set
 
