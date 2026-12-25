@@ -6,13 +6,17 @@ Checks includes the Bolta connector. Use it on its own or pair it with [Bolta fo
 
 ## Try these prompts
 
-- **Client review.** “Which posts are waiting on our team, and which still need the client's approval?”
+- **Client review.** “Which Facebook and Instagram posts are waiting on our team, and which still need the client's approval?”
 - **Account check.** “Show me the exact text, LinkedIn page and time zone for tomorrow's post.”
 - **Batch approvals.** “Approve posts 1 and 3 for the times you showed me. Leave 2 in review.”
 - **Revisions.** “Rewrite the opening of post 2. Show me the new draft before scheduling it.”
 - **Campaigns.** “Which accounts will this launch campaign use? Show me before starting it.”
 
 Approval can schedule a post automatically. If Bolta will choose a time, Checks asks you to confirm that choice. A changed draft needs fresh approval. Posts waiting on a client stay with that client.
+
+## Supported channels
+
+Review posts for Facebook Pages, Instagram, LinkedIn, X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress. Publishing options vary by channel.
 
 ## Connect Bolta
 
