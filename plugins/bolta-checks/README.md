@@ -2,7 +2,7 @@
 
 Pair Checks with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media) to manage client approvals in Claude. The main plugin turns a campaign brief into posts in each brand’s voice. With Checks, review the exact copy, account and posting time before you approve.
 
-Checks also works on its own with the included Bolta connector. Agencies and social media teams can select multiple brands in one Bolta organization at sign-in. Name a brand to see which posts your team can approve and which still need a client’s sign-off.
+Use Checks on its own with the included Bolta connector. Agencies and social media teams can select multiple brands in one organization and see which posts need team or client approval.
 
 ## Ask Claude to
 
@@ -47,7 +47,9 @@ Harbor Coffee is opening a second location. Maya is the client reviewer.
 
 ## Connect Bolta
 
-Under **Connectors**, sign in to your Bolta account and choose your brands, or reuse an existing connection. Asking “What’s waiting for my approval?” changes nothing.
+Under **Connectors**, sign in to Bolta and choose your brands, or reuse an existing connection. Asking “What’s waiting for my approval?” changes nothing.
+
+After installation or an update, Checks may suggest adding Bolta for Social Media on first use. It's optional.
 
 ## What Checks confirms
 

@@ -249,6 +249,16 @@ class Documentation(unittest.TestCase):
                 path = ROOT / listing["source"] / ".claude-plugin" / "plugin.json"
                 self.assertEqual(listing["description"], json.loads(path.read_text())["description"])
 
+    def test_checks_directory_icon_and_listing_links(self):
+        checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
+        self.assertEqual(checks["icon"], "./.claude-plugin/icon.png")
+        self.assertTrue((DIRECTORY_CHECKS / checks["icon"]).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertFalse((DIRECTORY_CHECKS / "assets" / "icon.png").exists())
+        # The directory reads these fields even when a runtime validator ignores them.
+        for field in ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
+            with self.subTest(field=field):
+                self.assertEqual(checks[field], self.manifest[field])
+
     def test_checks_recommends_the_main_plugin_without_requiring_it(self):
         checks = json.loads((DIRECTORY_CHECKS / ".claude-plugin" / "plugin.json").read_text())
         self.assertFalse(checks.get("dependencies"))
@@ -258,7 +268,18 @@ class Documentation(unittest.TestCase):
         readme = (DIRECTORY_CHECKS / "README.md").read_text()
         _, intro, _ = readme.split("\n\n", 2)
         self.assertIn(companion, intro)
-        self.assertIn(companion, (DIRECTORY_CHECKS / "skills" / "bolta-checks" / "SKILL.md").read_text())
+        skill = (DIRECTORY_CHECKS / "skills" / "bolta-checks" / "SKILL.md").read_text()
+        self.assertEqual(skill.count(companion), 1)
+        tip = next(section for section in skill.split("\n## ") if companion in section)
+        self.assertRegex(tip, r"(?i)first use.*updat")
+        self.assertIn("already connected", tip)
+        self.assertIn("once per conversation", tip)
+        self.assertIn("already installed", tip)
+        self.assertIn("first completed Checks request", tip)
+        self.assertIn("Keep it out of drafts and client messages", tip)
+        self.assertIn("Never include it in an approval question", tip)
+        self.assertIn("Never call tools", tip)
+        self.assertIn("optional", tip.lower())
 
     def texts(self):
         listed = next(p for p in self.market["plugins"] if p["name"] == "bolta")
