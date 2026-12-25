@@ -75,6 +75,7 @@ import importlib.util
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_PLUGIN = REPO / "plugins" / "bolta"
+DIRECTORY_CHECKS = REPO / "plugins" / "bolta-checks"
 DEFAULT_CHECKS = REPO / "marketplace-only" / "bolta-checks"
 DEFAULT_MARKETPLACE = REPO / ".claude-plugin" / "marketplace.json"
 #: The address the Claude plugin connects to (plugins/bolta/.mcp.json). A live fetch works only once
@@ -196,7 +197,7 @@ MAX_REFERENCE_WORDS = 600      # each references/*.md (a playbook is one of them
 MAX_SKILLS_TOTAL_WORDS = 2_000   # all SKILL.md files together, frontmatter included
 MAX_DESCRIPTION_WORDS = 100    # one description now, where twelve of 60 words used to be in context
 MAX_README_WORDS = 430
-MAX_BOLTA_README_WORDS = 700   # main directory listing, worked prompts and setup instructions
+MAX_BOLTA_README_WORDS = 700   # both directory listings include worked prompts and setup instructions
 MAX_ALWAYS_MUSTS = 3
 
 #: Strings a customer-facing file must never contain (host neutrality).
@@ -576,7 +577,8 @@ def check_files(plugin: pathlib.Path, bundle: bool = False, checks: bool = False
         err("README.md", "missing")
     else:
         n = words(strip_fences(readme.read_text()))
-        limit = MAX_BOLTA_README_WORDS if plugin.resolve() == DEFAULT_PLUGIN else MAX_README_WORDS
+        listing = plugin.resolve() in (DEFAULT_PLUGIN, DIRECTORY_CHECKS)
+        limit = MAX_BOLTA_README_WORDS if listing else MAX_README_WORDS
         if n < 40:
             err("README.md", f"{n} words outside code blocks; need >= 40")
         elif n > limit:
@@ -1649,6 +1651,13 @@ def main(argv=None):
         print(f"ERROR no such checks plugin dir: {checks}")
         return 2
     gated = run_checks_plugin(checks, marketplace, tools_by_name, plugin)
+    # The directory edition includes a connector. The local hooks edition above does not.
+    if plugin == DEFAULT_PLUGIN:
+        _ctx[0] = "[directory bolta-checks] "
+        check_manifest(DIRECTORY_CHECKS)
+        check_files(DIRECTORY_CHECKS)
+        check_links(DIRECTORY_CHECKS)
+        _ctx[0] = ""
     referenced = run_checks(plugin, marketplace, tools_by_name, checks, gated)
     check_server_gaps(tools_by_name)
 
