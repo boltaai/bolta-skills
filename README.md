@@ -4,7 +4,9 @@ One skill that lets an AI assistant run a brand's social media in [Bolta](https:
 
 New to Bolta? See [what Bolta's social media agents do](https://bolta.ai/ai-social-media-agent) and the [Bolta MCP server for social media](https://bolta.ai/mcp).
 
-Two parts, and every client needs both:
+For review and approval in Claude, [Bolta for Social Media checks](https://claude.com/marketplace/plugins/bolta-for-social-media-checks) includes its own Bolta connection. Pair it with [Bolta for Social Media](https://claude.com/marketplace/plugins/bolta-for-social-media) for weekly drafts, planning and campaigns.
+
+The full workflow has two parts:
 
 - **The Bolta connection**: a hosted server at `https://mcp.bolta.ai/mcp`. You sign in to Bolta in the browser the first time; there is no key to paste.
 - **The Bolta skill**: [`skills/bolta/`](skills/bolta/SKILL.md). One entry point, twelve playbooks and [worked examples](skills/bolta/examples/README.md) with the exact calls.
@@ -95,7 +97,7 @@ That is `.vscode/mcp.json`. Any other client: point it at the same address over 
 | `plugins/bolta/` | The Claude plugin and **the source of truth**: the skill (`skills/bolta/`: `SKILL.md`, `references/`, `examples/`), two read-only subagents and the Bolta connection (`.mcp.json`). Edit the skill here and nowhere else. |
 | `skills/bolta/` | The skill on its own, for every other client. **Generated**; never edit it by hand. |
 | `marketplace-only/bolta-checks/` | The hooks behind the Bolta checks, for Claude Code, served by this marketplace as `bolta-checks`. Kept out of `plugins/` because Anthropic's directory accepts command hooks only from Verified organizations. |
-| `plugins/bolta-checks/` | A hookless, skill-only `bolta-checks` submitted to Anthropic's directory until the organization is Verified. Not in the marketplace; the hooked plugin above replaces it once Verified. |
+| `plugins/bolta-checks/` | The Claude directory version of Checks. It asks in chat and includes the same `.mcp.json` as `plugins/bolta/`. The GitHub marketplace uses the separate local hooks above. |
 | `.claude-plugin/marketplace.json` | Makes this repository a Claude marketplace listing the two plugins. |
 | `.cursor-plugin/plugin.json`, `mcp.json`, `gemini-extension.json` | The same skill and connection for Cursor and Gemini CLI. |
 | `tools/` | The checker, the generator, the hook tests, the eval runner and the saved tool list. |
@@ -140,6 +142,7 @@ sh tools/run_plugin_evals.sh safety          # live behavioural checks against m
 - Skills use the tools made for Claude when they are offered and fall back when they are not (`approve-post` one at a time; a "no" and campaign accounts go to the dashboard). The evals run both ways: the suite offers the production tools, and the `newtools` cases opt in to the new ones.
 - The checker also holds the house style: one skill, `bolta`. Its `SKILL.md` has eight fixed sections and 1,600 words or fewer (`LC_ALL=C wc -w`, frontmatter excluded), holds the ten house rules word for word as the session-start hook prints them, and links every playbook. The twelve playbooks (`references/<name>.md`) keep five sections (Done when, Know this, Tools, Hand off, Always); every reference is 600 words or fewer and belongs to a playbook (`<playbook>-<topic>.md`). Every `examples/<name>.json` is checked against the tool list: real tools, real argument names, every required argument, no draft saved with a time or an action. The description starts with a verb and says "Use when" once; no internal words in descriptions or quoted lines, no citations of server code, and a guard whose tool list matches the hook matcher.
 - Claude Code pins a plugin to its `version`. Bump `version` in `plugins/bolta/.claude-plugin/plugin.json` and in `marketplace-only/bolta-checks/.claude-plugin/plugin.json` for every change that should reach users; `tools/test_hooks.sh` keeps the two equal.
+- The directory version of Checks has its own release number in `plugins/bolta-checks/.claude-plugin/plugin.json`. When the Claude connection changes, update both directory plugins together.
 - Skills state facts about the Bolta server (what a tool really does, which errors it returns). When the server changes, re-verify the affected skill; the checker only catches names and arguments. The shipped files cite no server paths: this repository is public.
 - The plugin folder must contain only what users need. Test fixtures live in `evals/`.
 <!-- /host-note -->

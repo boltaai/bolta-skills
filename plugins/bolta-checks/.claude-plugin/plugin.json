@@ -1,8 +1,8 @@
 {
   "name": "bolta-checks",
   "displayName": "Bolta for Social Media checks",
-  "version": "0.5.8",
-  "description": "Bolta's checks in words: Claude shows what will happen and waits for your yes before anything public, approved, turned down or final in Bolta. Install next to bolta.",
+  "version": "0.5.9",
+  "description": "Review posts before you schedule or publish. Pair with Bolta for Social Media to draft in your voice and run campaigns. Includes the Bolta connector.",
   "author": {
     "name": "Bolta Platforms Inc.",
     "email": "support@bolta.ai",
