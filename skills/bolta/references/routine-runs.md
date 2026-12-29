@@ -10,7 +10,7 @@ Read for "why didn't it run?", "it failed", a refused run now, credits, or Bolta
 
 | `pause_reason` | Say |
 |-|-|
-| `plan_gate` | "Your plan doesn't include this routine right now. Upgrade at bolta.ai/pricing." |
+| `plan_gate` | "Your plan doesn't include this routine right now." |
 | `trial_quota` | "Your trial's runs are used up." |
 | `disconnected_source` | "An account it uses got disconnected. Reconnect it, then it can go back on." ([connect](connect.md)) |
 | `user_requested`, `user` | "Someone paused it. Turn it back on?" |

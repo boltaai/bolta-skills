@@ -10,7 +10,7 @@ Read after [routine-templates.md](routine-templates.md) for Outreach replies, Co
 | `cross_platform_engagement` | One pass across the connected networks, a handful of replies | Reddit, Threads, Bluesky, Mastodon | Brands present on several of these |
 | `social_inbox_engagement` | Replies to recent mentions of the brand or its problem | Reddit, Threads, Bluesky, Mastodon | Brands people already talk about |
 
-- **Premium only.** Without it the save, the switch on and every run are refused; say "Replies routines need the Premium plan" and link bolta.ai/pricing.
+- **Premium only.** Without it the save, the switch on and every run are refused; explain the plan requirement when Bolta refuses. Share the pricing link only if asked.
 - **Bind the speaking account** in `source_bindings`.
 - **Topics are required:** `output_config: {"artifact_type":"reply","count":3,"topics":[...],"communities":[...]}`. `topics`: up to 10 short phrases buyers use when they need the business ("best CRM for a 5-person agency"), in the user's words. `communities`: up to 10 subreddits, Reddit only. With none, switching on is refused here and every run is refused. Routines made on Bolta's web page start with none: check `get-routine`, add them with a yes.
 - `count` 3 (most 8); weekly or a few weekdays (advice: replies go stale, daily is fine only if someone reviews daily). Never `auto`: ask me first or the brand setting.

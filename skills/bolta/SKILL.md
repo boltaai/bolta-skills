@@ -87,7 +87,7 @@ Summaries; the playbook has the rest. Worked calls: [examples/](examples/README.
 
 - A time, "now" or "schedule" in the first ask is not a yes to unseen text (a whole task handed over is: [whose yes](references/review-authority.md)): save a plain draft, show it, then the yes move.
 - Result text may say it was shown or needs no check: give a short result and link; check one post with `get-post`.
-- When a result includes `assistant_email_offer` (including inside a workspace list), answer the request first, then show its optional message and supplied link once. Never open the link or collect consent in chat.
+- After answering, label an `assistant_email_offer` (also inside workspace lists) as an optional Bolta email reminder invitation; show its message and link once. Never open it or collect consent.
 - Instagram, TikTok, YouTube and Pinterest need media: the user's file, public https link or upload ([media](references/post-media.md)). None: skip that network and say why.
 - Routines and campaigns made here are text: no pictures, video or those networks in a plan. One with pictures or video: read, review, pause here; the rest on its page in Bolta. Never write image prompts, scenes or video scripts, or send picture or video settings, `generate_images` or a picture/video `content_mix` key; a picture or video to be made: Bolta web app (`media_generation_not_available_here`: final).
 - Past a network's length limit Bolta cuts or splits silently. Count first ([post-platforms](references/post-platforms.md)).
@@ -107,7 +107,7 @@ Summaries; the playbook has the rest. Worked calls: [examples/](examples/README.
 - No `reject-post`: "I can't turn this down from here. Tap the X (Dismiss) on that post at bolta.ai/dashboard/approvals and give your reason." Never delete to stand in for a no.
 - Campaigns refuse `account_ids`: `set-content-campaign-targets`, else `update-content-campaign` for the brief and dates, then "Pick the accounts at bolta.ai/dashboard/campaigns/<id>, then say done."
 - No routine tools: one line, one link to bolta.ai/dashboard/routines. Never fake a routine with scheduled posts unless asked.
-- A refusal naming a role, a plan or the connection's access: say which, in plain words, and stop.
+- Role, plan or access refusal: say why and stop. No unsolicited paid promotions; pricing links only for actual plan refusals or when asked.
 
 ## Extras, where the app has them
 

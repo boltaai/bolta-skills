@@ -2,9 +2,11 @@
 
 <!-- host-note -->
 
-Bolta is a social media management platform for agencies, marketing teams, founders and creators. Connect Bolta to Claude to plan content, write in your brand’s voice, manage client approvals, schedule posts and analyze performance.
+Bolta helps agencies, marketing teams, founders and creators plan content, write in each brand’s voice, manage client approvals, schedule posts and analyze performance in Claude.
 
-Manage multiple brands in one conversation. Each brand has its own voice, accounts, content and approval workflow.
+Manage multiple brands, each with its own voice, accounts, content and approvals.
+
+Bolta may add its own promotional invitation to optional email reminders after an answer. The invitation is optional. No email reminders are enabled unless you opt in on Bolta.
 
 Ask Claude to
 
@@ -33,7 +35,7 @@ Use existing photos and videos for individual posts. Routines and campaigns in C
 
 Clients can approve posts or request changes in Bolta. Approval can schedule posts automatically, depending on the brand’s settings.
 
-Add Bolta for Social Media for guided planning, or pair it with Bolta for Social Media checks for a final review in chat before publishing.
+Pair Bolta for Social Media with Bolta for Social Media checks for a final review in chat before publishing.
 
 <!-- /host-note -->
 
@@ -92,4 +94,4 @@ By default, Bolta requires approval before publishing. An owner can allow a bran
 
 Your app sends requests and decisions to `https://mcp.bolta.ai/mcp/claude` and receives brand data, posts, voice and analytics. Account owners connect their own profiles. The plugin stores no passwords. [DISCLOSURE.md](DISCLOSURE.md) explains publishing, data sharing, credit use and media limits.
 
-v0.6.6 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence
+v0.6.7 (beta). [Privacy](https://bolta.ai/privacy-policy) · [Terms](https://bolta.ai/tos) · [Support](https://bolta.ai/support) · MIT licence
