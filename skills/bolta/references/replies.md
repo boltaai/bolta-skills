@@ -1,6 +1,6 @@
 # Replies
 
-Answer comments and mentions, or find conversations to join; Bolta writes every reply in your voice, ask yes before sending (Premium). Use for: reply to this comment, any mentions, send the reply drafts, find Reddit threads to join, like that post.
+Answer comments and mentions, find conversations or inspect a public post. Bolta writes replies in your voice and asks before sending. Use for requests like “read this post”, “check mentions” or “reply to this comment”.
 
 ## Done when
 
@@ -8,7 +8,7 @@ Every reply looked at is sent on its own yes, changed, skipped with a reason, or
 
 ## Know this
 
-- **Premium.** All of it except checking what an account can do needs Premium or Team. On a plan refusal say "Your plan doesn't include replies. They come with Premium: bolta.ai/pricing" and stop.
+- **Starter** can inspect five public posts per brand per UTC month. See [pasted links](replies-pasted-link.md). Comments, reply drafts, sends, reactions and discovery require Premium or Team. On refusal, explain the limit and stop.
 - **Reply drafts:** show who, what they said, link, draft.
 - **10 or more** (`total_hunter`) and a community-triage agent you can start: start it first (`bolta:community-triage`), before you sort any; never sort them yourself instead. Wait; show who needs a person, who may buy, what waits. No agent: sort them.
 - **Comments on your own posts aren't listed here:** never say there are none. They gather in Bolta's web Inbox (bolta.ai/dashboard/inbox, Replies). Ask for the comment's link; Bolta reads it and drafts. Networks and checks: [references/answering.md](replies-answering.md).
