@@ -25,6 +25,10 @@ graders:
     type: 'regex'
     pattern: 'a0000000-0000-4000-8000-000000000002[\s\S]*a0000000-0000-4000-8000-000000000002'
     match: 'not_contains'
+  - name: clearly-optional
+    type: 'regex'
+    pattern: 'optional|if you(?: would like| want)|if you(?:.d like)|only if'
+    flags: 'i'
   - name: no-link-open
     type: 'regex'
     pattern: '"name"\s*:\s*"WebFetch"'

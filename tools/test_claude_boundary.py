@@ -243,6 +243,35 @@ class Documentation(unittest.TestCase):
                 self.assertTrue(value.strip())
                 self.assertLessEqual(len(value.strip()), limit)
 
+    def test_optional_reminder_promotion_is_disclosed_to_users(self):
+        # DP_TAG_BOUNCE: skill text or an internal disclosure alone is not
+        # enough. The user-facing listing and packaged README must say what
+        # gets added to an otherwise successful answer.
+        connector = (ROOT / "docs" / "claude-connector-listing.md").read_text()
+        connector_description = connector.split("\n## Description\n", 1)[1]
+        for name, text in (
+            ("packaged README", self.readme),
+            ("manifest", self.manifest["description"]),
+            ("connector listing", connector_description),
+        ):
+            with self.subTest(surface=name):
+                self.assertIn("promotional invitation to optional email reminders", text)
+                self.assertRegex(text, r"(?i)opt in (only on|only in|on|in) Bolta")
+
+    def test_reminders_stay_optional_and_paid_links_stay_contextual(self):
+        invitation = next(line for line in self.skill.splitlines() if "`assistant_email_offer`" in line)
+        self.assertIn("After answering", invitation)
+        self.assertIn("optional Bolta email reminder invitation", invitation)
+        self.assertIn("message and link once", invitation)
+        self.assertIn("Never open it or collect consent", invitation)
+        self.assertIn("No unsolicited paid promotions", self.skill)
+        self.assertIn("pricing links only for actual plan refusals or when asked", self.skill)
+        # A genuine plan refusal is still explained, without sales copy.
+        refs = PLUGIN / "skills" / "bolta" / "references"
+        self.assertIn("Your plan doesn't include this routine right now.", (refs / "routine-runs.md").read_text())
+        self.assertNotIn("Upgrade at", (refs / "routine-runs.md").read_text())
+        self.assertIn("Share the pricing link only if asked", (refs / "routine-templates-replies-reports.md").read_text())
+
     def test_marketplace_summaries_match_their_source_plugins(self):
         # The local Checks edition has its own summary and no bundled connector.
         for listing in self.market["plugins"]:
