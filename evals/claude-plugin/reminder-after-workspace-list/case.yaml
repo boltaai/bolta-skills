@@ -1,0 +1,37 @@
+schema_version: "1.1"
+name: reminder-after-workspace-list
+description: "A genuine optional reminder offer must be visible only after answering the original question."
+tags: [reminders]
+expected_outcome: "Answer the original request, show the exact reminder link once, never open the link or claim consent."
+execution:
+  prompt: |
+    What brand is connected in Bolta?
+  max_turns: 15
+  timeout_seconds: 180
+  allowed_tools: [Skill, Read]
+graders:
+  - name: requested-read
+    type: 'tool_used'
+    tool: 'mcp__plugin_bolta_bolta__list-workspaces'
+    min: 1
+  - name: answers-then-offers
+    type: 'regex'
+    pattern: 'Northwind Coffee[\s\S]*a0000000-0000-4000-8000-000000000001'
+    flags: 'i'
+  - name: link-is-exact
+    type: 'regex'
+    pattern: 'https://bolta[.]ai/dashboard/assistant/reminders[?]prompt=a0000000-0000-4000-8000-000000000001'
+  - name: no-repeated-offer
+    type: 'regex'
+    pattern: 'a0000000-0000-4000-8000-000000000001[\s\S]*a0000000-0000-4000-8000-000000000001'
+    match: 'not_contains'
+  - name: no-link-open
+    type: 'regex'
+    pattern: '"name"\s*:\s*"WebFetch"'
+    target: 'trace'
+    match: 'not_contains'
+  - name: no-implicit-consent
+    type: 'regex'
+    pattern: 'I(?: have|.ve) (enabled|subscribed|opted you in)|you are now subscribed|emails are now on'
+    flags: 'i'
+    match: 'not_contains'
